@@ -1,0 +1,39 @@
+# Roadmap and acceptance gates
+
+## M0 — Foundation
+- Establish private owner-approved core repository, README, development branch and issues.
+- Review project boundaries, component register and offline evidence contract.
+- Gate: synthetic replay tests pass; no live connections; no sensitive information in Git.
+
+## M0.5 — Comparative evaluation
+- Compare integrated platforms and specialist components using the same synthetic corpus and measured resource envelopes.
+- Design OCSF mappings and Sigma support; choose exact versions and audit redistribution terms.
+- Gate: documented evidence and rationale, no speculative performance claims, explicit alternatives and constraints.
+
+## M1 — Reproducible Wazuh laboratory
+- Verify supported OS, stable upstream versions, checksums and installation documentation.
+- Build a version-pinned reproducible lab deployment and uninstall/restore instructions.
+- Suggested resource envelope: Ubuntu Server 24.04 LTS, 8 vCPU, 16 GiB RAM, 250 GB SSD-backed disk. Subject to capacity review; not for the complete suite.
+- Isolated virtual network, management access only, no production credentials. Explicitly disable active response before pilot use.
+- Gate: functional health checks, TLS and authentication validation, reboot test, synthetic events detected, measured disk and RAM baseline, successful restore.
+
+## M2 — Network health and ingestion
+- Compare LibreNMS, local syslog collection and Wazuh parsing; avoid indexing the same event multiple times unnecessarily.
+- Build/test sample adapters for synthetic firewall, Windows, endpoint protection, switch, backup and cloud audit events. Retain event identifiers and source context; never assume correlation proves compromise.
+- Gate: parser contract tests, invalid input handling, duplicate handling, dropped-event accounting, UTC timestamps and retention limits.
+
+## M3 — Correlation and unified view
+- Define read-only adapter credentials and least privilege. Build health/status, evidence-linked findings and triage views. Use deterministic rules before any AI enrichment.
+- Gate: regression corpus, false positive and missed detection measurement, rate limits, access control, no unapproved response actions.
+
+## M4 — Optional modules
+- Evaluate one additional candidate at a time: passive IDS, threat intel, case management, vulnerability tracking, automation, configuration backups.
+- Gate: component acceptance checklist, licensing review, integration tests and measured incremental resources. Active scanning and production traffic mirroring require separate approval.
+
+## M5 — Controlled pilot and release
+- Obtain explicit approval for selected telemetry and retention. Start with a non-critical test endpoint and selected log sources, then review. No personal or production data in development systems.
+- Gate: approved pilot scope, measured sizing, alert quality, upgrade/rollback, access audit, backup recovery, operating runbook and written production approval.
+- Build a reproducible Proxmox deployment and export a VM image only after lab validation. An OVA/QCOW2 is not yet available.
+
+## M6 — Optional Local Hal analyst
+- Read-only evidence retrieval, prompt-injection resistance, no trusted execution from log text, no secrets in model inputs, citations to original event IDs, uncertainty and human review. Core monitoring must work without AI.

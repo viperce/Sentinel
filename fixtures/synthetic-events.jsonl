@@ -1,0 +1,5 @@
+{"scope":"lab-a","event_id":"lab-001","timestamp":"2026-01-01T08:00:00Z","source":"synthetic-auth","kind":"auth.failure","principal":"example-user","asset":"lab-workstation"}
+{"scope":"lab-a","event_id":"lab-002","timestamp":"2026-01-01T08:01:00Z","source":"synthetic-auth","kind":"auth.failure","principal":"example-user","asset":"lab-workstation"}
+{"scope":"lab-a","event_id":"lab-003","timestamp":"2026-01-01T08:02:00Z","source":"synthetic-auth","kind":"auth.failure","principal":"example-user","asset":"lab-workstation"}
+{"scope":"lab-a","event_id":"lab-004","timestamp":"2026-01-01T08:03:00Z","source":"synthetic-auth","kind":"auth.success","principal":"example-user","asset":"lab-workstation"}
+{"scope":"lab-a","event_id":"lab-005","timestamp":"2026-01-01T08:04:00Z","source":"synthetic-backup","kind":"backup.failure","principal":"example-service","asset":"lab-server"}
