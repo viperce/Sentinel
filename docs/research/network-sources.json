@@ -1,0 +1,308 @@
+{
+  "research_date": "2026-12-11",
+  "status": "documentation_evaluation_only",
+  "packages_installed": false,
+  "benchmarks_executed": false,
+  "release_pins_approved": false,
+  "versions_observed": [
+    {
+      "name": "LibreNMS",
+      "version": "26.11.0",
+      "release_date": "2026-11-16",
+      "source": "https://docs.librenms.org/General/Changelog/",
+      "status": "stable_changelog_observation"
+    },
+    {
+      "name": "Zabbix",
+      "version": "8.0.0",
+      "release_date": "2026-11-05",
+      "source": "https://www.zabbix.com/release_notes",
+      "status": "LTS_release_observation",
+      "note": "8.0.1rc1 dated 2026-12-09 is prerelease; not a production patch pin"
+    },
+    {
+      "name": "Checkmk Community",
+      "version": "2.5.0p23",
+      "release_date": "2026-12-07",
+      "source": "https://checkmk.com/download/archive",
+      "status": "stable_release_observation"
+    },
+    {
+      "name": "Suricata",
+      "version": "8.0.8",
+      "release_date": "2026-10-29",
+      "source": "https://suricata.io/download/",
+      "status": "stable_release_observation",
+      "note": "latest documentation describes 9.0.0-dev; do not use latest as release pin"
+    },
+    {
+      "name": "Zeek",
+      "version": "9.0.2",
+      "release_date": "2026-12-02",
+      "source": "https://zeek.org/get-zeek/",
+      "status": "current_LTS_observation"
+    },
+    {
+      "name": "DFIR-IRIS",
+      "version": "2.4.29",
+      "source": "https://github.com/dfir-iris/iris-web",
+      "status": "recommended_stable_observation",
+      "note": "master describes 3.0.0-beta.1; exact Compose/API must match stable tag"
+    },
+    {
+      "name": "MISP",
+      "version": "3.0",
+      "release_date": "2026-12-10",
+      "source": "https://www.misp-project.org/2026/12/10/misp.3.0.0.released.html/",
+      "status": "new_major_release_announcement",
+      "note": "supersedes October early access warning; integration compatibility not tested"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.librenms.org/Support/Features/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.librenms.org/API/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.librenms.org/API/v1/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/blob/master/LICENSE.txt",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.zabbix.com/documentation/current/en/manual/web_interface/frontend_sections/users/api_tokens",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.zabbix.com/documentation/current/en/manual/api/reference/problem/get",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.zabbix.com/documentation/current/en/manual/api",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.zabbix.com/license",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.checkmk.com/latest/en/intro_setup.html",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/Checkmk/checkmk",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.checkmk.com/latest/en/rest_api.html",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://learn.netdata.cloud/docs/welcome-to-netdata/complete-product-description",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://learn.netdata.cloud/docs/dashboards-and-charts/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.librenms.org/Extensions/Authorization/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.librenms.org/Alerting/Transports/Api/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://suricata.io/features/open-source/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.suricata.io/en/latest/output/eve/eve-json-output.html",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/zeek/zeek/blob/master/COPYING",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.zeek.org/en/v7.0.11/script-reference/log-files.html",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.zeek.org/en/v8.2.1/scripts/policy/misc/capture-loss.zeek.html",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/arkime/arkime/blob/main/LICENSE",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://arkime.com/faq",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://netbox.readthedocs.io/en/stable/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://netbox.readthedocs.io/en/stable/development/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/ytti/oxidized",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.librenms.org/Extensions/Oxidized/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/ytti/oxidized/blob/master/docs/Configuration.md",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/dfir-iris/iris-web",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.dfir-iris.org/latest/operations/api/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.dfir-iris.org/latest/operations/access_control/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/MISP/MISP",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.misp-project.org/2026/12/10/misp.3.0.0.released.html/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.circl.lu/doc/misp/automation/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/Shuffle/Shuffle/blob/main/README.md",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/Shuffle/Shuffle/blob/main/.github/install-guide.md",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://github.com/DefectDojo/django-DefectDojo",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.defectdojo.com/triage_findings/finding_deduplication/about_deduplication/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.defectdojo.com/import_data/pro/specialized_import/external_tools/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.circl.lu/doc/misp/using-the-system/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.defectdojo.com/triage_findings/finding_deduplication/deduplication_across_tools/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.librenms.org/General/Changelog/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.librenms.org/General/Releases/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.zabbix.com/release_notes",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://www.zabbix.com/life_cycle_and_release_policy",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://forum.checkmk.com/t/release-checkmk-stable-release-2-5-0p23/60994",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://checkmk.com/download/archive",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://suricata.io/download/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://docs.suricata.io/en/latest/what-is-suricata.html",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    },
+    {
+      "url": "https://zeek.org/get-zeek/",
+      "accessed_on": "2026-12-11",
+      "kind": "primary_upstream_documentation_or_repository"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sentinel · Offline evidence report</title>
+<style>
+:root{color-scheme:light;--ink:#163047;--muted:#546879;--line:#d6e2e8;--teal:#087e8b;--paper:#f3f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1280px;margin:auto;padding:42px 28px 70px}header{padding:32px;border-radius:18px;background:#112b3d;color:#f5fbff}
+.label{font-size:11px;letter-spacing:.13em;font-weight:750;color:#197b86}header .label{color:#77e0da}
+h1{font-size:38px;line-height:1.1;margin:12px 0}h2{font-size:22px;margin:36px 0 14px}h3{margin:10px 0;font-size:19px}
+.scope{color:#d3e6ef}.notice{margin:20px 0;padding:18px 22px;background:#fff5da;border:1px solid #e7cc79;border-radius:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.stat,.finding{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.stat b{display:block;font-size:30px;color:var(--teal)}
+.stat span,.meta{color:var(--muted)}.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fingerprint{font:11px/1.5 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}
+.evidence-links{display:flex;flex-direction:column;padding:10px 0;gap:7px;overflow-wrap:anywhere}a{color:#00697b}
+.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}th{background:#eaf1f5;white-space:nowrap}
+td{overflow-wrap:anywhere;max-width:300px}tr:target{background:#fff1bb}footer{margin-top:30px;font-size:12px;color:var(--muted)}
+.empty{padding:24px;border:1px dashed #9ab2c3;border-radius:12px}@media(max-width:760px){main{padding:20px 14px}.stats{grid-template-columns:repeat(2,1fr)}.findings{grid-template-columns:1fr}h1{font-size:30px}}
+</style></head><body><main>
+<header><div class="label">SENTINEL / DEVELOPMENT LAB</div><h1>Evidence before action.</h1>
+<p class="scope">Scope: <strong>example-lab</strong> · Local file analysis · Experimental rules</p></header>
+<div class="notice"><strong>Offline demonstration — live coverage is unknown.</strong><br>
+This report describes imported files. It does not establish that a network is safe, that collection is complete, or that an account is compromised.
+Rejected imports are refused before storage; inspect the import command output for failed attempts.</div>
+<section class="stats"><div class="stat"><b>6</b><span>Unique retained events</span></div>
+<div class="stat"><b>3</b><span>Findings for review</span></div>
+<div class="stat"><b>2</b><span>Explicitly unsupported records</span></div>
+<div class="stat"><b>2</b><span>Committed input batches</span></div></section>
+<h2>Findings and supporting evidence</h2><section class="findings"><article class="finding">
+<div class="label">REVIEW · LAB-AUTH-001 · RULE 0.0.3</div>
+<h3>lab-workstation-01</h3>
+<p>Repeated failed authentication followed by success; verify legitimate activity. Not proof of compromise.</p>
+<p class="meta">identity:example-user · 2026-12-11T08:03:00+00:00</p>
+<details><summary>Evidence (4)</summary><div class="evidence-links"><a href="#event-88b061edd45a063ada1adee85d9230858c4c17480a172d325ceaa1590138f5c3">wazuh-example / win:f889beb5ffb64f965faad9d417feac14a428544fe4af8c1fb9c6d4e417766ae3</a> <a href="#event-5b432b76da586cc7e211ec1428719c6be3346c0f23f4e4e04e0e3db4432cb219">wazuh-example / win:efa906cbe37872694ab25568ee336fdcbcb3d54f733174a8c7814d496db05de8</a> <a href="#event-514f8ff8c38c9987a264300dd44f55a4e47f3d156c2802cba4662be2389e01f8">wazuh-example / win:216251de6761bf535800ec12469d09e174bebeae6c76038375bee81c350439a4</a> <a href="#event-899a3eb0218408b481b31f900521fd0b84c2e7277f660ded3e8cc3be23767d84">wazuh-example / win:9431174707e4521184dfcbb10127d2a3da7754704739287b33cd3d57733e3e41</a></div></details>
+<p class="fingerprint">sha256:72d5ac4e9caebaf8a9658d429d23b93d3013d79518dd2233b776f10952c7d5f5</p></article><article class="finding">
+<div class="label">REVIEW · LAB-HEALTH-001 · RULE 0.0.3</div>
+<h3>lab-server-01</h3>
+<p>Reported health event; verify at source.</p>
+<p class="meta">No account identity attached · 2026-12-11T08:05:00+00:00</p>
+<details><summary>Evidence (1)</summary><div class="evidence-links"><a href="#event-fde392f70407b84d9d13dde172392e4947e185381e1a58e2b4272742e7f76d82">synthetic-health / health-001</a></div></details>
+<p class="fingerprint">sha256:b35f695a9bd5abc69daf5c084bb00b480363e4d4ff9e8bd976720194f451c788</p></article><article class="finding">
+<div class="label">REVIEW · LAB-HEALTH-001 · RULE 0.0.3</div>
+<h3>lab-switch-01</h3>
+<p>Reported health event; verify at source.</p>
+<p class="meta">No account identity attached · 2026-12-11T08:06:00+00:00</p>
+<details><summary>Evidence (1)</summary><div class="evidence-links"><a href="#event-719d0f28121d968bb123c1ca31473ebffc7e0597e0daf7adb6dbb65b7f3f1182">synthetic-health / health-002</a></div></details>
+<p class="fingerprint">sha256:e946295c5ff158d85da4c2750380d8de3cafe2cdd8dbbe949b9ffaad7e693242</p></article></section>
+<h2>Import accounting</h2><p>Counts are per committed batch. Reimported overlapping files may contain the same events; the retained event count above is deduplicated.
+Unsupported records are outside this adapter's narrow coverage. Timestamp precision reductions are recorded explicitly.</p>
+<div class="table-wrap"><table><thead><tr><th>Adapter</th><th>Source</th><th>Records</th><th>Accepted</th><th>Unique in batch</th><th>Duplicates</th><th>Skipped</th><th>Rejected</th><th>Precision reductions</th></tr></thead>
+<tbody><tr><td>wazuh-windows</td><td>wazuh-example</td><td>7</td><td>5</td><td>4</td><td>1</td><td>2</td><td>0</td><td>2</td></tr><tr><td>normalized-v2</td><td>synthetic-health</td><td>2</td><td>2</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<h2>Normalized evidence</h2><p>Evidence links lead to the exact source and event identifier. A SHA-256 fingerprint of each original input line is retained in the local database and JSON export; raw source payloads are not copied into this report.</p>
+<div class="table-wrap"><table><thead><tr><th>Time (UTC)</th><th>Kind</th><th>Asset</th><th>Principal</th><th>Source</th><th>Event ID</th></tr></thead>
+<tbody><tr id="event-88b061edd45a063ada1adee85d9230858c4c17480a172d325ceaa1590138f5c3"><td>2026-12-11T08:00:00.123456+00:00</td><td>auth.failure</td><td>lab-workstation-01</td><td>identity:example-user</td><td>wazuh-example</td><td>win:f889beb5ffb64f965faad9d417feac14a428544fe4af8c1fb9c6d4e417766ae3</td></tr><tr id="event-5b432b76da586cc7e211ec1428719c6be3346c0f23f4e4e04e0e3db4432cb219"><td>2026-12-11T08:01:00+00:00</td><td>auth.failure</td><td>lab-workstation-01</td><td>identity:example-user</td><td>wazuh-example</td><td>win:efa906cbe37872694ab25568ee336fdcbcb3d54f733174a8c7814d496db05de8</td></tr><tr id="event-514f8ff8c38c9987a264300dd44f55a4e47f3d156c2802cba4662be2389e01f8"><td>2026-12-11T08:02:00+00:00</td><td>auth.failure</td><td>lab-workstation-01</td><td>identity:example-user</td><td>wazuh-example</td><td>win:216251de6761bf535800ec12469d09e174bebeae6c76038375bee81c350439a4</td></tr><tr id="event-899a3eb0218408b481b31f900521fd0b84c2e7277f660ded3e8cc3be23767d84"><td>2026-12-11T08:03:00+00:00</td><td>auth.success</td><td>lab-workstation-01</td><td>identity:example-user</td><td>wazuh-example</td><td>win:9431174707e4521184dfcbb10127d2a3da7754704739287b33cd3d57733e3e41</td></tr><tr id="event-fde392f70407b84d9d13dde172392e4947e185381e1a58e2b4272742e7f76d82"><td>2026-12-11T08:05:00+00:00</td><td>backup.failure</td><td>lab-server-01</td><td>service:example-backup</td><td>synthetic-health</td><td>health-001</td></tr><tr id="event-719d0f28121d968bb123c1ca31473ebffc7e0597e0daf7adb6dbb65b7f3f1182"><td>2026-12-11T08:06:00+00:00</td><td>device.warning</td><td>lab-switch-01</td><td>service:example-poller</td><td>synthetic-health</td><td>health-002</td></tr></tbody></table></div>
+<footer>Experimental Sentinel · No scripts, external assets or live actions. Scope separates correlation namespaces; it is not multi-user access control.
+<p>Evaluation: <span class="fingerprint">c06257a7c6e5f338ff2db94c501126855bb69c110f1a336608436a9867c16e8e</span></p></footer>
+</main></body></html>

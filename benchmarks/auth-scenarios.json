@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "title": "Deliberately selected synthetic authentication scenarios",
+  "positive_definition": "The stipulated scenario describes malicious authentication activity warranting investigation; it does not require a proven successful compromise.",
+  "provenance": "Original synthetic fixtures for this project. No real identifiers or upstream detection rules are copied.",
+  "scenarios": [
+    {
+      "name": "malicious_bruteforce_success",
+      "description": "Declared attacker attempts three passwords and then successfully authenticates.",
+      "incident_expected": true,
+      "rule_contract_expected": true,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-2",
+          "timestamp": "2026-01-01T08:01:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-3",
+          "timestamp": "2026-01-01T08:02:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:03:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "benign_typing_errors",
+      "description": "Declared legitimate user mistypes a password three times, then enters the correct one; identical event shape to the attack.",
+      "incident_expected": false,
+      "rule_contract_expected": true,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-2",
+          "timestamp": "2026-01-01T08:01:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-3",
+          "timestamp": "2026-01-01T08:02:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:03:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "stolen_password_first_try",
+      "description": "Declared attacker already has the password and succeeds on the first attempt; no preceding failures.",
+      "incident_expected": true,
+      "rule_contract_expected": false,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:03:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "benign_single_typo",
+      "description": "Declared legitimate user mistypes once and then succeeds.",
+      "incident_expected": false,
+      "rule_contract_expected": false,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:03:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "failed_password_spray",
+      "description": "Declared malicious password spray across three unrelated targets; no success occurs.",
+      "incident_expected": true,
+      "rule_contract_expected": false,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "spray-0",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:target-0",
+          "asset": "asset:target-0"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "spray-1",
+          "timestamp": "2026-01-01T08:01:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:target-1",
+          "asset": "asset:target-1"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "spray-2",
+          "timestamp": "2026-01-01T08:02:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:target-2",
+          "asset": "asset:target-2"
+        }
+      ]
+    },
+    {
+      "name": "separate_namespace_lookalikes",
+      "description": "Unrelated benign activity shares display-like canonical strings in separate scopes; it must not be joined.",
+      "incident_expected": false,
+      "rule_contract_expected": false,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-2",
+          "timestamp": "2026-01-01T08:01:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-3",
+          "timestamp": "2026-01-01T08:02:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-b",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:03:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_transport_replay",
+      "description": "One benign failed login is replayed three times with the same source identity, followed by legitimate success.",
+      "incident_expected": false,
+      "rule_contract_expected": false,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:03:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_observation_other_sources",
+      "description": "One benign failure is forwarded under three source namespaces; no trusted equivalence is supplied, exposing the current cross-source duplication limit.",
+      "incident_expected": false,
+      "rule_contract_expected": true,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "forwarder-0",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "forwarder-1",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "forwarder-2",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:03:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "benign_intervening_success",
+      "description": "Legitimate user has two failures, succeeds, then has one failure and succeeds again; prior sequence must reset.",
+      "incident_expected": false,
+      "rule_contract_expected": false,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-2",
+          "timestamp": "2026-01-01T08:01:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-3",
+          "timestamp": "2026-01-01T08:02:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:03:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "earlier-success",
+          "timestamp": "2026-01-01T08:01:30Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "malicious_exact_window_boundary",
+      "description": "Declared brute-force success occurs exactly ten minutes after the earliest of three failures.",
+      "incident_expected": true,
+      "rule_contract_expected": true,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-2",
+          "timestamp": "2026-01-01T08:02:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-3",
+          "timestamp": "2026-01-01T08:04:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:10:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "malicious_just_outside_window",
+      "description": "Declared attack resembles the boundary case but succeeds one microsecond beyond the oldest failure window.",
+      "incident_expected": true,
+      "rule_contract_expected": false,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-2",
+          "timestamp": "2026-01-01T08:02:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-3",
+          "timestamp": "2026-01-01T08:04:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:10:00.000001Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    },
+    {
+      "name": "malicious_simultaneous_timestamps",
+      "description": "Declared attack records three failures and a success at one timestamp; the rule cannot establish ordering from the available clock precision.",
+      "incident_expected": true,
+      "rule_contract_expected": false,
+      "events": [
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-1",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-2",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-3",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.failure",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        },
+        {
+          "scope": "scenario-a",
+          "source": "synthetic-source",
+          "event_id": "event-4",
+          "timestamp": "2026-01-01T08:00:00Z",
+          "kind": "auth.success",
+          "principal": "principal:example",
+          "asset": "asset:example"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Component register — initial hypotheses
 
+**Current selection:** see [platform review](research/PLATFORMS-2026-12-11.md), [network review](research/NETWORK-2026-12-11.md) and [deployment candidates](../deployment/candidates.json). Rows below are the initial shortlist, not a commitment to install every component.
+
 This is an evaluation register, not a verified bill of materials. Links are upstream starting points; all candidate versions, licences, dependencies, provenance, patch history and resource requirements need validation before installation. Do not assume that every upstream component or edition is entirely open-source or free of commercial restrictions. No upstream proprietary software will be copied.
 
 | Candidate | Role | Initial decision | Upstream |

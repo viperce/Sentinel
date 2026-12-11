@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "mode": "offline-synthetic-benchmark",
+  "run_at_utc": "2026-12-11T07:07:51.591308+00:00",
+  "project_version": "0.0.3",
+  "rule": "LAB-AUTH-001",
+  "rule_version": "0.0.3",
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "reported_logical_cpus": 9,
+    "cpu_count_caveat": "Host-reported CPU count may exceed this container's quota."
+  },
+  "source_sha256": {
+    "replay.py": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694",
+    "benchmark_replay.py": "5d05945f9e0fe68c156f69a964097585510c03895fee102aca2f1e6e2ac2985b",
+    "auth-scenarios.json": "ceaacd772539d3e5c0e897432eb532ccc1524711605604484ad9944dbdaff123"
+  },
+  "scenario_evaluation": {
+    "unit": "one deliberately selected synthetic scenario",
+    "positive_definition": "The stipulated scenario describes malicious authentication activity warranting investigation; it does not require a proven successful compromise.",
+    "detector_positive_definition": "at least one LAB-AUTH-001 finding in that scenario",
+    "labels": "Declared by the corpus author independently of observed rule output; synthetic intent is stipulated, not inferred.",
+    "interpretation": "These deliberately selected cases expose limitations. Ratios do not estimate real-world precision or recall.",
+    "confusion_matrix": {
+      "true_positive": 2,
+      "false_positive": 2,
+      "true_negative": 4,
+      "false_negative": 4
+    },
+    "precision_on_this_corpus": 0.5,
+    "recall_on_this_corpus": 0.3333333333333333,
+    "false_positive_scenarios": [
+      "benign_typing_errors",
+      "duplicate_observation_other_sources"
+    ],
+    "false_negative_scenarios": [
+      "stolen_password_first_try",
+      "failed_password_spray",
+      "malicious_just_outside_window",
+      "malicious_simultaneous_timestamps"
+    ],
+    "rule_contract": {
+      "passed": 12,
+      "total": 12,
+      "all_passed": true,
+      "meaning": "Conformance to the declared example-rule behavior; separate from incident ground truth."
+    },
+    "scenarios": [
+      {
+        "name": "malicious_bruteforce_success",
+        "description": "Declared attacker attempts three passwords and then successfully authenticates.",
+        "incident_expected": true,
+        "rule_contract_expected": true,
+        "detected": true,
+        "classification": "true_positive",
+        "rule_contract_passed": true,
+        "input_events": 4,
+        "findings": 1,
+        "finding_ids": [
+          "sha256:ebd06548e3deaf82c804b9aafd7e917819409bd10a646bc788e855438b57e207"
+        ]
+      },
+      {
+        "name": "benign_typing_errors",
+        "description": "Declared legitimate user mistypes a password three times, then enters the correct one; identical event shape to the attack.",
+        "incident_expected": false,
+        "rule_contract_expected": true,
+        "detected": true,
+        "classification": "false_positive",
+        "rule_contract_passed": true,
+        "input_events": 4,
+        "findings": 1,
+        "finding_ids": [
+          "sha256:ebd06548e3deaf82c804b9aafd7e917819409bd10a646bc788e855438b57e207"
+        ]
+      },
+      {
+        "name": "stolen_password_first_try",
+        "description": "Declared attacker already has the password and succeeds on the first attempt; no preceding failures.",
+        "incident_expected": true,
+        "rule_contract_expected": false,
+        "detected": false,
+        "classification": "false_negative",
+        "rule_contract_passed": true,
+        "input_events": 1,
+        "findings": 0,
+        "finding_ids": []
+      },
+      {
+        "name": "benign_single_typo",
+        "description": "Declared legitimate user mistypes once and then succeeds.",
+        "incident_expected": false,
+        "rule_contract_expected": false,
+        "detected": false,
+        "classification": "true_negative",
+        "rule_contract_passed": true,
+        "input_events": 2,
+        "findings": 0,
+        "finding_ids": []
+      },
+      {
+        "name": "failed_password_spray",
+        "description": "Declared malicious password spray across three unrelated targets; no success occurs.",
+        "incident_expected": true,
+        "rule_contract_expected": false,
+        "detected": false,
+        "classification": "false_negative",
+        "rule_contract_passed": true,
+        "input_events": 3,
+        "findings": 0,
+        "finding_ids": []
+      },
+      {
+        "name": "separate_namespace_lookalikes",
+        "description": "Unrelated benign activity shares display-like canonical strings in separate scopes; it must not be joined.",
+        "incident_expected": false,
+        "rule_contract_expected": false,
+        "detected": false,
+        "classification": "true_negative",
+        "rule_contract_passed": true,
+        "input_events": 4,
+        "findings": 0,
+        "finding_ids": []
+      },
+      {
+        "name": "duplicate_transport_replay",
+        "description": "One benign failed login is replayed three times with the same source identity, followed by legitimate success.",
+        "incident_expected": false,
+        "rule_contract_expected": false,
+        "detected": false,
+        "classification": "true_negative",
+        "rule_contract_passed": true,
+        "input_events": 4,
+        "findings": 0,
+        "finding_ids": []
+      },
+      {
+        "name": "duplicate_observation_other_sources",
+        "description": "One benign failure is forwarded under three source namespaces; no trusted equivalence is supplied, exposing the current cross-source duplication limit.",
+        "incident_expected": false,
+        "rule_contract_expected": true,
+        "detected": true,
+        "classification": "false_positive",
+        "rule_contract_passed": true,
+        "input_events": 4,
+        "findings": 1,
+        "finding_ids": [
+          "sha256:5e67f16e2a1bcc50a2e7092eb24f187abaa2d08959ae8a5df3bcea4aa8c8e61a"
+        ]
+      },
+      {
+        "name": "benign_intervening_success",
+        "description": "Legitimate user has two failures, succeeds, then has one failure and succeeds again; prior sequence must reset.",
+        "incident_expected": false,
+        "rule_contract_expected": false,
+        "detected": false,
+        "classification": "true_negative",
+        "rule_contract_passed": true,
+        "input_events": 5,
+        "findings": 0,
+        "finding_ids": []
+      },
+      {
+        "name": "malicious_exact_window_boundary",
+        "description": "Declared brute-force success occurs exactly ten minutes after the earliest of three failures.",
+        "incident_expected": true,
+        "rule_contract_expected": true,
+        "detected": true,
+        "classification": "true_positive",
+        "rule_contract_passed": true,
+        "input_events": 4,
+        "findings": 1,
+        "finding_ids": [
+          "sha256:7e5fa33133855236be92e9e550565e7c9e4528925516c8ce6a066d5c9a075614"
+        ]
+      },
+      {
+        "name": "malicious_just_outside_window",
+        "description": "Declared attack resembles the boundary case but succeeds one microsecond beyond the oldest failure window.",
+        "incident_expected": true,
+        "rule_contract_expected": false,
+        "detected": false,
+        "classification": "false_negative",
+        "rule_contract_passed": true,
+        "input_events": 4,
+        "findings": 0,
+        "finding_ids": []
+      },
+      {
+        "name": "malicious_simultaneous_timestamps",
+        "description": "Declared attack records three failures and a success at one timestamp; the rule cannot establish ordering from the available clock precision.",
+        "incident_expected": true,
+        "rule_contract_expected": false,
+        "detected": false,
+        "classification": "false_negative",
+        "rule_contract_passed": true,
+        "input_events": 4,
+        "findings": 0,
+        "finding_ids": []
+      }
+    ]
+  },
+  "volume_measurement": {
+    "runs": 1,
+    "input_events": 10000,
+    "input_sha256": "e639842bd491235343f87a3753ed902574b019dc674c5f9abb8f825f778c58a3",
+    "pattern": "Separate synthetic identities, each with three failures then success; a final incomplete group has no success.",
+    "seed": 20261211,
+    "input_order": "Deterministic shuffle using random.Random(seed)",
+    "timed_operation": "analyse(events): validation, UTC normalization, deduplication, sorting, correlation and finding-ID generation",
+    "excluded_from_timing": [
+      "fixture construction",
+      "JSON/file ingestion",
+      "SQLite persistence",
+      "HTML rendering",
+      "network traffic"
+    ],
+    "wall_seconds": 0.4787610380008118,
+    "cpu_seconds": 0.47876895799999997,
+    "events_per_wall_second": 20887.246885748133,
+    "findings": 2500,
+    "expected_findings_from_declared_pattern": 2500,
+    "rule_contract_passed": true,
+    "findings_sha256": "dc5bd24ae67e9d823fca210561e4c3820540a76d27ac141092e7e95b05a223b7",
+    "process_peak_rss_bytes_before": 25427968,
+    "process_peak_rss_bytes_after": 25427968,
+    "memory_caveat": "Peak RSS is for the whole process lifetime, including fixtures and prior scenario checks; it is not per-event allocation or incremental detector memory. Unsupported platforms report null.",
+    "timing_caveat": "One shared-environment observation. No warm-up series, percentile estimate, sustained-rate guarantee or incumbent comparison."
+  },
+  "limitations": [
+    "Synthetic, deliberately selected scenario labels are not representative threat frequencies.",
+    "Ground truth includes intent/context unavailable to the example rule; this intentionally demonstrates coverage limits.",
+    "A finding marked review is not a verdict of compromise.",
+    "No live sources, packet capture, Wazuh server, SIEMonster or competing platform were run.",
+    "No production capacity, detection superiority, tenant isolation or security assurance claim follows from this report."
+  ]
+}

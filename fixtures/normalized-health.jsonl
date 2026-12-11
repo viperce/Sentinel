@@ -1,0 +1,2 @@
+{"scope":"example-lab","source":"synthetic-health","event_id":"health-001","timestamp":"2026-12-11T08:05:00Z","kind":"backup.failure","principal":"service:example-backup","asset":"lab-server-01"}
+{"scope":"example-lab","source":"synthetic-health","event_id":"health-002","timestamp":"2026-12-11T08:06:00Z","kind":"device.warning","principal":"service:example-poller","asset":"lab-switch-01"}

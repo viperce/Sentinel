@@ -1,0 +1,210 @@
+{
+  "review_date": "2026-12-11",
+  "scope": "documentation review and targeted source inspection, not benchmarks",
+  "sources": [
+    {
+      "id": "wazuh-quickstart",
+      "url": "https://documentation.wazuh.com/current/quickstart.html",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "wazuh-releases",
+      "url": "https://documentation.wazuh.com/current/release-notes/index.html",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "wazuh-config",
+      "url": "https://github.com/wazuh/wazuh/blob/v4.14.11/etc/ossec-server.conf",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "wazuh-win-rules",
+      "url": "https://github.com/wazuh/wazuh/blob/v4.14.11/ruleset/rules/0580-win-security_rules.xml",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "wazuh-compose",
+      "url": "https://github.com/wazuh/wazuh-docker/blob/v4.14.11/single-node/docker-compose.yml",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "wazuh-indices",
+      "url": "https://documentation.wazuh.com/current/user-manual/wazuh-indexer/wazuh-indexer-indices.html",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "wazuh-alerts",
+      "url": "https://documentation.wazuh.com/current/user-manual/manager/alert-management.html",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "wazuh-api",
+      "url": "https://documentation.wazuh.com/current/user-manual/api/index.html",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "wazuh-alert-example",
+      "url": "https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/win-defender-logs-collection.html",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "ms-4624",
+      "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "ms-4625",
+      "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "os-repo",
+      "url": "https://github.com/opensearch-project/security-analytics",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "os-license",
+      "url": "https://github.com/opensearch-project/security-analytics/blob/main/LICENSE",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "os-releases",
+      "url": "https://opensearch.org/releases/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "os-overview",
+      "url": "https://docs.opensearch.org/latest/security-analytics/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "os-correlation",
+      "url": "https://docs.opensearch.org/latest/security-analytics/sec-analytics-config/correlation-config/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "os-access",
+      "url": "https://docs.opensearch.org/latest/security-analytics/resource-access-control/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "malcolm-overview",
+      "url": "https://malcolm.fyi/docs/capabilities-and-limitations.html",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "malcolm-hardware",
+      "url": "https://malcolm.fyi/docs/system-requirements.html",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "malcolm-release",
+      "url": "https://github.com/idaholab/Malcolm/releases/tag/v26.12.0",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "so-license",
+      "url": "https://docs.securityonion.net/en/3/main/license/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "so-hardware",
+      "url": "https://docs.securityonion.net/en/3/main/hardware/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "so-releases",
+      "url": "https://docs.securityonion.net/en/3/main/release-notes/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "so-eol",
+      "url": "https://docs.securityonion.net/en/3/main/eol/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "utm-repo",
+      "url": "https://github.com/utmstack/UTMStack",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "utm-engine",
+      "url": "https://docs.utmstack.com/siem/detection-engineering/how-utmstack-processes-events",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "utm-components",
+      "url": "https://github.com/utmstack/UTMStack/wiki/Components",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "utm-dockerfile",
+      "url": "https://github.com/utmstack/UTMStack/blob/v12/event_processor.Dockerfile",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "utm-release",
+      "url": "https://github.com/utmstack/UTMStack/releases/tag/v12.0.5",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "elastic-license",
+      "url": "https://www.elastic.co/pricing/faq/licensing",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "graylog-pricing",
+      "url": "https://graylog.org/pricing/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "siemonster-solution",
+      "url": "https://siemonster.com/solution/",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "siemonster-guide",
+      "url": "https://docs.siemonster.com/current/aws-ami-quick-start-guide",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    },
+    {
+      "id": "siemonster-modules",
+      "url": "https://docs.siemonster.com/current/modules",
+      "accessed": "2026-12-11",
+      "status": "reviewed-primary-source"
+    }
+  ]
+}

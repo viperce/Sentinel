@@ -1,0 +1,132 @@
+[
+  {
+    "command": [
+      "python3",
+      "-m",
+      "sentinel",
+      "import",
+      "--config",
+      "examples/wazuh-source.json",
+      "--input",
+      "fixtures/wazuh-windows.jsonl",
+      "--database",
+      "local-data/demo.sqlite"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"mode\": \"offline-lab\",\n  \"scope\": \"example-lab\",\n  \"batch_id\": \"e452a5fcddf092e75fde5c01b56045a3c482db677b2efd771c900afdc62ee6c4\",\n  \"already_imported\": false,\n  \"new_events\": 4,\n  \"existing_events\": 0,\n  \"scope_events\": 4,\n  \"findings\": 1,\n  \"counts\": {\n    \"lines\": 7,\n    \"blank\": 0,\n    \"records\": 7,\n    \"accepted\": 5,\n    \"unique\": 4,\n    \"duplicates\": 1,\n    \"skipped\": 2,\n    \"rejected\": 0,\n    \"timestamp_precision_reductions\": 2\n  },\n  \"skipped\": {\n    \"unsupported_windows_event\": 1,\n    \"not_windows\": 1\n  },\n  \"evaluation_id\": \"202ee083dc1e77a80cdb0a8c3314d18a8ff74fbbb817183fcf37f472c411704d\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "sentinel",
+      "import",
+      "--config",
+      "examples/health-source.json",
+      "--input",
+      "fixtures/normalized-health.jsonl",
+      "--database",
+      "local-data/demo.sqlite"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"mode\": \"offline-lab\",\n  \"scope\": \"example-lab\",\n  \"batch_id\": \"010e3d10cd4e3d6313410ea98122725929db8cd29deb06ccc38f3fea29546414\",\n  \"already_imported\": false,\n  \"new_events\": 2,\n  \"existing_events\": 0,\n  \"scope_events\": 6,\n  \"findings\": 3,\n  \"counts\": {\n    \"lines\": 2,\n    \"blank\": 0,\n    \"records\": 2,\n    \"accepted\": 2,\n    \"unique\": 2,\n    \"duplicates\": 0,\n    \"skipped\": 0,\n    \"rejected\": 0,\n    \"timestamp_precision_reductions\": 0\n  },\n  \"skipped\": {},\n  \"evaluation_id\": \"c06257a7c6e5f338ff2db94c501126855bb69c110f1a336608436a9867c16e8e\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "sentinel",
+      "import",
+      "--config",
+      "examples/wazuh-source.json",
+      "--input",
+      "fixtures/wazuh-windows.jsonl",
+      "--database",
+      "local-data/demo.sqlite"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"mode\": \"offline-lab\",\n  \"scope\": \"example-lab\",\n  \"batch_id\": \"e452a5fcddf092e75fde5c01b56045a3c482db677b2efd771c900afdc62ee6c4\",\n  \"already_imported\": true,\n  \"new_events\": 0,\n  \"existing_events\": 4,\n  \"scope_events\": 6,\n  \"findings\": 3,\n  \"counts\": {\n    \"lines\": 7,\n    \"blank\": 0,\n    \"records\": 7,\n    \"accepted\": 5,\n    \"unique\": 4,\n    \"duplicates\": 1,\n    \"skipped\": 2,\n    \"rejected\": 0,\n    \"timestamp_precision_reductions\": 2\n  },\n  \"skipped\": {\n    \"unsupported_windows_event\": 1,\n    \"not_windows\": 1\n  },\n  \"evaluation_id\": \"c06257a7c6e5f338ff2db94c501126855bb69c110f1a336608436a9867c16e8e\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "sentinel",
+      "verify",
+      "--database",
+      "local-data/demo.sqlite",
+      "--scope",
+      "example-lab"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"verified\",\n  \"mode\": \"offline-lab\",\n  \"scope\": \"example-lab\",\n  \"events\": 6,\n  \"findings\": 3,\n  \"evaluation_id\": \"c06257a7c6e5f338ff2db94c501126855bb69c110f1a336608436a9867c16e8e\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "sentinel",
+      "report",
+      "--database",
+      "local-data/demo.sqlite",
+      "--scope",
+      "example-lab",
+      "--output",
+      "local-data/demo-report.html"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"written\",\n  \"mode\": \"offline-lab\",\n  \"scope\": \"example-lab\",\n  \"events\": 6,\n  \"findings\": 3,\n  \"evaluation_id\": \"c06257a7c6e5f338ff2db94c501126855bb69c110f1a336608436a9867c16e8e\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "sentinel",
+      "export",
+      "--database",
+      "local-data/demo.sqlite",
+      "--scope",
+      "example-lab",
+      "--output",
+      "local-data/demo-evidence.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"written\",\n  \"mode\": \"offline-lab\",\n  \"scope\": \"example-lab\",\n  \"events\": 6,\n  \"findings\": 3,\n  \"evaluation_id\": \"c06257a7c6e5f338ff2db94c501126855bb69c110f1a336608436a9867c16e8e\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "sentinel",
+      "backup",
+      "--database",
+      "local-data/demo.sqlite",
+      "--output",
+      "local-data/demo-backup.sqlite"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"backup_created\",\n  \"mode\": \"offline-lab\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "-m",
+      "sentinel",
+      "verify",
+      "--database",
+      "local-data/demo-backup.sqlite",
+      "--scope",
+      "example-lab"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"verified\",\n  \"mode\": \"offline-lab\",\n  \"scope\": \"example-lab\",\n  \"events\": 6,\n  \"findings\": 3,\n  \"evaluation_id\": \"c06257a7c6e5f338ff2db94c501126855bb69c110f1a336608436a9867c16e8e\"\n}\n",
+    "stderr": ""
+  }
+]

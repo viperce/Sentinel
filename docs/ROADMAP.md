@@ -1,5 +1,10 @@
 # Roadmap and acceptance gates
 
+## Checkpoint — 11 December 2026
+
+M0 is complete for the recovered prototype and private repository. M0.5 now has primary-source reviews and targeted source inspection; comparative live benchmarks remain unrun. Parts of M2/M3 have an offline Wazuh-shaped adapter, evidence store and static report. M1 (real Wazuh lab), live integrations, VM appliance and production gates are not complete. Current execution order is in [NEXT-STEPS.md](NEXT-STEPS.md).
+
+
 ## M0 — Foundation
 - Establish private owner-approved core repository, README, development branch and issues.
 - Review project boundaries, component register and offline evidence contract.

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "adapter": "wazuh-windows",
+  "scope": "example-lab",
+  "source": "wazuh-example",
+  "manager": "wazuh-lab",
+  "agents": {
+    "001": {
+      "computer": "LAB-WIN01.example.test",
+      "asset": "lab-workstation-01"
+    }
+  },
+  "principals": {
+    "EXAMPLE\\demo.user": "identity:example-user"
+  }
+}

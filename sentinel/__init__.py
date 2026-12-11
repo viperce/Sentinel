@@ -1,1 +1,3 @@
-"""Experimental, offline Sentinel correlation contract."""
+"""Experimental, offline Sentinel evidence and correlation tools."""
+
+__version__ = "0.0.3"

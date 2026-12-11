@@ -1,5 +1,7 @@
 # Architecture decisions — draft, 2026-12-11
 
+Implementation checkpoint: [0.0.3 offline contract](OFFLINE-LAB.md). Original candidate decisions below remain proposals unless supported by the current [research](research/PLATFORMS-2026-12-11.md) and [next steps](NEXT-STEPS.md). No live service or complete virtual appliance is implemented.
+
 ## Scope and ownership
 Build a reusable integration platform, not a rebranded third-party distribution. Priory is the first intended pilot. Generic source, synthetic tests, deployment templates and docs belong in the core repository; site-specific config, assets, credentials and real events remain separate and private. Keep secrets outside Git entirely. Do not publish until rights and repository history are reviewed. Working name is provisional; perform trademark/name checks before a public release.
 

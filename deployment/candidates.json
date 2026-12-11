@@ -1,0 +1,175 @@
+{
+  "manifest_schema_version": 1,
+  "reviewed_at": "2026-12-11",
+  "purpose": "Evidence-backed laboratory candidates; not an executable deployment lockfile",
+  "production_ready": false,
+  "runtime_validation": {
+    "upstream_containers_started": false,
+    "reason": "Docker is unavailable in this development environment",
+    "live_sources_connected": false,
+    "image_digests_verified": false
+  },
+  "development_ci": {
+    "workflow": ".github/workflows/offline-checks.yml",
+    "status": "defined_not_run",
+    "trigger": "workflow_dispatch",
+    "automatic_triggers": [],
+    "permissions": {"contents": "read"},
+    "timeout_minutes_per_job": 10,
+    "python_minors": ["3.11", "3.12"],
+    "matrix_reason": "Supported Python floor and current local validation version",
+    "project_dependencies_installed": false,
+    "runner_setup_may_download_python": true,
+    "hosted_execution_tested": false,
+    "minimum_actions_runner": "2.327.1",
+    "actions": [
+      {
+        "repository": "https://github.com/actions/checkout",
+        "release": "v7.0.1",
+        "release_published_at": "2026-07-20T15:10:05Z",
+        "tag_ref_url": "https://api.github.com/repos/actions/checkout/git/ref/tags/v7.0.1",
+        "commit_sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "commit_metadata_url": "https://api.github.com/repos/actions/checkout/git/commits/3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "action_definition_blob_sha": "5b0524f730db83f9513c18ab31a6c086c7239076",
+        "github_signature_verified": true,
+        "github_signature_reason": "valid",
+        "independent_signature_verification": "not_run",
+        "runtime": "node24"
+      },
+      {
+        "repository": "https://github.com/actions/setup-python",
+        "release": "v7.1.0",
+        "release_published_at": "2026-10-22T02:56:04Z",
+        "tag_ref_url": "https://api.github.com/repos/actions/setup-python/git/ref/tags/v7.1.0",
+        "commit_sha": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "commit_metadata_url": "https://api.github.com/repos/actions/setup-python/git/commits/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "action_definition_blob_sha": "645de4f5108b28bcc7ed043ee171770b0754cc35",
+        "github_signature_verified": true,
+        "github_signature_reason": "valid",
+        "independent_signature_verification": "not_run",
+        "runtime": "node24"
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "id": "offline-core",
+      "status": "experimental_offline_ready",
+      "scope": "Current repository synthetic replay and tests only",
+      "runtime": "Python >=3.11, standard library",
+      "requires_network": false,
+      "requires_root": false,
+      "starts_listener": false,
+      "validation_source": "docs/TEST-RESULTS.md",
+      "production_ready": false
+    },
+    {
+      "id": "wazuh-baseline",
+      "status": "not_deployable",
+      "source": {
+        "repository": "https://github.com/wazuh/wazuh-docker",
+        "tag": "v4.14.11",
+        "tag_object_sha": "9f3a3ba401c3b403d9464d425aba78f34cf89f32",
+        "commit_sha": "5eb6bcd01bd1b231f391d20634a3e34b443090e2",
+        "tag_metadata_url": "https://api.github.com/repos/wazuh/wazuh-docker/git/tags/9f3a3ba401c3b403d9464d425aba78f34cf89f32",
+        "github_signature_verified": true,
+        "github_signature_reason": "valid",
+        "independent_signature_verification": "not_run"
+      },
+      "reviewed_files": [
+        {
+          "path": "single-node/docker-compose.yml",
+          "blob_sha": "903eb784802e5f2fd6824c5d678599b76eeb0a38"
+        },
+        {
+          "path": "single-node/generate-indexer-certs.yml",
+          "blob_sha": "4e38e31ac70341b82d62dd2416834a7b2c0c5f76"
+        },
+        {
+          "path": "single-node/config/wazuh_cluster/wazuh_manager.conf",
+          "blob_sha": "c5f16dd98afffa9a02ebd7ffef61a03ce13c3b25"
+        }
+      ],
+      "engine_source": {
+        "repository": "https://github.com/wazuh/wazuh",
+        "tag": "v4.14.11",
+        "tag_object_sha": "a8c0e87b666fab3b4fb776bba0c3d733984f2591",
+        "commit_sha": "8305693956b88042917970c8d22b1277d41865cf",
+        "github_signature_verified": true,
+        "github_signature_reason": "valid",
+        "independent_signature_verification": "not_run"
+      },
+      "images": [
+        {"tag_reference": "wazuh/wazuh-manager:4.14.11", "platform": "linux/amd64", "manifest_digest": null, "status": "unverified"},
+        {"tag_reference": "wazuh/wazuh-indexer:4.14.11", "platform": "linux/amd64", "manifest_digest": null, "status": "unverified"},
+        {"tag_reference": "wazuh/wazuh-dashboard:4.14.11", "platform": "linux/amd64", "manifest_digest": null, "status": "unverified"},
+        {"tag_reference": "wazuh/wazuh-certs-generator:0.0.5", "platform": "linux/amd64", "manifest_digest": null, "status": "unverified", "upstream_environment": {"CERT_TOOL_VERSION": "4.14"}}
+      ],
+      "host_proposal": {
+        "os": "Ubuntu Server 24.04 LTS",
+        "architecture": "amd64",
+        "vcpu": 8,
+        "memory_gib": 16,
+        "disk_gb": 250,
+        "disk_type": "SSD-backed",
+        "image_checksum": null,
+        "docker_engine_version": null,
+        "compose_version": null,
+        "measured_capacity": null
+      },
+      "upstream_docker_minimum": {"cpu_cores": 4, "memory_gb": 8, "disk_gb": 50, "source": "https://documentation.wazuh.com/current/deployment-options/docker/wazuh-container.html"},
+      "required_configuration": {
+        "active_response": "disabled on manager and test agent",
+        "dashboard_host_binding": "loopback via authenticated management tunnel",
+        "indexer_api_host_port": "unpublished",
+        "manager_api_host_port": "unpublished unless management-only access is justified",
+        "agent_sources": "one disposable isolated endpoint only",
+        "syslog_host_port": "unpublished",
+        "example_credentials": "replace before startup; verify old credentials fail",
+        "certificate_verification": "required",
+        "secrets_in_git": false,
+        "automatic_response_or_scanning": false
+      },
+      "remaining_gates": [
+        "Resolve and review architecture-specific image digests and certificate tooling bytes",
+        "Verify published signatures/provenance and record independent source verification",
+        "Pin supported host runtime versions and verify OS/package provenance",
+        "Create and review secured local deployment definition without example credentials",
+        "Complete component/ruleset/dependency license and SBOM inventory",
+        "Run every mandatory gate in docs/lab/ACCEPTANCE.md on isolated VMs",
+        "Demonstrate same-version backup/restore and document measured resource use"
+      ]
+    },
+    {
+      "id": "passive-sensor",
+      "status": "not_deployable",
+      "candidate": "Suricata 8.0.8",
+      "first_mode": "offline synthetic PCAP replay",
+      "inline_or_ips": false,
+      "production_mirror": false,
+      "source": {
+        "repository": "https://github.com/OISF/suricata",
+        "tag": "suricata-8.0.8",
+        "tag_object_sha": "cb4edf46f2150e0fc2cc73cbea8fb189ab48459b",
+        "commit_sha": "89d2ac5e371873c32c8acbd7a02170a99c39bb0c",
+        "tag_metadata_url": "https://api.github.com/repos/OISF/suricata/git/tags/cb4edf46f2150e0fc2cc73cbea8fb189ab48459b",
+        "github_signature_verified": false,
+        "github_signature_reason": "bad_email",
+        "independent_signature_verification": "not_run",
+        "verification_note": "GitHub's badge result is not an independent authenticity determination; validate the published release signature against trusted upstream keys before use",
+        "release_date": "2026-10-29",
+        "release_url": "https://suricata.io/2026/10/29/suricata-8-0-8-released/"
+      },
+      "artifact": {"package_or_container": null, "sha256": null, "manifest_digest": null},
+      "ruleset": {"source": null, "version": null, "sha256": null, "license_review": "pending"},
+      "measured_capacity": null,
+      "remaining_gates": [
+        "Select supported package/container and verify artifact and upstream release signature",
+        "Select and license-review exact ruleset; hash local configuration and synthetic PCAP corpus",
+        "Run configuration validation and offline replay; measure outputs and resource use",
+        "Test original EVE adapter accounting and evidence preservation",
+        "Only after offline acceptance, design isolated lab mirror/TAP and passive capture test"
+      ]
+    }
+  ]
+}

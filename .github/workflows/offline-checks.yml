@@ -1,0 +1,41 @@
+name: Offline checks (manual)
+
+# Saving commits does not launch a runner. Dispatch is a separate future action
+# and may consume the repository owner's Actions allowance. No deploy/publish.
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Check the supported floor and the current local validation version.
+        python-version: ["3.11", "3.12"]
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      # Exact official release commits verified on 2026-12-11. Node24 actions
+      # need Actions Runner >=2.327.1. Evidence: deployment/candidates.json.
+      - name: Read repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Select Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          check-latest: false
+      # Runner setup can download Python. The following checks use repository
+      # synthetic fixtures and stdlib only; no pip installation or live source.
+      - name: Check development metadata and fixtures
+        run: python scripts/check_project.py
+      - name: Run offline regression suite
+        run: python -m unittest discover -s tests -v

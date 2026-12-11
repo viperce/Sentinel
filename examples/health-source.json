@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "adapter": "normalized-v2",
+  "scope": "example-lab",
+  "source": "synthetic-health"
+}
