@@ -40,6 +40,7 @@ The historical harness requires its pinned 0.0.5 Git commit already present loca
 
 Current exact evidence:
 
+- [Verified private GitHub validation checkpoint](validation/remote-checkpoint-0.0.7-2026-12-12.json): all 193 remote blobs matched the local index and actual working bytes, the handoff was read back, and the tree was clean before the documentation-only follow-up retaining this record.
 - [Starting 0.0.6 baseline](validation/bridge-baseline-0.0.6-2026-12-12.json), [final test summary and source hashes](validation/test-summary-bridge-0.0.7-2026-12-12.json), [complete unittest output](validation/unit-tests-bridge-0.0.7-2026-12-12.txt), and [project checks](validation/project-checks-bridge-0.0.7-2026-12-12.txt).
 - [Publication review and failure/fix record](validation/BUNDLE-PUBLICATION-2026-12-12.md), [request/provenance review](validation/BRIDGE-CONTRACT-2026-12-12.md), and [read-only verifier review](validation/BUNDLE-VERIFY-2026-12-12.md).
 - [Independent review](validation/BRIDGE-INDEPENDENT-REVIEW-2026-12-12.md), [final exact record](validation/bridge-independent-review-0.0.7-2026-12-12.json), and [first unsuccessful WAL-fixture run](validation/bridge-review-first-attempt-2026-12-12.json).
