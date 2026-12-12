@@ -1,14 +1,15 @@
 # Development metadata only. No package publication is configured or authorised.
 # Runtime and repository checks use only Python's standard library. Setuptools
-# is needed only if a developer separately chooses to build a distribution;
-# distribution builds and dependency resolution have not been validated yet.
+# is needed only if a developer separately chooses to build a distribution.
+# A local wheel/fresh-venv Python 3.12 check is recorded in docs/validation/;
+# build dependency resolution, source distributions and clean OS installs remain untested.
 [build-system]
 requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "sentinel-lab-prototype"
-version = "0.0.3"
+version = "0.0.4"
 description = "Experimental local evidence replay and security monitoring integration"
 readme = "README.md"
 requires-python = ">=3.11"

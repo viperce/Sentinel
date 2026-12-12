@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.4 — 2026-12-12
+
+- Add an opt-in v3 observation envelope and collection ledger without changing the legacy v2 detector, reader or evidence interpretation.
+- Deduplicate explicitly shared original event identities across collectors while preserving receipt times, upstream rule IDs, 100 ns timestamp digits and source-line hashes. Reject conflicting copies and require explicit stream generations for native-ID reuse.
+- Add durable, bounded success/rejection/failure receipts and atomic evidence admission; retain no accepted subset from a rejected batch.
+- Evaluate configured sources with an injected clock, separate event/import freshness, unknown coverage, visible stale/error states and retries that cannot manufacture freshness or hide a failure.
+- Add collection CLI commands, a self-contained report, a reproducible synthetic demonstration and consistent backup verification.
+- Add focused and independent regressions, a six-scenario provenance comparison that retains the rule's known misses, and package-build validation notes.
+
+This remains an offline development lab. No upstream engine or live collector was deployed, and no public release is configured.
+
 ## 0.0.3 — 2026-12-11
 
 ### Implemented

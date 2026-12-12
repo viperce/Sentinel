@@ -1,8 +1,8 @@
 # Sentinel — an evidence-first monitoring integration lab
 
-**Version 0.0.3 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
+**Version 0.0.4 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
 
-The current deliverable is a working **offline integration laboratory**, with bounded file import, explicit source and identity configuration, deterministic example detections, transactional SQLite evidence, a local HTML report, and backup verification. A complete SIEM, production collector, deployable VM, and operational integrations remain future milestones.
+The current deliverable is a working **offline integration laboratory**, with bounded file import, explicitly configured original-event provenance, durable collection-failure accounting, deterministic example detections, transactional SQLite evidence, local HTML reports, and backup verification. A complete SIEM, production collector, deployable VM, and operational integrations remain future milestones.
 
 ## Start or resume here
 
@@ -11,6 +11,7 @@ The current deliverable is a working **offline integration laboratory**, with bo
 - [Primary-source platform review](docs/research/PLATFORMS-2026-12-11.md)
 - [Network and investigation tools review](docs/research/NETWORK-2026-12-11.md)
 - [Offline contract and limits](docs/OFFLINE-LAB.md)
+- [Versioned collection and provenance contract](docs/COLLECTION-LAB.md)
 - [Wazuh isolated-lab runbook](docs/lab/WAZUH-LAB.md) and [acceptance gates](docs/lab/ACCEPTANCE.md)
 - [Development boundaries](AGENTS.md)
 
@@ -21,6 +22,9 @@ The current deliverable is a working **offline integration laboratory**, with bo
 | Input | Local JSONL files; original normalized v2 fixtures, or a narrow Wazuh Windows export adapter |
 | Identity | Configured organisation/site namespace, source instance, agent/computer binding and explicit account mapping |
 | Wazuh mapping | Windows Security 4624/4625 observations; source event time, stable record identity and duplicate wrapper suppression |
+| Original observations | v3 envelopes retain deliveries separately; explicitly shared original stream/generation/native IDs deduplicate across collectors |
+| Collection health | Configured source inventory, unknown/stale/degraded/current states, separate original-event and import freshness, injected clock |
+| Failure accounting | Bounded rejected/failed attempt receipts; rejected batches contribute no partial evidence; retries cannot hide failures |
 | Example rules | Repeated failed authentication followed by success; reported backup/device health events |
 | Evidence | Canonical records, source-line SHA-256 fingerprints, batch accounting, deterministic finding IDs and rule version |
 | Storage | Atomic import, conflict rejection, idempotent retry, bounded recomputation on late input, consistency checks |
@@ -30,7 +34,23 @@ The current deliverable is a working **offline integration laboratory**, with bo
 
 Wazuh, LibreNMS, Suricata and other engines have **not** been installed or tested against live telemetry in this environment. Input fixtures are synthetic. This prototype is not yet OCSF-compatible and does not execute Sigma rules. Its example rules do not establish compromise or production detection accuracy.
 
-## Run the demonstration
+## Run the new collection demonstration
+
+Requires Python 3.11+ with SQLite; runtime dependencies are all in the standard library. From the repository root:
+
+```bash
+python3 scripts/check_project.py
+python3 -m unittest discover -s tests -v
+python3 scripts/demo_collection.py --directory local-data/collection-demo
+```
+
+The output directory must be new. Open `local-data/collection-demo/collection-report.html` locally. The demonstration also writes a verified JSON export, ledger, consistent backup and command/acceptance record. On Windows, `py -3` can replace `python3`.
+
+Expected synthetic result: **6 original observations, 11 delivery records, 3 review findings and 5 import attempts**. One attempt is rejected; a subsequent retry cannot clear that failure. At the fixed demonstration clock, one source is degraded, two have current file evidence and one registered source remains unknown. Live coverage remains unknown for every source.
+
+This new path uses `python3 -m sentinel collection ...` and a separately identified database format. The original commands below still read older evidence. There is no automatic migration, combined cross-store analysis, inferred log generation or live collection. See [collection commands and limits](docs/COLLECTION-LAB.md), the [example report](docs/examples/collection-report.html), and [the provenance experiment](docs/validation/provenance-2026-12-12.json).
+
+## Run the compatible v2 demonstration
 
 Requires Python 3.11 or newer with the standard `sqlite3` module. No external Python dependencies, administrative privileges, live credentials or network connections are required. Run from the repository root.
 
@@ -67,7 +87,7 @@ Our original work should improve evidence handling, identity mapping, collection
 
 ## Operating limits
 
-This is a bounded, single-operator file-analysis tool: at most 10,000 input lines, 64 KiB per adapter record and 16 MiB per file; at most 10,000 retained events, 1,000 imports and 50,000 provenance rows per scope. The original replay reader retains its smaller 16-KiB line limit. There is no listener, live poller, background scheduler, agent rollout or response action.
+This is a bounded, single-operator file-analysis tool: at most 10,000 input lines, 64 KiB per adapter record and 16 MiB per file. The new collection ledger allows 10,000 original observations, 50,000 delivery envelopes, 1,000 sources, 1,000 attempts and 1,000 committed batches per scope. Rejection details retain at most 20 safe line/code samples per attempt. Bounds fail closed without deleting history. The earlier v2 store retains its documented limits, and the original replay reader retains its smaller 16-KiB line limit. There is no listener, live poller, background scheduler, agent rollout or response action.
 
 Namespace separation is not authentication or multi-tenant access control. Database hashes and consistency checks detect certain accidental or incomplete alterations; an attacker who controls the database can rewrite both content and hashes. Keep original source files separately if original payload preservation is required. Source-line fingerprints alone cannot reconstruct them.
 

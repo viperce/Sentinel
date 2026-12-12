@@ -1,0 +1,428 @@
+"""Versioned, bounded SQLite collection ledger with durable attempt accounting.
+
+This is a separate format from the 0.0.3 evidence database. It never silently
+migrates or reinterprets that store. Successful evidence and its receipt commit
+atomically. Rejected input stores a bounded receipt, never partial evidence.
+Storage errors cannot guarantee a receipt and are returned to the caller.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+import os
+from pathlib import Path
+import sqlite3
+from typing import Any
+
+from .adapters import MAX_RECORD_BYTES, canonical_json, digest_json
+from .collection import (CollectedBatch, CollectionConfig, CollectionInputError, batch_summary,
+                         config_summary, load_batch, validate_batch_summary, validate_summary)
+from .envelope import (MAX_ENVELOPES, Envelope, envelope_to_record, observation_key,
+                       observation_ref, parse_binding, parse_envelope, project_events)
+from .health import (MAX_RECEIPTS, MAX_SOURCES, ImportReceipt, evaluate_health, parse_expectation,
+                     parse_receipt, receipt_to_record)
+from .replay import MAX_EVENTS, RULE_VERSION, analyse, event_to_record, parse_timestamp, strict_json_loads
+
+APPLICATION_ID = 0x534E544C  # SNTL; legacy evidence databases use application_id=0.
+DATABASE_VERSION = 1
+PROJECTION_VERSION = "origin-v1"
+MAX_BATCHES = 1000
+_SCHEMA = (
+    "CREATE TABLE sources (scope TEXT NOT NULL, source TEXT NOT NULL, document TEXT NOT NULL, "
+    "sha256 TEXT NOT NULL, PRIMARY KEY(scope,source))",
+    "CREATE TABLE batches (scope TEXT NOT NULL, batch_id TEXT NOT NULL, source TEXT NOT NULL, "
+    "document TEXT NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(scope,batch_id), "
+    "FOREIGN KEY(scope,source) REFERENCES sources(scope,source))",
+    "CREATE TABLE envelopes (scope TEXT NOT NULL, batch_id TEXT NOT NULL, line INTEGER NOT NULL, "
+    "document TEXT NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(scope,batch_id,line), "
+    "FOREIGN KEY(scope,batch_id) REFERENCES batches(scope,batch_id))",
+    "CREATE TABLE attempts (scope TEXT NOT NULL, sequence INTEGER NOT NULL, source TEXT NOT NULL, "
+    "document TEXT NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(scope,sequence), "
+    "FOREIGN KEY(scope,source) REFERENCES sources(scope,source))",
+    "CREATE TABLE scope_state (scope TEXT PRIMARY KEY, document TEXT NOT NULL, sha256 TEXT NOT NULL)",
+)
+
+
+class JournalError(ValueError):
+    """Invalid or inconsistent collection store; no unsafe repair is attempted."""
+
+
+def _clock(now: datetime | None) -> datetime:
+    value = datetime.now(timezone.utc) if now is None else now
+    if not isinstance(value, datetime) or value.utcoffset() is None:
+        raise JournalError("collection clock requires an aware timestamp")
+    return parse_timestamp(value.astimezone(timezone.utc).isoformat())
+
+
+def _open(path: Path, *, writable: bool) -> sqlite3.Connection:
+    path = path.absolute()
+    if path.is_symlink():
+        raise JournalError("collection path must not be a symbolic link")
+    created = False
+    if writable and not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0), 0o600)
+        os.close(fd)
+        created = True
+    if not path.is_file():
+        raise JournalError("collection store does not exist")
+    mode = "rw" if writable else "ro"
+    conn = sqlite3.connect(path.as_uri() + f"?mode={mode}", uri=True, timeout=5)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA trusted_schema=OFF")
+    try:
+        application = conn.execute("PRAGMA application_id").fetchone()[0]
+        version = conn.execute("PRAGMA user_version").fetchone()[0]
+        if created:
+            conn.execute("BEGIN IMMEDIATE")
+            for statement in _SCHEMA:
+                conn.execute(statement)
+            conn.execute(f"PRAGMA application_id={APPLICATION_ID}")
+            conn.execute(f"PRAGMA user_version={DATABASE_VERSION}")
+            conn.commit()
+        elif application != APPLICATION_ID or version != DATABASE_VERSION:
+            raise JournalError("not a supported collection ledger; no migration attempted")
+        return conn
+    except Exception:
+        conn.close()
+        raise
+
+
+def _decode(row: sqlite3.Row, *, limit: int = MAX_RECORD_BYTES) -> dict:
+    document = strict_json_loads(row["document"], max_bytes=limit)
+    if not isinstance(document, dict) or canonical_json(document) != row["document"] or digest_json(document) != row["sha256"]:
+        raise JournalError("collection document integrity check failed")
+    return document
+
+
+def _rows(conn: sqlite3.Connection, table: str, scope: str, maximum: int, order: str) -> list[sqlite3.Row]:
+    # Table/order names are fixed internal constants, never user input.
+    rows = conn.execute(f"SELECT * FROM {table} WHERE scope=? ORDER BY {order} LIMIT ?", (scope, maximum + 1)).fetchall()
+    if len(rows) > maximum:
+        raise JournalError("collection scope exceeds offline limits")
+    return rows
+
+
+def _state(scope: str, sources: list[dict], batches: list[dict], envelopes: list[dict], attempts: list[dict], events: list, findings: list) -> dict:
+    event_hash = digest_json([event_to_record(event) for event in events])
+    finding_hash = digest_json(findings)
+    evaluation_id = digest_json({"scope": scope, "rule_version": RULE_VERSION,
+                                 "projection_version": PROJECTION_VERSION,
+                                 "events": event_hash, "findings": finding_hash})
+    return {"schema_version": DATABASE_VERSION, "scope": scope, "rule_version": RULE_VERSION,
+            "projection_version": PROJECTION_VERSION, "source_set_sha256": digest_json(sources),
+            "batch_set_sha256": digest_json(batches), "envelope_set_sha256": digest_json(envelopes),
+            "attempt_set_sha256": digest_json(attempts), "evaluation_id": evaluation_id,
+            "event_set_sha256": event_hash, "finding_set_sha256": finding_hash}
+
+
+def _valid_batch(batch: CollectedBatch, summary: dict) -> None:
+    if (not isinstance(batch.envelopes, tuple)
+            or len(batch.envelopes) != summary["counts"]["accepted"]):
+        raise JournalError("batch requires immutable envelopes")
+    bindings = {canonical_json(b) for b in config_summary(batch.config)["origins"]}
+    lines = set()
+    for envelope in batch.envelopes:
+        raw = envelope_to_record(envelope)
+        binding = {"scope": envelope.origin.scope, "source": envelope.origin.source,
+                   "namespace": envelope.origin.namespace, "generation": envelope.origin.generation}
+        if (canonical_json(binding) not in bindings or envelope.raw_reference.input_sha256 != batch.input_sha256
+                or envelope.raw_reference.line in lines or envelope.raw_reference.line > summary["counts"]["lines"]):
+            raise JournalError("batch evidence differs from configured source or input")
+        lines.add(envelope.raw_reference.line)
+    if (len(batch.envelopes) != summary["counts"]["accepted"]
+            or len(project_events(batch.envelopes)) != summary["counts"]["unique"]
+            or lines.intersection(item["line"] for item in summary["rejections"])):
+        raise JournalError("batch evidence differs from accounting")
+
+
+def _inspect(conn: sqlite3.Connection, scope: str, now: datetime, *, require_state: bool = True) -> dict:
+    state_row = conn.execute("SELECT * FROM scope_state WHERE scope=?", (scope,)).fetchone()
+    if require_state and state_row is None:
+        raise JournalError("scope has no registered collection sources")
+    if conn.execute("PRAGMA foreign_key_check").fetchone():
+        raise JournalError("collection contains broken references")
+    sources = []
+    by_source = {}
+    for row in _rows(conn, "sources", scope, MAX_SOURCES, "source"):
+        record = _decode(row, limit=1_048_576)
+        summary = validate_summary(record)
+        if summary != record or (record["scope"], record["source"]) != (scope, row["source"]):
+            raise JournalError("stored source binding mismatch")
+        by_source[row["source"]] = record
+        sources.append(record)
+    if not sources:
+        raise JournalError("scope has no registered collection sources")
+    batches = []
+    by_batch = {}
+    for row in _rows(conn, "batches", scope, MAX_BATCHES, "batch_id"):
+        record = validate_batch_summary(_decode(row))
+        source = by_source.get(row["source"])
+        if (source is None or record["batch_id"] != row["batch_id"] or record["counts"]["rejected"] != 0
+                or record["configuration_sha256"] != source["configuration_sha256"]):
+            raise JournalError("stored collection batch differs from configuration")
+        by_batch[row["batch_id"]] = (row["source"], record)
+        batches.append({"source": row["source"], **record})
+    envelopes = []
+    objects = []
+    by_batch_envelopes: dict[str, list[Envelope]] = {key: [] for key in by_batch}
+    for row in _rows(conn, "envelopes", scope, MAX_ENVELOPES, "batch_id,line"):
+        record = _decode(row)
+        source_name, summary = by_batch[row["batch_id"]]
+        source = by_source[source_name]
+        origin = record.get("origin")
+        if not isinstance(origin, dict):
+            raise JournalError("invalid stored origin")
+        binding = {"scope": scope, "source": source_name,
+                   "namespace": origin.get("namespace"), "generation": origin.get("generation")}
+        if binding not in source["origins"]:
+            raise JournalError("stored envelope has an unconfigured original stream")
+        envelope = parse_envelope(record, parse_binding(binding))
+        if (envelope_to_record(envelope) != record or envelope.raw_reference.line != row["line"]
+                or envelope.raw_reference.line > summary["counts"]["lines"]
+                or envelope.raw_reference.input_sha256 != summary["input_sha256"]):
+            raise JournalError("stored envelope differs from input accounting")
+        by_batch_envelopes[row["batch_id"]].append(envelope)
+        objects.append(envelope)
+        envelopes.append(record)
+    for key, (_, summary) in by_batch.items():
+        group = by_batch_envelopes[key]
+        if len(group) != summary["counts"]["accepted"] or len(project_events(group)) != summary["counts"]["unique"]:
+            raise JournalError("stored collection batch has missing evidence")
+    attempts = []
+    receipts = []
+    seen_batches = set()
+    seen_observations = set()
+    seen_source_observations: dict[str, set] = {key: set() for key in by_source}
+    for index, row in enumerate(_rows(conn, "attempts", scope, MAX_RECEIPTS, "sequence"), start=1):
+        record = _decode(row)
+        if (set(record) != {"schema_version", "receipt", "configuration_sha256", "batch", "new_observations", "new_source_observations", "envelopes_added"}
+                or type(record["schema_version"]) is not int or record["schema_version"] != 1):
+            raise JournalError("invalid attempt fields")
+        receipt = parse_receipt(record["receipt"])
+        source = by_source.get(row["source"])
+        if (source is None or (receipt.scope, receipt.source, receipt.sequence) != (scope, row["source"], index)
+                or row["sequence"] != index or record["configuration_sha256"] != source["configuration_sha256"]):
+            raise JournalError("invalid ordered collection receipt")
+        summary = None if record["batch"] is None else validate_batch_summary(record["batch"])
+        for key in ("new_observations", "new_source_observations", "envelopes_added"):
+            if type(record[key]) is not int or not 0 <= record[key] <= 10_000:
+                raise JournalError("invalid attempt evidence counters")
+        if summary is None:
+            if (receipt.outcome != "failed" or receipt.accepted or receipt.skipped or receipt.rejected
+                    or receipt.is_retry or any(record[k] for k in ("new_observations", "new_source_observations", "envelopes_added"))):
+                raise JournalError("incomplete input receipt claims parsed evidence")
+        else:
+            counts = summary["counts"]
+            if (summary["configuration_sha256"] != source["configuration_sha256"]
+                    or (receipt.accepted, receipt.skipped, receipt.rejected) != tuple(counts[k] for k in ("accepted", "skipped", "rejected"))):
+                raise JournalError("receipt differs from batch accounting")
+            if receipt.outcome == "imported":
+                stored = by_batch.get(summary["batch_id"])
+                if stored != (receipt.source, summary):
+                    raise JournalError("successful receipt lacks its committed batch")
+                group = by_batch_envelopes[summary["batch_id"]]
+                keys = {observation_key(e) for e in group}
+                new_global = len(keys - seen_observations)
+                new_source = len(keys - seen_source_observations[receipt.source])
+                present = summary["batch_id"] in seen_batches
+                retry = present or (counts["accepted"] > 0 and new_source == 0)
+                latest = max((e.event.timestamp for e in group), default=None)
+                if ((record["new_observations"], record["new_source_observations"], record["envelopes_added"])
+                        != (new_global, new_source, 0 if present else len(group))
+                        or receipt.is_retry != retry or receipt.latest_event_at != latest):
+                    raise JournalError("retry or evidence receipt accounting mismatch")
+                seen_batches.add(summary["batch_id"])
+                seen_observations.update(keys)
+                seen_source_observations[receipt.source].update(keys)
+            elif (receipt.is_retry or any(record[k] for k in ("new_observations", "new_source_observations", "envelopes_added"))
+                  or (receipt.outcome == "rejected") != (counts["rejected"] > 0)):
+                raise JournalError("failed receipt claims committed evidence")
+        if receipt.heartbeat_at is not None:
+            raise JournalError("offline imports cannot claim a heartbeat")
+        attempts.append(record)
+        receipts.append(receipt)
+    if seen_batches != set(by_batch):
+        raise JournalError("collection batch is missing its committed receipt")
+    events = project_events(objects)
+    findings = sorted(analyse(events), key=lambda item: item["finding_id"])
+    expected = _state(scope, sources, batches, envelopes, attempts, events, findings)
+    if require_state and _decode(state_row) != expected:
+        raise JournalError("collection state fingerprint mismatch")
+    health = evaluate_health([parse_expectation(source["expectation"]) for source in sources], receipts, now=now)
+    return {"mode": "offline-collection-lab", "database_schema_version": DATABASE_VERSION,
+            "envelope_schema_version": 3, "scope": scope, "evaluation_id": expected["evaluation_id"],
+            "state_sha256": digest_json(expected), "sources": sources, "batches": batches,
+            "envelopes": envelopes, "attempts": attempts, "events": [event_to_record(event) for event in events],
+            "findings": findings, "health": health, "coverage": "unknown",
+            "_state": expected, "_objects": objects}
+
+
+def _write_state(conn: sqlite3.Connection, scope: str, now: datetime) -> dict:
+    view = _inspect(conn, scope, now, require_state=False)
+    state = view["_state"]
+    conn.execute("INSERT INTO scope_state VALUES (?,?,?) ON CONFLICT(scope) DO UPDATE SET document=excluded.document,sha256=excluded.sha256",
+                 (scope, canonical_json(state), digest_json(state)))
+    return view
+
+
+def _existing(conn: sqlite3.Connection, scope: str, now: datetime) -> dict | None:
+    if conn.execute("SELECT 1 FROM scope_state WHERE scope=?", (scope,)).fetchone():
+        return _inspect(conn, scope, now)
+    if any(conn.execute(f"SELECT 1 FROM {table} WHERE scope=? LIMIT 1", (scope,)).fetchone()
+           for table in ("sources", "batches", "envelopes", "attempts")):
+        raise JournalError("existing collection data is missing state")
+    return None
+
+
+def _register(conn: sqlite3.Connection, summary: dict) -> bool:
+    row = conn.execute("SELECT * FROM sources WHERE scope=? AND source=?", (summary["scope"], summary["source"])).fetchone()
+    if row is not None:
+        if _decode(row, limit=1_048_576) != summary:
+            raise JournalError("source configuration changed; use an explicit new source identity")
+        return False
+    count = conn.execute("SELECT COUNT(*) FROM sources WHERE scope=?", (summary["scope"],)).fetchone()[0]
+    if count >= MAX_SOURCES:
+        raise JournalError("source inventory exceeds offline limit")
+    conn.execute("INSERT INTO sources VALUES (?,?,?,?)", (summary["scope"], summary["source"], canonical_json(summary), digest_json(summary)))
+    return True
+
+
+def register(path: Path, config: CollectionConfig, *, now: datetime | None = None) -> dict:
+    summary, now = config_summary(config), _clock(now)
+    conn = _open(path, writable=True)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        _existing(conn, summary["scope"], now)
+        added = _register(conn, summary)
+        view = _write_state(conn, summary["scope"], now)
+        conn.commit()
+        return {"status": "registered", "source_added": added, "scope": summary["scope"],
+                "source": summary["source"], "state_sha256": view["state_sha256"]}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def record_attempt(path: Path, config: CollectionConfig, *, now: datetime,
+                   batch: CollectedBatch | None = None, failure_code: str | None = None) -> dict:
+    source, now = config_summary(config), _clock(now)
+    summary = None if batch is None else batch_summary(batch)
+    if batch is not None:
+        if config_summary(batch.config) != source:
+            raise JournalError("attempt configuration differs from parsed batch")
+        _valid_batch(batch, summary)
+    if (batch is None) != (failure_code is not None):
+        raise JournalError("attempt requires either a parsed batch or a failure code")
+    # Validate caller-supplied failure codes before creating a database.
+    if failure_code is not None:
+        receipt_to_record(ImportReceipt(1, source["scope"], source["source"], now, "failed", failure_code=failure_code))
+    conn = _open(path, writable=True)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        before = _existing(conn, source["scope"], now)
+        _register(conn, source)
+        existing_objects = [] if before is None else before["_objects"]
+        sequence = 1 if before is None else len(before["attempts"]) + 1
+        if sequence > MAX_RECEIPTS:
+            raise JournalError("attempt journal is full; no automatic history deletion")
+        new_global = new_source = added = 0
+        retry = False
+        latest = None
+        outcome = "failed" if batch is None else "rejected" if summary["counts"]["rejected"] else "imported"
+        failure_code = "rejected_records" if outcome == "rejected" else failure_code
+        if outcome == "imported":
+            all_keys = {observation_key(e) for e in existing_objects}
+            source_keys = {observation_key(e) for e in existing_objects if e.event.source == source["source"]}
+            incoming_keys = {observation_key(e) for e in batch.envelopes}
+            present = conn.execute("SELECT 1 FROM batches WHERE scope=? AND batch_id=?", (source["scope"], batch.batch_id)).fetchone() is not None
+            new_objects = [] if present else list(batch.envelopes)
+            existing_batches = 0 if before is None else len(before["batches"])
+            if (not present and (existing_batches >= MAX_BATCHES
+                                 or len(existing_objects) + len(new_objects) > MAX_ENVELOPES
+                                 or len(all_keys | incoming_keys) > MAX_EVENTS)):
+                raise JournalError("evidence ledger is full; no automatic history deletion")
+            try:
+                project_events([*existing_objects, *new_objects])
+            except ValueError:
+                outcome, failure_code = "failed", "event_conflict"
+            else:
+                if not present:
+                    conn.execute("INSERT INTO batches VALUES (?,?,?,?,?)",
+                                 (source["scope"], batch.batch_id, source["source"], canonical_json(summary), digest_json(summary)))
+                    conn.executemany("INSERT INTO envelopes VALUES (?,?,?,?,?)",
+                                     [(source["scope"], batch.batch_id, e.raw_reference.line,
+                                       canonical_json(envelope_to_record(e)), digest_json(envelope_to_record(e))) for e in batch.envelopes])
+                new_global, new_source = len(incoming_keys - all_keys), len(incoming_keys - source_keys)
+                added = len(new_objects)
+                retry = present or (summary["counts"]["accepted"] > 0 and new_source == 0)
+                latest = max((e.event.timestamp for e in batch.envelopes), default=None)
+        counts = {"accepted": 0, "skipped": 0, "rejected": 0} if summary is None else summary["counts"]
+        receipt = ImportReceipt(sequence, source["scope"], source["source"], now, outcome,
+                                counts["accepted"], counts["skipped"], counts["rejected"], retry,
+                                latest, None, failure_code)
+        entry = {"schema_version": 1, "receipt": receipt_to_record(receipt),
+                 "configuration_sha256": source["configuration_sha256"], "batch": summary,
+                 "new_observations": new_global, "new_source_observations": new_source, "envelopes_added": added}
+        conn.execute("INSERT INTO attempts VALUES (?,?,?,?,?)", (source["scope"], sequence, source["source"], canonical_json(entry), digest_json(entry)))
+        view = _write_state(conn, source["scope"], now)
+        conn.commit()
+        return {"status": outcome, "receipt_persisted": True, "scope": source["scope"], "source": source["source"],
+                "sequence": sequence, "is_retry": retry, "failure_code": failure_code,
+                "new_observations": new_global, "new_source_observations": new_source, "envelopes_added": added,
+                "scope_observations": len(view["events"]), "findings": len(view["findings"]),
+                "evaluation_id": view["evaluation_id"], "state_sha256": view["state_sha256"],
+                "counts": None if summary is None else summary["counts"],
+                "health": next(s for s in view["health"]["sources"] if s["source"] == source["source"])}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def collect(path: Path, config: CollectionConfig, input_path: Path, *, now: datetime | None = None) -> dict:
+    now = _clock(now)
+    config_summary(config)
+    if path.resolve() == input_path.resolve():
+        raise JournalError("collection input cannot be its own ledger")
+    try:
+        batch = load_batch(input_path, config)
+    except CollectionInputError as exc:
+        return record_attempt(path, config, now=now, failure_code=exc.code)
+    return record_attempt(path, config, now=now, batch=batch)
+
+
+def snapshot(path: Path, scope: str, *, now: datetime | None = None) -> dict:
+    now = _clock(now)
+    if not isinstance(scope, str) or not scope or len(scope) > 128:
+        raise JournalError("an explicit scope is required")
+    conn = _open(path, writable=False)
+    try:
+        conn.execute("BEGIN")
+        view = _inspect(conn, scope, now)
+        conn.rollback()
+        return {k: v for k, v in view.items() if not k.startswith("_")}
+    finally:
+        conn.close()
+
+
+def backup(path: Path, destination: Path) -> None:
+    if path.resolve() == destination.resolve() or destination.exists() or destination.is_symlink():
+        raise JournalError("backup requires a new destination")
+    src = _open(path, writable=False)
+    target = None
+    try:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(destination, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0), 0o600)
+        os.close(fd)
+        target = sqlite3.connect(destination)
+        src.backup(target)
+        if target.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+            raise JournalError("collection backup integrity check failed")
+    finally:
+        if target is not None:
+            target.close()
+        src.close()

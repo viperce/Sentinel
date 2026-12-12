@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "description": "Six deliberately selected original-observation scenarios for comparing the unchanged toy rule before and after explicit-provenance projection. Every event and incident label is synthetic.",
+  "positive_definition": "The scenario author stipulates unauthorised authentication activity; intent is not inferred from rule output.",
+  "defaults": {
+    "scope_prefix": "synthetic-provenance",
+    "namespace": "synthetic-endpoint.security",
+    "generation": "generation-1",
+    "principal": "identity:synthetic-user",
+    "asset": "asset:synthetic-endpoint"
+  },
+  "scenarios": [
+    {
+      "name": "forwarded_one_failure",
+      "description": "One legitimate mistyped password is forwarded by three collectors. One later legitimate success follows. There are two original observations, not four independent observations.",
+      "incident_expected": false,
+      "expected_legacy_findings": 1,
+      "expected_origin_findings": 0,
+      "observations": [
+        {"native_id": "101", "timestamp": "2026-01-01T08:00:00Z", "kind": "auth.failure", "copies": ["collector-a", "collector-b", "collector-c"]},
+        {"native_id": "102", "timestamp": "2026-01-01T08:01:00Z", "kind": "auth.success", "copies": ["collector-a"]}
+      ]
+    },
+    {
+      "name": "distinct_failed_attempts",
+      "description": "Three separately generated malicious failed authentications precede a successful unauthorised login. The original attempts have different native identifiers; projection must preserve all of them.",
+      "incident_expected": true,
+      "expected_legacy_findings": 1,
+      "expected_origin_findings": 1,
+      "observations": [
+        {"native_id": "101", "timestamp": "2026-01-01T08:00:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "102", "timestamp": "2026-01-01T08:01:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "103", "timestamp": "2026-01-01T08:02:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "104", "timestamp": "2026-01-01T08:03:00Z", "kind": "auth.success", "copies": ["collector-a"]}
+      ]
+    },
+    {
+      "name": "independent_origin_namespaces",
+      "description": "Three independent original streams report separate malicious attempts with coincident native IDs and timestamps against one synthetic identity and asset. Their configured namespaces are distinct and must not be collapsed by text similarity.",
+      "incident_expected": true,
+      "expected_legacy_findings": 1,
+      "expected_origin_findings": 1,
+      "observations": [
+        {"native_id": "101", "namespace": "original-stream-a", "timestamp": "2026-01-01T08:00:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "101", "namespace": "original-stream-b", "timestamp": "2026-01-01T08:00:00Z", "kind": "auth.failure", "copies": ["collector-b"]},
+        {"native_id": "101", "namespace": "original-stream-c", "timestamp": "2026-01-01T08:00:00Z", "kind": "auth.failure", "copies": ["collector-c"]},
+        {"native_id": "102", "namespace": "original-stream-a", "timestamp": "2026-01-01T08:01:00Z", "kind": "auth.success", "copies": ["collector-a"]}
+      ]
+    },
+    {
+      "name": "explicit_generation_reset",
+      "description": "The synthetic original log is reset between the first and second malicious failed authentications. Native ID 1 is reused in a separately configured generation; both observations remain necessary to the later three-failure sequence. The generation transition is supplied explicitly, not detected automatically.",
+      "incident_expected": true,
+      "expected_legacy_findings": 1,
+      "expected_origin_findings": 1,
+      "observations": [
+        {"native_id": "1", "generation": "before-reset", "timestamp": "2026-01-01T08:00:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "1", "generation": "after-reset", "timestamp": "2026-01-01T08:01:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "2", "generation": "after-reset", "timestamp": "2026-01-01T08:02:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "3", "generation": "after-reset", "timestamp": "2026-01-01T08:03:00Z", "kind": "auth.success", "copies": ["collector-a"]}
+      ]
+    },
+    {
+      "name": "legitimate_typing_mistakes",
+      "description": "A legitimate operator mistypes a password three distinct times, then succeeds. Better provenance does not give the toy rule access to intent; its review finding remains a false positive under this stipulated incident label.",
+      "incident_expected": false,
+      "expected_legacy_findings": 1,
+      "expected_origin_findings": 1,
+      "observations": [
+        {"native_id": "201", "timestamp": "2026-01-01T08:00:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "202", "timestamp": "2026-01-01T08:01:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "203", "timestamp": "2026-01-01T08:02:00Z", "kind": "auth.failure", "copies": ["collector-a"]},
+        {"native_id": "204", "timestamp": "2026-01-01T08:03:00Z", "kind": "auth.success", "copies": ["collector-a"]}
+      ]
+    },
+    {
+      "name": "stolen_password_first_success",
+      "description": "An unauthorised operator uses an already stolen password successfully on the first attempt. No failed-authentication sequence exists, so this rule misses the stipulated incident in both paths.",
+      "incident_expected": true,
+      "expected_legacy_findings": 0,
+      "expected_origin_findings": 0,
+      "observations": [
+        {"native_id": "301", "timestamp": "2026-01-01T08:00:00Z", "kind": "auth.success", "copies": ["collector-a"]}
+      ]
+    }
+  ],
+  "conflict_probe": {
+    "scenario": "explicit_generation_reset",
+    "description": "Replay the same reset scenario after incorrectly assigning every observation to one unchanged generation. Reused native ID 1 has conflicting original times and must reject the projection. This integrity check is excluded from the incident classification counts.",
+    "replacement_generation": "incorrectly-unchanged",
+    "expected": "conflicting_original_observation"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "mode": "offline-synthetic-provenance-comparison",
+  "runs": 1,
+  "run_at_utc": "2026-12-12T09:35:05.975071+00:00",
+  "envelope_schema_version": 3,
+  "rule": "LAB-AUTH-001",
+  "unchanged_rule_version": "0.0.3",
+  "environment": {
+    "python": "3.12.16",
+    "implementation": "CPython",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "source_sha256": {
+    "sentinel/replay.py": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694",
+    "sentinel/envelope.py": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912",
+    "sentinel/adapters.py": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79",
+    "sentinel/report.py": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a",
+    "scripts/benchmark_provenance.py": "192b9a83347d650649593318844c4e51e291506e4aeee45777aaa949d55fc2f3"
+  },
+  "corpus_sha256": "3061811f6d1835a1c74b1d7d27afdf9d5a29a0bca7f236744b4da9e1acf4f08d",
+  "results_sha256": "0473cbd2da9c3be36ebe4be6ff37a85a4ea7a648d9203d4159800e5a57789d76",
+  "positive_definition": "The scenario author stipulates unauthorised authentication activity; intent is not inferred from rule output.",
+  "detector_positive_definition": "At least one LAB-AUTH-001 review finding in a scenario.",
+  "labels": "Stipulated synthetic intent declared before execution, independently of observed detector output.",
+  "results": {
+    "classification_totals_on_selected_cases": {
+      "legacy_collector_events": {
+        "true_positive": 3,
+        "false_positive": 2,
+        "true_negative": 0,
+        "false_negative": 1
+      },
+      "origin_projected_events": {
+        "true_positive": 3,
+        "false_positive": 1,
+        "true_negative": 1,
+        "false_negative": 1
+      }
+    },
+    "scenarios": [
+      {
+        "name": "forwarded_one_failure",
+        "description": "One legitimate mistyped password is forwarded by three collectors. One later legitimate success follows. There are two original observations, not four independent observations.",
+        "incident_expected": false,
+        "underlying_observations": 2,
+        "forwarded_envelopes": 4,
+        "projected_observations": 2,
+        "input_sha256": "183c881717d952a28ba773f37b6d56da2e09f9ad2e761d77c2528659802e499a",
+        "envelopes_sha256": "a0d3f3dcfb31108a588573c98d670365f9d9d101bc67e41bc1dba944d0731ade",
+        "projected_events_sha256": "f444a16034b533ed71057dbf7087e9f2c44a747b4e9c36e4358c301d7935dd95",
+        "expected_findings": {
+          "legacy": 1,
+          "origin": 0
+        },
+        "legacy": {
+          "findings": 1,
+          "classification": "false_positive",
+          "findings_sha256": "0b7eac32bf02ffe318de5334b68d6ec527b1fee9845ef25cf4d7ddefb3781263"
+        },
+        "origin": {
+          "findings": 0,
+          "classification": "true_negative",
+          "findings_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "contract_passed": true
+      },
+      {
+        "name": "distinct_failed_attempts",
+        "description": "Three separately generated malicious failed authentications precede a successful unauthorised login. The original attempts have different native identifiers; projection must preserve all of them.",
+        "incident_expected": true,
+        "underlying_observations": 4,
+        "forwarded_envelopes": 4,
+        "projected_observations": 4,
+        "input_sha256": "0fbeac4e5be3b2927cbe01aaeb5b2720307434d19cdea5bcd541bbc6d011ff0a",
+        "envelopes_sha256": "07304d171c73c4b28419ff2474eddf6fd9df860f9c7e7fcc2d053327556f0802",
+        "projected_events_sha256": "5deb09974113b11a8f452846de2aa1755931e4771dea5faf077bc4cc9d5fb63e",
+        "expected_findings": {
+          "legacy": 1,
+          "origin": 1
+        },
+        "legacy": {
+          "findings": 1,
+          "classification": "true_positive",
+          "findings_sha256": "12feb32b8a04331f381abee3ddc36a7a0b019150ee855f2a000b8965ef80ecc9"
+        },
+        "origin": {
+          "findings": 1,
+          "classification": "true_positive",
+          "findings_sha256": "f1a37a76e798feea1769e4f66c95f57fd54f6d7f737431e5394d056f0c7e64c2"
+        },
+        "contract_passed": true
+      },
+      {
+        "name": "independent_origin_namespaces",
+        "description": "Three independent original streams report separate malicious attempts with coincident native IDs and timestamps against one synthetic identity and asset. Their configured namespaces are distinct and must not be collapsed by text similarity.",
+        "incident_expected": true,
+        "underlying_observations": 4,
+        "forwarded_envelopes": 4,
+        "projected_observations": 4,
+        "input_sha256": "c4b2e81bfd4f09654fe951b52bb670ead326edfe1e329df9d4e963ba7d396823",
+        "envelopes_sha256": "3283f4fec17260ba5a8d5a3e8e34a0ae2e51c29dcf00a7e24c046798cc07d207",
+        "projected_events_sha256": "713e6813a99f4819db01a03e69e46d6e08d7dce4f94ee80f66737573e245a75c",
+        "expected_findings": {
+          "legacy": 1,
+          "origin": 1
+        },
+        "legacy": {
+          "findings": 1,
+          "classification": "true_positive",
+          "findings_sha256": "5e6e41c223b54f16b2ccef6c60c9eae656602507b4ecee5b7344e2a38fca5ec0"
+        },
+        "origin": {
+          "findings": 1,
+          "classification": "true_positive",
+          "findings_sha256": "77f017496e7b5c954808a60128255b75257e4dfaccd3a8d8d2138614c9c70170"
+        },
+        "contract_passed": true
+      },
+      {
+        "name": "explicit_generation_reset",
+        "description": "The synthetic original log is reset between the first and second malicious failed authentications. Native ID 1 is reused in a separately configured generation; both observations remain necessary to the later three-failure sequence. The generation transition is supplied explicitly, not detected automatically.",
+        "incident_expected": true,
+        "underlying_observations": 4,
+        "forwarded_envelopes": 4,
+        "projected_observations": 4,
+        "input_sha256": "f72768f0ad4dd6871897d8fef2649367438524e7b9292e9fe3fc5a048351c137",
+        "envelopes_sha256": "7a3d483887928e57a3f2c43e765bbc3774d64c9d727cd76e46b9060848ee5081",
+        "projected_events_sha256": "8173a66f025b517b99852897458fa5a2888964fd477d84b922c8d231f0e35372",
+        "expected_findings": {
+          "legacy": 1,
+          "origin": 1
+        },
+        "legacy": {
+          "findings": 1,
+          "classification": "true_positive",
+          "findings_sha256": "771e2ffef0ac8d55ebeb476c4988ffad629ff8ee70fbe5deb494937de2f18f1c"
+        },
+        "origin": {
+          "findings": 1,
+          "classification": "true_positive",
+          "findings_sha256": "715579e287447aaf1850f50e57e3d71fd4cd5cab412e20561285749538bc9a1f"
+        },
+        "contract_passed": true
+      },
+      {
+        "name": "legitimate_typing_mistakes",
+        "description": "A legitimate operator mistypes a password three distinct times, then succeeds. Better provenance does not give the toy rule access to intent; its review finding remains a false positive under this stipulated incident label.",
+        "incident_expected": false,
+        "underlying_observations": 4,
+        "forwarded_envelopes": 4,
+        "projected_observations": 4,
+        "input_sha256": "29bdbcf1e67fc0f03f5cd99436020cadcbc5febfa2f28c19c95bb6c8aab091bd",
+        "envelopes_sha256": "80935585db31ad699f25425de272662a7f7234385384c156bccb43421c1c23f8",
+        "projected_events_sha256": "9cd134fc56d69287a0b1141339f34dd670ac7da28de66dc251a6c2bf5de82b2b",
+        "expected_findings": {
+          "legacy": 1,
+          "origin": 1
+        },
+        "legacy": {
+          "findings": 1,
+          "classification": "false_positive",
+          "findings_sha256": "c2d46bed8f916aed41366ad0cc5c16e977e8572f0bc0a2eedd3cc68af71e45ff"
+        },
+        "origin": {
+          "findings": 1,
+          "classification": "false_positive",
+          "findings_sha256": "1fd1d5cbd91ad30e021b7cb3542ff501581896d084ee3ea2376cf354cf184371"
+        },
+        "contract_passed": true
+      },
+      {
+        "name": "stolen_password_first_success",
+        "description": "An unauthorised operator uses an already stolen password successfully on the first attempt. No failed-authentication sequence exists, so this rule misses the stipulated incident in both paths.",
+        "incident_expected": true,
+        "underlying_observations": 1,
+        "forwarded_envelopes": 1,
+        "projected_observations": 1,
+        "input_sha256": "8f67617c3e8159a40755058f46426ae45436493734ea9879f48c79015583473b",
+        "envelopes_sha256": "526cc2a5af1525fd4af9f21d06b599329efd255fdc90201768a9c240ef5f2d45",
+        "projected_events_sha256": "ca193575325ad12ef280bca57ed615938d31c4168838faaa77ee404560998a7f",
+        "expected_findings": {
+          "legacy": 0,
+          "origin": 0
+        },
+        "legacy": {
+          "findings": 0,
+          "classification": "false_negative",
+          "findings_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "origin": {
+          "findings": 0,
+          "classification": "false_negative",
+          "findings_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "contract_passed": true
+      }
+    ],
+    "conflict_probe": {
+      "name": "reused_native_id_without_new_generation",
+      "description": "Replay the same reset scenario after incorrectly assigning every observation to one unchanged generation. Reused native ID 1 has conflicting original times and must reject the projection. This integrity check is excluded from the incident classification counts.",
+      "expected": "conflicting_original_observation",
+      "rejected_as_conflict": true,
+      "included_in_incident_counts": false,
+      "envelopes_sha256": "764f1e8054e29179fc822f1a05d471c49fea7ec7aa769410eaa4de6f481f6694"
+    },
+    "contracts": {
+      "scenario_count": 6,
+      "scenario_pass_count": 6,
+      "conflict_probe_passed": true,
+      "all_passed": true
+    }
+  },
+  "limitations": [
+    "These deliberately selected scenarios are not representative production threat frequencies or accuracy estimates.",
+    "The experiment compares the same unchanged toy detector on collector copies and on original-observation projection, not competing products.",
+    "Original namespaces and log generations are explicitly configured; authentication and automatic reset detection are not implemented.",
+    "Legitimate repeated typing mistakes remain a false positive; a stolen password succeeding immediately remains a miss.",
+    "Partial record metadata does not establish complete event-stream or network coverage.",
+    "The conflict probe is an integrity check, not a security finding or an incident-classification sample.",
+    "No Wazuh service, real telemetry, live collection, throughput benchmark or production deployment was run."
+  ]
+}

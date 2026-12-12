@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-12",
+  "project_version": "0.0.4",
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "linux",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0",
+    "pip": "26.2.2"
+  },
+  "scope": "Local backend build and isolated installation with existing tooling; no dependency resolution, publication, or clean-host VM.",
+  "sources_at_build": {
+    "pyproject.toml": {
+      "bytes": 1047,
+      "sha256": "3221f313f83f1f608c7743fcfbc9d2d65eedd8add436b7c0e29c7dbee793dbdb"
+    },
+    "README.md": {
+      "bytes": 8859,
+      "sha256": "ba3c125e20d488c66fb7222cdc97c7ee18a511fa52df0be60d2fd933d25e88aa"
+    },
+    "sentinel/__init__.py": {
+      "bytes": 92,
+      "sha256": "20ed3480a4585b34f756292499aa405bea9da2c4904502092123a487fd6a9ba2"
+    },
+    "sentinel/__main__.py": {
+      "bytes": 3600,
+      "sha256": "5215b7caadecde6e5d746b91e35b0ba0ca05c6d409c7cba9930c98fcf05b8ce8"
+    },
+    "sentinel/adapters.py": {
+      "bytes": 11431,
+      "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+    },
+    "sentinel/collection.py": {
+      "bytes": 16421,
+      "sha256": "7ca3409193081519face8540943c23ec13019e5f51733e7f6ea9ae56f9608dcd"
+    },
+    "sentinel/collection_cli.py": {
+      "bytes": 3430,
+      "sha256": "8c5389588a32bc8f6843a33d7341e85950100293165d8827720bae04a9e63a76"
+    },
+    "sentinel/collection_report.py": {
+      "bytes": 11745,
+      "sha256": "29f60a14c942ce8313eef29a2ed36592b3dd60fd02c3c4994023d8d061816d14"
+    },
+    "sentinel/envelope.py": {
+      "bytes": 11793,
+      "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+    },
+    "sentinel/evidence.py": {
+      "bytes": 18634,
+      "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+    },
+    "sentinel/health.py": {
+      "bytes": 16765,
+      "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+    },
+    "sentinel/journal.py": {
+      "bytes": 24659,
+      "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+    },
+    "sentinel/replay.py": {
+      "bytes": 13125,
+      "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+    },
+    "sentinel/report.py": {
+      "bytes": 7607,
+      "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    }
+  },
+  "sources_unchanged_at_end_of_check": true,
+  "wheel": {
+    "filename": "sentinel_lab_prototype-0.0.4-py3-none-any.whl",
+    "bytes": 48754,
+    "sha256": "ae63bcf7e3baa5efb281a57a2dfa68a36d763d1f9893b60e3fa0570924f620da",
+    "members": [
+      "sentinel/__init__.py",
+      "sentinel/__main__.py",
+      "sentinel/adapters.py",
+      "sentinel/collection.py",
+      "sentinel/collection_cli.py",
+      "sentinel/collection_report.py",
+      "sentinel/envelope.py",
+      "sentinel/evidence.py",
+      "sentinel/health.py",
+      "sentinel/journal.py",
+      "sentinel/replay.py",
+      "sentinel/report.py",
+      "sentinel_lab_prototype-0.0.4.dist-info/METADATA",
+      "sentinel_lab_prototype-0.0.4.dist-info/RECORD",
+      "sentinel_lab_prototype-0.0.4.dist-info/WHEEL",
+      "sentinel_lab_prototype-0.0.4.dist-info/top_level.txt"
+    ],
+    "metadata": "Metadata-Version: 2.4\nName: sentinel-lab-prototype\nVersion: 0.0.4\nSummary: Experimental local evidence replay and security monitoring integration\nClassifier: Private :: Do Not Upload\nClassifier: Development Status :: 2 - Pre-Alpha\nClassifier: Programming Language :: Python :: 3\nClassifier: Programming Language :: Python :: 3.11\nClassifier: Programming Language :: Python :: 3.12\nRequires-Python: >=3.11\nDescription-Content-Type: text/markdown\n\n# Sentinel \u2014 an evidence-first monitoring integration lab\n\n**Version 0.0.4 \u00b7 private development \u00b7 offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.\n\nThe current deliverable is a working **offline integration laboratory**, with bounded file import, explicitly configured original-event provenance, durable collection-failure accounting, deterministic example detections, transactional SQLite evidence, local HTML reports, and backup verification. A complete SIEM, production collector, deployable VM, and operational integrations remain future milestones.\n\n## Start or resume here\n\n- [Progress and completed checkpoints](docs/PROGRESS.md)\n- [Next steps and session handoff](docs/NEXT-STEPS.md)\n- [Primary-source platform review](docs/research/PLATFORMS-2026-12-11.md)\n- [Network and investigation tools review](docs/research/NETWORK-2026-12-11.md)\n- [Offline contract and limits](docs/OFFLINE-LAB.md)\n- [Versioned collection and provenance contract](docs/COLLECTION-LAB.md)\n- [Wazuh isolated-lab runbook](docs/lab/WAZUH-LAB.md) and [acceptance gates](docs/lab/ACCEPTANCE.md)\n- [Development boundaries](AGENTS.md)\n\n## What works today\n\n| Capability | Implemented scope |\n|---|---|\n| Input | Local JSONL files; original normalized v2 fixtures, or a narrow Wazuh Windows export adapter |\n| Identity | Configured organisation/site namespace, source instance, agent/computer binding and explicit account mapping |\n| Wazuh mapping | Windows Security 4624/4625 observations; source event time, stable record identity and duplicate wrapper suppression |\n| Original observations | v3 envelopes retain deliveries separately; explicitly shared original stream/generation/native IDs deduplicate across collectors |\n| Collection health | Configured source inventory, unknown/stale/degraded/current states, separate original-event and import freshness, injected clock |\n| Failure accounting | Bounded rejected/failed attempt receipts; rejected batches contribute no partial evidence; retries cannot hide failures |\n| Example rules | Repeated failed authentication followed by success; reported backup/device health events |\n| Evidence | Canonical records, source-line SHA-256 fingerprints, batch accounting, deterministic finding IDs and rule version |\n| Storage | Atomic import, conflict rejection, idempotent retry, bounded recomputation on late input, consistency checks |\n| Presentation | Self-contained HTML with escaped values, evidence links and explicit unknown live coverage |\n| Recovery | SQLite backup and verification of a restored copy |\n| Validation | Standard-library tests, independent adversarial review and synthetic benchmark tooling |\n\nWazuh, LibreNMS, Suricata and other engines have **not** been installed or tested against live telemetry in this environment. Input fixtures are synthetic. This prototype is not yet OCSF-compatible and does not execute Sigma rules. Its example rules do not establish compromise or production detection accuracy.\n\n## Run the new collection demonstration\n\nRequires Python 3.11+ with SQLite; runtime dependencies are all in the standard library. From the repository root:\n\n```bash\npython3 scripts/check_project.py\npython3 -m unittest discover -s tests -v\npython3 scripts/demo_collection.py --directory local-data/collection-demo\n```\n\nThe output directory must be new. Open `local-data/collection-demo/collection-report.html` locally. The demonstration also writes a verified JSON export, ledger, consistent backup and command/acceptance record. On Windows, `py -3` can replace `python3`.\n\nExpected synthetic result: **6 original observations, 11 delivery records, 3 review findings and 5 import attempts**. One attempt is rejected; a subsequent retry cannot clear that failure. At the fixed demonstration clock, one source is degraded, two have current file evidence and one registered source remains unknown. Live coverage remains unknown for every source.\n\nThis new path uses `python3 -m sentinel collection ...` and a separately identified database format. The original commands below still read older evidence. There is no automatic migration, combined cross-store analysis, inferred log generation or live collection. See [collection commands and limits](docs/COLLECTION-LAB.md), the [example report](docs/examples/collection-report.html), and [the provenance experiment](docs/validation/provenance-2026-12-12.json).\n\n## Run the compatible v2 demonstration\n\nRequires Python 3.11 or newer with the standard `sqlite3` module. No external Python dependencies, administrative privileges, live credentials or network connections are required. Run from the repository root.\n\n```bash\npython3 scripts/check_project.py\npython3 -m unittest discover -s tests -v\n\npython3 -m sentinel import --config examples/wazuh-source.json --input fixtures/wazuh-windows.jsonl --database local-data/demo.sqlite\npython3 -m sentinel import --config examples/health-source.json --input fixtures/normalized-health.jsonl --database local-data/demo.sqlite\n\npython3 -m sentinel verify --database local-data/demo.sqlite --scope example-lab\npython3 -m sentinel report --database local-data/demo.sqlite --scope example-lab --output local-data/demo-report.html\npython3 -m sentinel export --database local-data/demo.sqlite --scope example-lab --output local-data/demo-evidence.json\n\npython3 -m sentinel backup --database local-data/demo.sqlite --output local-data/demo-backup.sqlite\npython3 -m sentinel verify --database local-data/demo-backup.sqlite --scope example-lab\n```\n\nOn Windows, use `py -3` in place of `python3` when appropriate. No server process is started. Open the generated HTML file locally.\n\nExpected result: **6 unique events, 3 findings for review, 2 unsupported records and 1 duplicate Wazuh wrapper**. Repeating an import adds zero new events. Report/export/backup paths must be new filenames; existing files are never overwritten by these commands. A rejected input batch exits with code 2 and leaves evidence unchanged. A failed first import does not create a database.\n\nThe original demonstration command remains available:\n\n```bash\npython3 -m sentinel.replay fixtures/synthetic-events.jsonl\n```\n\n## Design direction\n\nStart with Wazuh as the endpoint-security baseline, one infrastructure monitor (LibreNMS first for network-heavy deployments; Zabbix remains an alternative), and an optional separate Suricata sensor. Evaluate case management, richer network metadata, threat intelligence and automation only when an observed workflow justifies the additional components. Current source pins and unresolved artifact checks are recorded in [deployment/candidates.json](deployment/candidates.json); unvalidated profiles are explicitly marked `not_deployable`.\n\nOur original work should improve evidence handling, identity mapping, collection health, interoperability and operator workflow. Upstream detectors and pollers remain independently replaceable. Broader decisions are in [architecture](docs/ARCHITECTURE.md), [the roadmap](docs/ROADMAP.md) and [the benchmark plan](docs/BENCHMARKS.md).\n\n## Operating limits\n\nThis is a bounded, single-operator file-analysis tool: at most 10,000 input lines, 64 KiB per adapter record and 16 MiB per file. The new collection ledger allows 10,000 original observations, 50,000 delivery envelopes, 1,000 sources, 1,000 attempts and 1,000 committed batches per scope. Rejection details retain at most 20 safe line/code samples per attempt. Bounds fail closed without deleting history. The earlier v2 store retains its documented limits, and the original replay reader retains its smaller 16-KiB line limit. There is no listener, live poller, background scheduler, agent rollout or response action.\n\nNamespace separation is not authentication or multi-tenant access control. Database hashes and consistency checks detect certain accidental or incomplete alterations; an attacker who controls the database can rewrite both content and hashes. Keep original source files separately if original payload preservation is required. Source-line fingerprints alone cannot reconstruct them.\n\n## Publication and ownership\n\nThe working name and the original-code licence remain open decisions before public release. No upstream package is bundled. Upstream source code, images, rule sets, feeds and data retain their own terms. Research includes projects that are commercial or partly source-available; inclusion in a comparison is not approval to redistribute them.\n\nKeep deployment-specific configuration in a separate private repository and keep secrets outside Git altogether. See [security boundaries](docs/SECURITY.md). GitHub is the durable source of project code, decisions, test evidence and continuation notes.\n"
+  },
+  "checks": {
+    "staged_version_is_0.0.4": true,
+    "exactly_one_wheel_built": true,
+    "wheel_has_no_runtime_requires_dist": true,
+    "wheel_contains_only_package_and_distinfo": true,
+    "wheel_module_bytes_match_staged_sources": true,
+    "installed_import_version_is_0.0.4": true,
+    "installed_module_is_inside_new_venv": true,
+    "checkout_and_staging_absent_from_import_path": true,
+    "only_sentinel_distribution_in_fresh_venv": true,
+    "system_site_packages_disabled": true,
+    "installed_cli_exposes_legacy_and_collection_commands": true,
+    "installed_collection_import_four_events_one_finding": true,
+    "installed_retry_adds_no_observations": true,
+    "installed_rejection_is_durable_without_partial_events": true,
+    "installed_failure_degrades_health": true,
+    "installed_export_contains_expected_durable_history": true,
+    "installed_report_written": true,
+    "installed_backup_restores_equal_state": true,
+    "installed_legacy_reader_still_operates": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-c",
+        "import sys; sys.addaudithook(lambda event,args: (_ for _ in ()).throw(RuntimeError('network prohibited')) if event.startswith('socket.') else None); import setuptools.build_meta as backend; print(backend.build_wheel('dist'))"
+      ],
+      "cwd": "<temporary-directory>/source",
+      "exit_code": 0,
+      "stdout": "running bdist_wheel\nrunning build\nrunning build_py\ncreating build/lib/sentinel\ncopying sentinel/report.py -> build/lib/sentinel\ncopying sentinel/replay.py -> build/lib/sentinel\ncopying sentinel/journal.py -> build/lib/sentinel\ncopying sentinel/health.py -> build/lib/sentinel\ncopying sentinel/evidence.py -> build/lib/sentinel\ncopying sentinel/envelope.py -> build/lib/sentinel\ncopying sentinel/collection_report.py -> build/lib/sentinel\ncopying sentinel/collection_cli.py -> build/lib/sentinel\ncopying sentinel/collection.py -> build/lib/sentinel\ncopying sentinel/adapters.py -> build/lib/sentinel\ncopying sentinel/__main__.py -> build/lib/sentinel\ncopying sentinel/__init__.py -> build/lib/sentinel\nrunning egg_info\ncreating sentinel_lab_prototype.egg-info\nwriting sentinel_lab_prototype.egg-info/PKG-INFO\nwriting dependency_links to sentinel_lab_prototype.egg-info/dependency_links.txt\nwriting top-level names to sentinel_lab_prototype.egg-info/top_level.txt\nwriting manifest file 'sentinel_lab_prototype.egg-info/SOURCES.txt'\nreading manifest file 'sentinel_lab_prototype.egg-info/SOURCES.txt'\nwriting manifest file 'sentinel_lab_prototype.egg-info/SOURCES.txt'\ninstalling to build/bdist.linux-x86_64/wheel\nrunning install\nrunning install_lib\ncreating build/bdist.linux-x86_64/wheel\ncreating build/bdist.linux-x86_64/wheel/sentinel\ncopying build/lib/sentinel/__init__.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/__main__.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/adapters.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/collection.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/collection_cli.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/collection_report.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/envelope.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/evidence.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/health.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/journal.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/replay.py -> build/bdist.linux-x86_64/wheel/./sentinel\ncopying build/lib/sentinel/report.py -> build/bdist.linux-x86_64/wheel/./sentinel\nrunning install_egg_info\nCopying sentinel_lab_prototype.egg-info to build/bdist.linux-x86_64/wheel/./sentinel_lab_prototype-0.0.4-py3.12.egg-info\nrunning install_scripts\ncreating build/bdist.linux-x86_64/wheel/sentinel_lab_prototype-0.0.4.dist-info/WHEEL\ncreating '<temporary-directory>/source/dist/.tmp-381jaxcz/sentinel_lab_prototype-0.0.4-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it\nadding 'sentinel/__init__.py'\nadding 'sentinel/__main__.py'\nadding 'sentinel/adapters.py'\nadding 'sentinel/collection.py'\nadding 'sentinel/collection_cli.py'\nadding 'sentinel/collection_report.py'\nadding 'sentinel/envelope.py'\nadding 'sentinel/evidence.py'\nadding 'sentinel/health.py'\nadding 'sentinel/journal.py'\nadding 'sentinel/replay.py'\nadding 'sentinel/report.py'\nadding 'sentinel_lab_prototype-0.0.4.dist-info/METADATA'\nadding 'sentinel_lab_prototype-0.0.4.dist-info/WHEEL'\nadding 'sentinel_lab_prototype-0.0.4.dist-info/top_level.txt'\nadding 'sentinel_lab_prototype-0.0.4.dist-info/RECORD'\nremoving build/bdist.linux-x86_64/wheel\nsentinel_lab_prototype-0.0.4-py3-none-any.whl\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-m",
+        "venv",
+        "--without-pip",
+        "<temporary-directory>/venv"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-m",
+        "pip",
+        "--python",
+        "<temporary-directory>/venv/bin/python",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--no-compile",
+        "--no-cache-dir",
+        "--disable-pip-version-check",
+        "<temporary-directory>/source/dist/sentinel_lab_prototype-0.0.4-py3-none-any.whl"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "Processing <temporary-directory>/source/dist/sentinel_lab_prototype-0.0.4-py3-none-any.whl\nInstalling collected packages: sentinel-lab-prototype\nSuccessfully installed sentinel-lab-prototype-0.0.4\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-c",
+        "import importlib.metadata as m,json,pathlib,sys,sentinel,sentinel.__main__,sentinel.collection,sentinel.envelope,sentinel.health,sentinel.journal; print(json.dumps({\"version\":sentinel.__version__,\"module\":sentinel.__file__,\"prefix\":sys.prefix,\"base_prefix\":sys.base_prefix,\"sys_path\":sys.path,\"distributions\":sorted(d.metadata[\"Name\"] for d in m.distributions())}))"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\"version\": \"0.0.4\", \"module\": \"<temporary-directory>/venv/lib/python3.12/site-packages/sentinel/__init__.py\", \"prefix\": \"<temporary-directory>/venv\", \"base_prefix\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python\", \"sys_path\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python312.zip\", \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12\", \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/lib-dynload\", \"<temporary-directory>/venv/lib/python3.12/site-packages\"], \"distributions\": [\"sentinel-lab-prototype\"]}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "--help"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "usage: __main__.py [-h] {import,report,export,verify,backup,collection} ...\n\nOffline Sentinel development commands. No network listeners or live actions.\n\npositional arguments:\n  {import,report,export,verify,backup,collection}\n    import              Validate and atomically import an offline JSONL file\n    report              Write a self-contained report for one scope\n    export              Export verified normalized evidence and provenance\n    verify              Check stored evidence and recompute one scope's\n                        findings\n    backup              Create a consistent new SQLite backup\n    collection          Versioned offline provenance and collection-health lab\n\noptions:\n  -h, --help            show this help message and exit\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "import",
+        "--database",
+        "ledger.sqlite",
+        "--config",
+        "source.json",
+        "--input",
+        "events.jsonl",
+        "--at",
+        "2026-12-12T08:04:00Z"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"imported\",\n  \"receipt_persisted\": true,\n  \"scope\": \"build-lab\",\n  \"source\": \"build-source\",\n  \"sequence\": 1,\n  \"is_retry\": false,\n  \"failure_code\": null,\n  \"new_observations\": 4,\n  \"new_source_observations\": 4,\n  \"envelopes_added\": 4,\n  \"scope_observations\": 4,\n  \"findings\": 1,\n  \"evaluation_id\": \"918da7304248e71760eb4591518f79421e62b07c495a56f27352fc804995a4bc\",\n  \"state_sha256\": \"ed454ae55905020bd61aac338d4f4333eb736e9a22ae642ca227feb22698ffc4\",\n  \"counts\": {\n    \"timestamp_precision_reductions\": 0,\n    \"skipped\": 0,\n    \"lines\": 4,\n    \"records\": 4,\n    \"duplicates\": 0,\n    \"unique\": 4,\n    \"blank\": 0,\n    \"accepted\": 4,\n    \"rejected\": 0\n  },\n  \"health\": {\n    \"scope\": \"build-lab\",\n    \"source\": \"build-source\",\n    \"state\": \"current\",\n    \"data_freshness\": \"current\",\n    \"attempt_freshness\": \"current\",\n    \"heartbeat_freshness\": \"not_configured\",\n    \"coverage\": \"unknown\",\n    \"issues\": [],\n    \"stale_after_seconds\": 900,\n    \"allowed_clock_skew_seconds\": 30,\n    \"heartbeat_after_seconds\": null,\n    \"latest_event_at\": \"2026-12-12T08:03:00+00:00\",\n    \"event_age_seconds\": 60.0,\n    \"last_data_receipt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"data_receipt_age_seconds\": 0.0,\n    \"latest_attempt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"latest_effective_attempt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"latest_attempt_sequence\": 1,\n    \"last_heartbeat_at\": null,\n    \"heartbeat_age_seconds\": null,\n    \"attempts\": 1,\n    \"retries\": 0,\n    \"successful_attempts\": 1,\n    \"rejected_attempts\": 0,\n    \"failed_attempts\": 0,\n    \"last_failure_at\": null,\n    \"last_failure_code\": null,\n    \"receipt_clock_regressions\": 0,\n    \"event_receipt_skew_anomalies\": 0,\n    \"heartbeat_receipt_skew_anomalies\": 0,\n    \"parsed_non_retry_counts\": {\n      \"accepted\": 4,\n      \"skipped\": 0,\n      \"rejected\": 0\n    },\n    \"parser_error_rate\": 0.0\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "import",
+        "--database",
+        "ledger.sqlite",
+        "--config",
+        "source.json",
+        "--input",
+        "events.jsonl",
+        "--at",
+        "2026-12-12T08:04:00Z"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"imported\",\n  \"receipt_persisted\": true,\n  \"scope\": \"build-lab\",\n  \"source\": \"build-source\",\n  \"sequence\": 2,\n  \"is_retry\": true,\n  \"failure_code\": null,\n  \"new_observations\": 0,\n  \"new_source_observations\": 0,\n  \"envelopes_added\": 0,\n  \"scope_observations\": 4,\n  \"findings\": 1,\n  \"evaluation_id\": \"918da7304248e71760eb4591518f79421e62b07c495a56f27352fc804995a4bc\",\n  \"state_sha256\": \"76b8254a8db7fb434e00e8b58b50d6f6513bdde11f5f635716cf4b9034334c1e\",\n  \"counts\": {\n    \"accepted\": 4,\n    \"lines\": 4,\n    \"records\": 4,\n    \"rejected\": 0,\n    \"unique\": 4,\n    \"duplicates\": 0,\n    \"timestamp_precision_reductions\": 0,\n    \"skipped\": 0,\n    \"blank\": 0\n  },\n  \"health\": {\n    \"scope\": \"build-lab\",\n    \"source\": \"build-source\",\n    \"state\": \"current\",\n    \"data_freshness\": \"current\",\n    \"attempt_freshness\": \"current\",\n    \"heartbeat_freshness\": \"not_configured\",\n    \"coverage\": \"unknown\",\n    \"issues\": [],\n    \"stale_after_seconds\": 900,\n    \"allowed_clock_skew_seconds\": 30,\n    \"heartbeat_after_seconds\": null,\n    \"latest_event_at\": \"2026-12-12T08:03:00+00:00\",\n    \"event_age_seconds\": 60.0,\n    \"last_data_receipt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"data_receipt_age_seconds\": 0.0,\n    \"latest_attempt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"latest_effective_attempt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"latest_attempt_sequence\": 2,\n    \"last_heartbeat_at\": null,\n    \"heartbeat_age_seconds\": null,\n    \"attempts\": 2,\n    \"retries\": 1,\n    \"successful_attempts\": 2,\n    \"rejected_attempts\": 0,\n    \"failed_attempts\": 0,\n    \"last_failure_at\": null,\n    \"last_failure_code\": null,\n    \"receipt_clock_regressions\": 0,\n    \"event_receipt_skew_anomalies\": 0,\n    \"heartbeat_receipt_skew_anomalies\": 0,\n    \"parsed_non_retry_counts\": {\n      \"accepted\": 4,\n      \"skipped\": 0,\n      \"rejected\": 0\n    },\n    \"parser_error_rate\": 0.0\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "import",
+        "--database",
+        "ledger.sqlite",
+        "--config",
+        "source.json",
+        "--input",
+        "rejected.jsonl",
+        "--at",
+        "2026-12-12T08:04:00Z"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 2,
+      "stdout": "{\n  \"status\": \"rejected\",\n  \"receipt_persisted\": true,\n  \"scope\": \"build-lab\",\n  \"source\": \"build-source\",\n  \"sequence\": 3,\n  \"is_retry\": false,\n  \"failure_code\": \"rejected_records\",\n  \"new_observations\": 0,\n  \"new_source_observations\": 0,\n  \"envelopes_added\": 0,\n  \"scope_observations\": 4,\n  \"findings\": 1,\n  \"evaluation_id\": \"918da7304248e71760eb4591518f79421e62b07c495a56f27352fc804995a4bc\",\n  \"state_sha256\": \"6f6cfba6636b102df1be000d082ef931c2ecf2bef69ca8116ab982b99090fc85\",\n  \"counts\": {\n    \"rejected\": 1,\n    \"timestamp_precision_reductions\": 0,\n    \"blank\": 0,\n    \"duplicates\": 0,\n    \"records\": 1,\n    \"unique\": 0,\n    \"accepted\": 0,\n    \"skipped\": 0,\n    \"lines\": 1\n  },\n  \"health\": {\n    \"scope\": \"build-lab\",\n    \"source\": \"build-source\",\n    \"state\": \"degraded\",\n    \"data_freshness\": \"current\",\n    \"attempt_freshness\": \"current\",\n    \"heartbeat_freshness\": \"not_configured\",\n    \"coverage\": \"unknown\",\n    \"issues\": [\n      \"latest_import_rejected\"\n    ],\n    \"stale_after_seconds\": 900,\n    \"allowed_clock_skew_seconds\": 30,\n    \"heartbeat_after_seconds\": null,\n    \"latest_event_at\": \"2026-12-12T08:03:00+00:00\",\n    \"event_age_seconds\": 60.0,\n    \"last_data_receipt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"data_receipt_age_seconds\": 0.0,\n    \"latest_attempt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"latest_effective_attempt_at\": \"2026-12-12T08:04:00+00:00\",\n    \"latest_attempt_sequence\": 3,\n    \"last_heartbeat_at\": null,\n    \"heartbeat_age_seconds\": null,\n    \"attempts\": 3,\n    \"retries\": 1,\n    \"successful_attempts\": 2,\n    \"rejected_attempts\": 1,\n    \"failed_attempts\": 0,\n    \"last_failure_at\": \"2026-12-12T08:04:00+00:00\",\n    \"last_failure_code\": \"rejected_records\",\n    \"receipt_clock_regressions\": 0,\n    \"event_receipt_skew_anomalies\": 0,\n    \"heartbeat_receipt_skew_anomalies\": 0,\n    \"parsed_non_retry_counts\": {\n      \"accepted\": 4,\n      \"skipped\": 0,\n      \"rejected\": 1\n    },\n    \"parser_error_rate\": 0.2\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "status",
+        "--database",
+        "ledger.sqlite",
+        "--scope",
+        "build-lab",
+        "--at",
+        "2026-12-12T08:04:00Z"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"schema_version\": 1,\n  \"mode\": \"offline-collection-health\",\n  \"evaluated_at\": \"2026-12-12T08:04:00+00:00\",\n  \"coverage\": \"unknown\",\n  \"source_count\": 1,\n  \"receipt_count\": 3,\n  \"states\": {\n    \"unknown\": 0,\n    \"stale\": 0,\n    \"degraded\": 1,\n    \"current\": 0\n  },\n  \"sources\": [\n    {\n      \"scope\": \"build-lab\",\n      \"source\": \"build-source\",\n      \"state\": \"degraded\",\n      \"data_freshness\": \"current\",\n      \"attempt_freshness\": \"current\",\n      \"heartbeat_freshness\": \"not_configured\",\n      \"coverage\": \"unknown\",\n      \"issues\": [\n        \"latest_import_rejected\"\n      ],\n      \"stale_after_seconds\": 900,\n      \"allowed_clock_skew_seconds\": 30,\n      \"heartbeat_after_seconds\": null,\n      \"latest_event_at\": \"2026-12-12T08:03:00+00:00\",\n      \"event_age_seconds\": 60.0,\n      \"last_data_receipt_at\": \"2026-12-12T08:04:00+00:00\",\n      \"data_receipt_age_seconds\": 0.0,\n      \"latest_attempt_at\": \"2026-12-12T08:04:00+00:00\",\n      \"latest_effective_attempt_at\": \"2026-12-12T08:04:00+00:00\",\n      \"latest_attempt_sequence\": 3,\n      \"last_heartbeat_at\": null,\n      \"heartbeat_age_seconds\": null,\n      \"attempts\": 3,\n      \"retries\": 1,\n      \"successful_attempts\": 2,\n      \"rejected_attempts\": 1,\n      \"failed_attempts\": 0,\n      \"last_failure_at\": \"2026-12-12T08:04:00+00:00\",\n      \"last_failure_code\": \"rejected_records\",\n      \"receipt_clock_regressions\": 0,\n      \"event_receipt_skew_anomalies\": 0,\n      \"heartbeat_receipt_skew_anomalies\": 0,\n      \"parsed_non_retry_counts\": {\n        \"accepted\": 4,\n        \"skipped\": 0,\n        \"rejected\": 1\n      },\n      \"parser_error_rate\": 0.2\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "verify",
+        "--database",
+        "ledger.sqlite",
+        "--scope",
+        "build-lab",
+        "--at",
+        "2026-12-12T08:04:00Z"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"verified\",\n  \"mode\": \"offline-collection-lab\",\n  \"scope\": \"build-lab\",\n  \"original_observations\": 4,\n  \"delivery_records\": 4,\n  \"attempts\": 3,\n  \"findings\": 1,\n  \"evaluation_id\": \"918da7304248e71760eb4591518f79421e62b07c495a56f27352fc804995a4bc\",\n  \"state_sha256\": \"6f6cfba6636b102df1be000d082ef931c2ecf2bef69ca8116ab982b99090fc85\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "report",
+        "--database",
+        "ledger.sqlite",
+        "--scope",
+        "build-lab",
+        "--at",
+        "2026-12-12T08:04:00Z",
+        "--output",
+        "report.html"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"written\",\n  \"mode\": \"offline-collection-lab\",\n  \"scope\": \"build-lab\",\n  \"original_observations\": 4,\n  \"delivery_records\": 4,\n  \"attempts\": 3,\n  \"findings\": 1,\n  \"evaluation_id\": \"918da7304248e71760eb4591518f79421e62b07c495a56f27352fc804995a4bc\",\n  \"state_sha256\": \"6f6cfba6636b102df1be000d082ef931c2ecf2bef69ca8116ab982b99090fc85\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "export",
+        "--database",
+        "ledger.sqlite",
+        "--scope",
+        "build-lab",
+        "--at",
+        "2026-12-12T08:04:00Z",
+        "--output",
+        "export.json"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"written\",\n  \"mode\": \"offline-collection-lab\",\n  \"scope\": \"build-lab\",\n  \"original_observations\": 4,\n  \"delivery_records\": 4,\n  \"attempts\": 3,\n  \"findings\": 1,\n  \"evaluation_id\": \"918da7304248e71760eb4591518f79421e62b07c495a56f27352fc804995a4bc\",\n  \"state_sha256\": \"6f6cfba6636b102df1be000d082ef931c2ecf2bef69ca8116ab982b99090fc85\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "backup",
+        "--database",
+        "ledger.sqlite",
+        "--output",
+        "restored.sqlite"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"backup_created\",\n  \"mode\": \"offline-collection-lab\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "collection",
+        "verify",
+        "--database",
+        "restored.sqlite",
+        "--scope",
+        "build-lab",
+        "--at",
+        "2026-12-12T08:04:00Z"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"verified\",\n  \"mode\": \"offline-collection-lab\",\n  \"scope\": \"build-lab\",\n  \"original_observations\": 4,\n  \"delivery_records\": 4,\n  \"attempts\": 3,\n  \"findings\": 1,\n  \"evaluation_id\": \"918da7304248e71760eb4591518f79421e62b07c495a56f27352fc804995a4bc\",\n  \"state_sha256\": \"6f6cfba6636b102df1be000d082ef931c2ecf2bef69ca8116ab982b99090fc85\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "import",
+        "--database",
+        "legacy.sqlite",
+        "--config",
+        "legacy-source.json",
+        "--input",
+        "events.jsonl"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"offline-lab\",\n  \"scope\": \"build-lab\",\n  \"batch_id\": \"a395227cd2f16c69e25baeccf14ff0ebd1a5ee88c27c3b886f08936533ac9696\",\n  \"already_imported\": false,\n  \"new_events\": 4,\n  \"existing_events\": 0,\n  \"scope_events\": 4,\n  \"findings\": 1,\n  \"counts\": {\n    \"lines\": 4,\n    \"blank\": 0,\n    \"records\": 4,\n    \"accepted\": 4,\n    \"unique\": 4,\n    \"duplicates\": 0,\n    \"skipped\": 0,\n    \"rejected\": 0,\n    \"timestamp_precision_reductions\": 0\n  },\n  \"skipped\": {},\n  \"evaluation_id\": \"11b084de94e0382e4d287ce3e22eabb5f2bba35593a38216adcad48ecc7a6837\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "<temporary-directory>/venv/bin/python",
+        "-I",
+        "-m",
+        "sentinel",
+        "verify",
+        "--database",
+        "legacy.sqlite",
+        "--scope",
+        "build-lab"
+      ],
+      "cwd": "<temporary-directory>/external-work",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"verified\",\n  \"mode\": \"offline-lab\",\n  \"scope\": \"build-lab\",\n  \"events\": 4,\n  \"findings\": 1,\n  \"evaluation_id\": \"11b084de94e0382e4d287ce3e22eabb5f2bba35593a38216adcad48ecc7a6837\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "synthetic_inputs": {
+    "configuration": {
+      "schema_version": 2,
+      "adapter": "normalized-v2",
+      "scope": "build-lab",
+      "source": "build-source",
+      "origin": {
+        "namespace": "build-fixture",
+        "generation": "fixture-generation-1"
+      },
+      "collection": {
+        "stale_after_seconds": 900,
+        "allowed_clock_skew_seconds": 30
+      }
+    },
+    "events": [
+      {
+        "scope": "build-lab",
+        "source": "build-source",
+        "event_id": "build-1",
+        "timestamp": "2026-12-12T08:00:00Z",
+        "kind": "auth.failure",
+        "principal": "identity:synthetic-build-user",
+        "asset": "asset:synthetic-build-host"
+      },
+      {
+        "scope": "build-lab",
+        "source": "build-source",
+        "event_id": "build-2",
+        "timestamp": "2026-12-12T08:01:00Z",
+        "kind": "auth.failure",
+        "principal": "identity:synthetic-build-user",
+        "asset": "asset:synthetic-build-host"
+      },
+      {
+        "scope": "build-lab",
+        "source": "build-source",
+        "event_id": "build-3",
+        "timestamp": "2026-12-12T08:02:00Z",
+        "kind": "auth.failure",
+        "principal": "identity:synthetic-build-user",
+        "asset": "asset:synthetic-build-host"
+      },
+      {
+        "scope": "build-lab",
+        "source": "build-source",
+        "event_id": "build-4",
+        "timestamp": "2026-12-12T08:03:00Z",
+        "kind": "auth.success",
+        "principal": "identity:synthetic-build-user",
+        "asset": "asset:synthetic-build-host"
+      }
+    ],
+    "malformed_jsonl": "{synthetic-invalid-json\n",
+    "evaluation_clock": "2026-12-12T08:04:00Z"
+  },
+  "superseded_successful_build": {
+    "reason": "Refresh after journal scope-quota handling changed from recorded event_conflict to explicit quota refusal without database mutation; README and metadata header also finalized.",
+    "wheel": {
+      "filename": "sentinel_lab_prototype-0.0.4-py3-none-any.whl",
+      "bytes": 47980,
+      "sha256": "0b482b678e77bfd3047a270e6427886f3729495c72449eb7b64a22551b448759"
+    },
+    "checks_passed": 19,
+    "sources_at_build": {
+      "pyproject.toml": {
+        "bytes": 955,
+        "sha256": "297f44ea4371709c736d5ef71f4a068e6eeb850cc2f3ae4a5216ccc625ec7ccd"
+      },
+      "README.md": {
+        "bytes": 6619,
+        "sha256": "bde529a409c361cdef3f0757e8c9c938fa986747bec514b8f44195435760fbe0"
+      },
+      "sentinel/__init__.py": {
+        "bytes": 92,
+        "sha256": "20ed3480a4585b34f756292499aa405bea9da2c4904502092123a487fd6a9ba2"
+      },
+      "sentinel/__main__.py": {
+        "bytes": 3600,
+        "sha256": "5215b7caadecde6e5d746b91e35b0ba0ca05c6d409c7cba9930c98fcf05b8ce8"
+      },
+      "sentinel/adapters.py": {
+        "bytes": 11431,
+        "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+      },
+      "sentinel/collection.py": {
+        "bytes": 16421,
+        "sha256": "7ca3409193081519face8540943c23ec13019e5f51733e7f6ea9ae56f9608dcd"
+      },
+      "sentinel/collection_cli.py": {
+        "bytes": 3430,
+        "sha256": "8c5389588a32bc8f6843a33d7341e85950100293165d8827720bae04a9e63a76"
+      },
+      "sentinel/collection_report.py": {
+        "bytes": 11745,
+        "sha256": "29f60a14c942ce8313eef29a2ed36592b3dd60fd02c3c4994023d8d061816d14"
+      },
+      "sentinel/envelope.py": {
+        "bytes": 11793,
+        "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+      },
+      "sentinel/evidence.py": {
+        "bytes": 18634,
+        "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+      },
+      "sentinel/health.py": {
+        "bytes": 16765,
+        "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+      },
+      "sentinel/journal.py": {
+        "bytes": 24476,
+        "sha256": "a9ddf6d9ce781c97d8430b2476dbd85786489e631498ee8fc75b533046a25954"
+      },
+      "sentinel/replay.py": {
+        "bytes": 13125,
+        "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+      },
+      "sentinel/report.py": {
+        "bytes": 7607,
+        "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+      }
+    },
+    "status": "Superseded by the current final-source build; not the current wheel fingerprint."
+  },
+  "failed_harness_experiment": {
+    "description": "Replacing socket.socket with a function before importing setuptools broke ssl.SSLSocket class definition.",
+    "exception": "TypeError: function() argument 'code' must be code, not str",
+    "resolution": "Use a Python audit hook rejecting socket.* events; retain socket class identity.",
+    "product_changes": "None; this was a test harness error before the backend ran."
+  },
+  "limitations": [
+    "Python 3.11 was unavailable and not executed.",
+    "Direct backend invocation used preinstalled build tools; no isolated build dependency resolver was exercised.",
+    "Fresh virtual environment reused the existing Python binary and host standard library; no clean operating-system deployment was exercised.",
+    "No console-script entry point is defined; invoke python -m sentinel.",
+    "No sdist, publication, signature, container, installer, VM or reproducible-build claim.",
+    "Wheel, virtual environment and runtime artifacts were deleted after the experiment; only textual evidence is retained."
+  ]
+}
