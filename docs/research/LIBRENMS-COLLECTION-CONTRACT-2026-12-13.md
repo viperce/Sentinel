@@ -1,5 +1,9 @@
 # Recorded LibreNMS API v0 contract — draft, 13 December 2026
 
+## Subsequent implementation
+
+The source review and draft below preserve their original design status. Version **0.0.9** subsequently implements [schema-1 synthetic local recordings](../LIBRENMS-RECORDINGS.md), with [executable fixtures](../../fixtures/librenms/README.md) and the L01–L12 acceptance mapping in [TEST-RESULTS.md](../TEST-RESULTS.md). The original draft JSON remains unchanged. That later execution does not retroactively turn this research review into a live capture or deployment test.
+
 ## Status and intended next increment
 
 This is a **source review and a proposed offline contract**, not an implemented LibreNMS adapter or a captured API experiment. No LibreNMS service, API, credentials, device, poller or production network was contacted. The accompanying [fixture plan](../../fixtures/librenms/PLAN-DRAFT.json) is explicitly non-executable; it contains no captured responses and no passing adapter tests.
