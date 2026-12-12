@@ -1,0 +1,98 @@
+{
+  "schema": "sentinel.librenms.fixture-plan.draft",
+  "schema_version": 1,
+  "status": "draft_not_executable",
+  "review_date": "2026-12-13",
+  "execution": "not_executed",
+  "planned_data_class": "synthetic_only",
+  "live_api_access_performed": false,
+  "adapter_implemented": false,
+  "response_fixtures_created": false,
+  "upstream": {
+    "repository": "https://github.com/librenms/librenms",
+    "release": "26.11.0",
+    "release_id": 447044073,
+    "release_published_at": "2026-11-16T12:58:31Z",
+    "release_draft": false,
+    "release_prerelease": false,
+    "commit": "49d74d08e636521ceeb4d78b672ddec2a5ea8fdb",
+    "tree": "9c8aafac964d9c8d7bd8b17881b5de036d0a45dc",
+    "api_version": "v0",
+    "provenance_document": "../../docs/research/LIBRENMS-COLLECTION-CONTRACT-2026-12-13.md"
+  },
+  "proposed_request_profile": {
+    "name": "librenms-26.11.0-devices-faults-recorded-draft",
+    "requests": [
+      {
+        "name": "devices",
+        "method": "GET",
+        "path": "/api/v0/devices",
+        "query": {"type": "all", "order": "device_id asc"},
+        "response_array": "devices",
+        "pagination": "not_implemented_by_reviewed_handler"
+      },
+      {
+        "name": "faults",
+        "method": "GET",
+        "path": "/api/v0/faults",
+        "query": {"state": "0,1,2,3,4,5", "order": "id asc"},
+        "response_array": "alerts",
+        "pagination": "not_implemented_by_reviewed_handler"
+      }
+    ],
+    "legacy_alerts_alias": "requires_separately_explicit_profile",
+    "poller_endpoints": "outside_first_contract"
+  },
+  "proposed_limits": {
+    "manifest_bytes": 65536,
+    "body_bytes": 1048576,
+    "items_per_body": 1000,
+    "bodies_per_recording": 4,
+    "items_per_recording": 4000,
+    "canonical_item_bytes": 65536,
+    "nested_containers": 64,
+    "native_id_max": 9223372036854775807,
+    "on_exceed": "reject_without_truncation"
+  },
+  "coverage": {
+    "population": "unknown",
+    "transitions": "unknown",
+    "cross_endpoint_snapshot": false,
+    "upstream_authenticated": false
+  },
+  "first_implementation": {
+    "mode": "offline_local_recording_validator_and_observation_projection",
+    "network_requests": false,
+    "incident_mutation": false,
+    "authentication_event_ledger_import": false,
+    "automatic_generation_inference": false,
+    "missing_row_recovery": false,
+    "timestamps": "separate_device_iso_and_fault_explicit_time_basis_profiles",
+    "raw_references": "response_sha256_and_json_pointer",
+    "attempt_history": "retain_failures_rejections_and_retries",
+    "entity_identity": ["scope", "source_instance", "explicit_generation", "entity_kind", "native_id"]
+  },
+  "cases": [
+    {"id": "L01", "name": "complete_visible_device_and_explicit_state_fault_queries", "status": "planned"},
+    {"id": "L02", "name": "default_state_filters_aliases_and_unsupported_pagination", "status": "planned"},
+    {"id": "L03", "name": "partial_unknown_count_mismatch_and_empty_responses", "status": "planned"},
+    {"id": "L04", "name": "http_source_transport_failures_and_retries", "status": "planned"},
+    {"id": "L05", "name": "rename_multiple_entities_and_new_fault_recurrence", "status": "planned"},
+    {"id": "L06", "name": "all_known_states_unknown_state_and_flag_preservation", "status": "planned"},
+    {"id": "L07", "name": "poll_ping_capture_time_basis_and_precision_boundaries", "status": "planned"},
+    {"id": "L08", "name": "duplicate_keys_ids_boolean_aliases_and_malformed_fields", "status": "planned"},
+    {"id": "L09", "name": "limits_and_local_path_confinement", "status": "planned"},
+    {"id": "L10", "name": "secrets_non_json_and_execution_provenance", "status": "planned"},
+    {"id": "L11", "name": "idempotent_attempt_conflict_later_poll_and_item_order", "status": "planned"},
+    {"id": "L12", "name": "lifecycle_generation_visibility_and_unknown_cross_endpoint_join", "status": "planned"}
+  ],
+  "response_artifacts": [],
+  "completed_acceptance_cases": [],
+  "limitations": [
+    "This is a plan, not a supported recording schema or a real capture.",
+    "No PHP, MariaDB or live LibreNMS API behavior was executed.",
+    "Supplied hashes establish internal consistency, not upstream authentication or coverage.",
+    "An explicit synthetic assertion cannot prove that a dishonest author did not relabel real data.",
+    "Missing or partial responses never resolve incidents or infer generations."
+  ]
+}
