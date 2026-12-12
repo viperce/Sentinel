@@ -1,0 +1,24 @@
+{
+  "alerts": [
+    {
+      "alerted": "1",
+      "device_id": "999",
+      "entity_id": "301",
+      "entity_key": "synthetic-port-301",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 301,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": "1",
+      "rule_id": "7",
+      "state": "1",
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    }
+  ],
+  "count": 1,
+  "message": "Entirely synthetic response",
+  "status": "ok"
+}

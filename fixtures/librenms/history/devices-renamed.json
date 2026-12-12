@@ -1,0 +1,24 @@
+{
+  "count": 1,
+  "devices": [
+    {
+      "authpass": null,
+      "community": null,
+      "cryptopass": null,
+      "device_id": 1,
+      "disabled": 0,
+      "hostname": "renamed-router.example.test",
+      "ignore": 0,
+      "last_discovered": "2026-12-12T08:00:00Z",
+      "last_ping": "2026-12-13T07:59:58.000000Z",
+      "last_poll_attempted": null,
+      "last_polled": "2026-12-13T08:01:00Z",
+      "status": 1,
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      }
+    }
+  ],
+  "message": "Entirely synthetic response",
+  "status": "ok"
+}

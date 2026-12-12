@@ -1,0 +1,94 @@
+{
+  "attempts": [
+    {
+      "attempt_id": "devices-1",
+      "body": {
+        "bytes": 591,
+        "path": "devices.json",
+        "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+      },
+      "completion_provenance": "fixture-author-assertion",
+      "configuration_version": 1,
+      "endpoint": "devices",
+      "failure_code": null,
+      "finished_at": "2026-12-13T08:00:01Z",
+      "http_status": 200,
+      "lifecycle_revision": 1,
+      "request": {
+        "method": "GET",
+        "path": "/api/v0/devices",
+        "query": {
+          "order": "device_id asc",
+          "type": "all"
+        }
+      },
+      "retry_of": null,
+      "sequence": 1,
+      "started_at": "2026-12-13T08:00:00Z",
+      "transport_status": "complete"
+    },
+    {
+      "attempt_id": "faults-2",
+      "body": {
+        "bytes": 2809,
+        "path": "faults.json",
+        "sha256": "fc7267b662a70f2d7ac0240f289f653b80a7383a7cb1c699c48b9c51317efe02"
+      },
+      "completion_provenance": "fixture-author-assertion",
+      "configuration_version": 1,
+      "endpoint": "faults",
+      "failure_code": null,
+      "finished_at": "2026-12-13T08:01:01Z",
+      "http_status": 200,
+      "lifecycle_revision": 1,
+      "request": {
+        "method": "GET",
+        "path": "/api/v0/faults",
+        "query": {
+          "order": "id asc",
+          "state": "0,1,2,3,4,5"
+        }
+      },
+      "retry_of": null,
+      "sequence": 2,
+      "started_at": "2026-12-13T08:01:00Z",
+      "transport_status": "complete"
+    }
+  ],
+  "configurations": [
+    {
+      "fault_time_basis": "UTC",
+      "freshness_policy": {
+        "max_poll_age_seconds": 300,
+        "profile": "poll-age-v1"
+      },
+      "generation": "fixture-generation-1",
+      "request_profile": "librenms-26.11.0-devices-faults-v1",
+      "version": 1,
+      "visibility_profile": "fixture-visible"
+    }
+  ],
+  "execution": "synthetic",
+  "lifecycle": [
+    {
+      "after_sequence": 0,
+      "configuration_version": 1,
+      "operation": "register",
+      "revision": 1
+    }
+  ],
+  "provenance": {
+    "contains_real_data": false,
+    "declaration": "entirely_synthetic",
+    "fixture_author": "sentinel-development"
+  },
+  "schema": "sentinel.librenms.recording",
+  "schema_version": 1,
+  "scope": "example-lab",
+  "source_instance": "librenms-lab",
+  "upstream": {
+    "api_version": "v0",
+    "commit": "49d74d08e636521ceeb4d78b672ddec2a5ea8fdb",
+    "release": "26.11.0"
+  }
+}

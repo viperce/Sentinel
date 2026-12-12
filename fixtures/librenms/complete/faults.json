@@ -1,0 +1,109 @@
+{
+  "alerts": [
+    {
+      "alerted": "2",
+      "device_id": "1",
+      "entity_id": "101",
+      "entity_key": "synthetic-port-101",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 101,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": 0,
+      "rule_id": "7",
+      "state": 0,
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    },
+    {
+      "alerted": "3",
+      "device_id": "1",
+      "entity_id": "102",
+      "entity_key": "synthetic-port-102",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 102,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": 1,
+      "rule_id": "7",
+      "state": "1",
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    },
+    {
+      "alerted": "4",
+      "device_id": "1",
+      "entity_id": "103",
+      "entity_key": "synthetic-port-103",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 103,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": 0,
+      "rule_id": "7",
+      "state": 2,
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    },
+    {
+      "alerted": "5",
+      "device_id": "1",
+      "entity_id": "104",
+      "entity_key": "synthetic-port-104",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 104,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": 1,
+      "rule_id": "7",
+      "state": "3",
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    },
+    {
+      "alerted": "0",
+      "device_id": "1",
+      "entity_id": "105",
+      "entity_key": "synthetic-port-105",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 105,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": 0,
+      "rule_id": "7",
+      "state": 4,
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    },
+    {
+      "alerted": "1",
+      "device_id": "1",
+      "entity_id": "106",
+      "entity_key": "synthetic-port-106",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 106,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": 1,
+      "rule_id": "7",
+      "state": "5",
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    }
+  ],
+  "count": 6,
+  "message": "Entirely synthetic response",
+  "status": "ok"
+}

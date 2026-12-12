@@ -1,8 +1,10 @@
 # Sentinel — an evidence-first monitoring integration lab
 
-**Version 0.0.8 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
+**Version 0.0.9 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
 
-Version 0.0.8 strengthens verification of migrated ledgers: each selected-scope inspection reconstructs the retained original schema-1 state and compares it with the archive inside the same transaction. Original sources with no attempts, failures/rejections/retries and valid later changes remain intact; inconsistent historical relationships are refused without rewriting evidence. The current suite passes **570 tests**. See [the migration-prefix contract](docs/MIGRATION-PREFIX.md), [test report](docs/TEST-RESULTS.md) and [progress](docs/PROGRESS.md).
+The retained 0.0.8 work strengthens verification of migrated ledgers: each selected-scope inspection reconstructs the retained original schema-1 state and compares it with the archive inside the same transaction. Original sources with no attempts, failures/rejections/retries and valid later changes remain intact; inconsistent historical relationships are refused without rewriting evidence. Its saved 0.0.8 suite passed **570 tests**; current validation is recorded in the test report. See [the migration-prefix contract](docs/MIGRATION-PREFIX.md), [test report](docs/TEST-RESULTS.md) and [progress](docs/PROGRESS.md).
+
+Version 0.0.9 adds a bounded **synthetic local LibreNMS recording validator** and deterministic device/fault observations. It preserves explicit configuration/lifecycle context, complete unsuccessful attempt/retry/replay accounting, exact response hashes/item references, separate timestamp profiles and unknown coverage. It does not poll a server or mutate incidents. See [the recording contract](docs/LIBRENMS-RECORDINGS.md) and [executable fixtures](fixtures/librenms/README.md).
 
 The existing ledger-to-capture bridge preserves original identities, seventh fractional ticks, raw references, historical source configurations and the first successful committing attempt. Its strict sidecar retains failure/retry history; saved bundles have a separate read-only consistency verifier. Legacy timestamp and ledger contracts remain intact. See [the bridge guide](docs/LEDGER-CAPTURE.md) and [timestamp profiles](docs/TIMESTAMP-COMPATIBILITY.md).
 
@@ -48,6 +50,19 @@ The current deliverable is a working **offline integration laboratory**, with bo
 | Validation | Standard-library tests, independent adversarial review and synthetic benchmark tooling |
 
 Wazuh, LibreNMS, Suricata and other engines have **not** been installed or tested against live telemetry in this environment. Input fixtures are synthetic. This prototype is not yet OCSF-compatible and does not execute Sigma rules. Its example rules do not establish compromise or production detection accuracy.
+
+## Assess the synthetic LibreNMS recordings
+
+Requires Python 3.11+ and standard-library runtime dependencies:
+
+```bash
+python3 -m sentinel librenms assess --manifest fixtures/librenms/complete/manifest.json --artifacts fixtures/librenms/complete
+python3 -m sentinel librenms assess --manifest fixtures/librenms/attempts/manifest.json --artifacts fixtures/librenms/attempts
+```
+
+The complete fixture has two successful visible-query attempts and seven observations. The attempts fixture retains eleven entries (ten distinct attempts plus an exact replay), including five failed and one rejected attempt; it emits three observations. An accepted recording exits 0 even when it contains unsuccessful attempts; inspect `counts` and `receipts`. Fatal provenance, integrity, path or limit errors exit 2. Optional `--output NEW_FILE` refuses an existing destination.
+
+This is synthetic local response processing, not live LibreNMS installation or collection. Fault state 0 is an upstream clear claim; no incident is resolved. All population/transition coverage remains unknown, and cross-endpoint references are not treated as an atomic snapshot. Original response bodies are read without alteration. Body hashes and fixture-author assertions do not prove source authenticity or synthetic origin. See [the exact schema, bounds and refusal behavior](docs/LIBRENMS-RECORDINGS.md).
 
 ## Run the ledger-to-capture demonstration
 

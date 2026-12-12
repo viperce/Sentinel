@@ -1,0 +1,41 @@
+{
+  "alerts": [
+    {
+      "alerted": "1",
+      "device_id": "1",
+      "entity_id": "11",
+      "entity_key": "synthetic-port-101",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 101,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": "1",
+      "rule_id": "7",
+      "state": "1",
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    },
+    {
+      "alerted": "1",
+      "device_id": "1",
+      "entity_id": "12",
+      "entity_key": "synthetic-port-102",
+      "entity_type": "port",
+      "first_seen": "2026-12-13 07:00:00",
+      "id": 102,
+      "last_seen": "2026-12-13 07:59:30",
+      "open": "1",
+      "rule_id": "7",
+      "state": "2",
+      "synthetic_extension": {
+        "retained_in_raw_only": "fixture-value"
+      },
+      "timestamp": "2026-12-13 07:59:00.123456"
+    }
+  ],
+  "count": 2,
+  "message": "Entirely synthetic response",
+  "status": "ok"
+}

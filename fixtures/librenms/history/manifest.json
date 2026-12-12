@@ -1,0 +1,236 @@
+{
+  "attempts": [
+    {
+      "attempt_id": "devices-1",
+      "body": {
+        "bytes": 584,
+        "path": "devices-before.json",
+        "sha256": "69097d2b80d701aa0e3df913baeff16052c44c2237dd38820b0ab19b75b1158b"
+      },
+      "completion_provenance": "fixture-author-assertion",
+      "configuration_version": 1,
+      "endpoint": "devices",
+      "failure_code": null,
+      "finished_at": "2026-12-13T08:00:01Z",
+      "http_status": 200,
+      "lifecycle_revision": 1,
+      "request": {
+        "method": "GET",
+        "path": "/api/v0/devices",
+        "query": {
+          "order": "device_id asc",
+          "type": "all"
+        }
+      },
+      "retry_of": null,
+      "sequence": 1,
+      "started_at": "2026-12-13T08:00:00Z",
+      "transport_status": "complete"
+    },
+    {
+      "attempt_id": "faults-2",
+      "body": {
+        "bytes": 1005,
+        "path": "faults-before.json",
+        "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+      },
+      "completion_provenance": "fixture-author-assertion",
+      "configuration_version": 1,
+      "endpoint": "faults",
+      "failure_code": null,
+      "finished_at": "2026-12-13T08:01:01Z",
+      "http_status": 200,
+      "lifecycle_revision": 1,
+      "request": {
+        "method": "GET",
+        "path": "/api/v0/faults",
+        "query": {
+          "order": "id asc",
+          "state": "0,1,2,3,4,5"
+        }
+      },
+      "retry_of": null,
+      "sequence": 2,
+      "started_at": "2026-12-13T08:01:00Z",
+      "transport_status": "complete"
+    },
+    {
+      "attempt_id": "devices-3",
+      "body": {
+        "bytes": 582,
+        "path": "devices-renamed.json",
+        "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+      },
+      "completion_provenance": "fixture-author-assertion",
+      "configuration_version": 2,
+      "endpoint": "devices",
+      "failure_code": null,
+      "finished_at": "2026-12-13T08:02:01Z",
+      "http_status": 200,
+      "lifecycle_revision": 2,
+      "request": {
+        "method": "GET",
+        "path": "/api/v0/devices",
+        "query": {
+          "order": "device_id asc",
+          "type": "all"
+        }
+      },
+      "retry_of": null,
+      "sequence": 3,
+      "started_at": "2026-12-13T08:02:00Z",
+      "transport_status": "complete"
+    },
+    {
+      "attempt_id": "faults-4",
+      "body": {
+        "bytes": 998,
+        "path": "faults-later.json",
+        "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+      },
+      "completion_provenance": "fixture-author-assertion",
+      "configuration_version": 2,
+      "endpoint": "faults",
+      "failure_code": null,
+      "finished_at": "2026-12-13T08:03:01Z",
+      "http_status": 200,
+      "lifecycle_revision": 2,
+      "request": {
+        "method": "GET",
+        "path": "/api/v0/faults",
+        "query": {
+          "order": "id asc",
+          "state": "0,1,2,3,4,5"
+        }
+      },
+      "retry_of": null,
+      "sequence": 4,
+      "started_at": "2026-12-13T08:03:00Z",
+      "transport_status": "complete"
+    },
+    {
+      "attempt_id": "devices-5",
+      "body": {
+        "bytes": 582,
+        "path": "devices-renamed.json",
+        "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+      },
+      "completion_provenance": "fixture-author-assertion",
+      "configuration_version": 3,
+      "endpoint": "devices",
+      "failure_code": null,
+      "finished_at": "2026-12-13T08:04:01Z",
+      "http_status": 200,
+      "lifecycle_revision": 3,
+      "request": {
+        "method": "GET",
+        "path": "/api/v0/devices",
+        "query": {
+          "order": "device_id asc",
+          "type": "all"
+        }
+      },
+      "retry_of": null,
+      "sequence": 5,
+      "started_at": "2026-12-13T08:04:00Z",
+      "transport_status": "complete"
+    },
+    {
+      "attempt_id": "faults-6",
+      "body": {
+        "bytes": 998,
+        "path": "faults-later.json",
+        "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+      },
+      "completion_provenance": "fixture-author-assertion",
+      "configuration_version": 3,
+      "endpoint": "faults",
+      "failure_code": null,
+      "finished_at": "2026-12-13T08:05:01Z",
+      "http_status": 200,
+      "lifecycle_revision": 3,
+      "request": {
+        "method": "GET",
+        "path": "/api/v0/faults",
+        "query": {
+          "order": "id asc",
+          "state": "0,1,2,3,4,5"
+        }
+      },
+      "retry_of": null,
+      "sequence": 6,
+      "started_at": "2026-12-13T08:05:00Z",
+      "transport_status": "complete"
+    }
+  ],
+  "configurations": [
+    {
+      "fault_time_basis": "UTC",
+      "freshness_policy": {
+        "max_poll_age_seconds": 300,
+        "profile": "poll-age-v1"
+      },
+      "generation": "fixture-generation-1",
+      "request_profile": "librenms-26.11.0-devices-faults-v1",
+      "version": 1,
+      "visibility_profile": "fixture-visible"
+    },
+    {
+      "fault_time_basis": "UTC",
+      "freshness_policy": {
+        "max_poll_age_seconds": 300,
+        "profile": "poll-age-v1"
+      },
+      "generation": "fixture-generation-1",
+      "request_profile": "librenms-26.11.0-devices-faults-v1",
+      "version": 2,
+      "visibility_profile": "fixture-restricted"
+    },
+    {
+      "fault_time_basis": "UTC",
+      "freshness_policy": {
+        "max_poll_age_seconds": 300,
+        "profile": "poll-age-v1"
+      },
+      "generation": "fixture-generation-2",
+      "request_profile": "librenms-26.11.0-devices-faults-v1",
+      "version": 3,
+      "visibility_profile": "fixture-restricted"
+    }
+  ],
+  "execution": "synthetic",
+  "lifecycle": [
+    {
+      "after_sequence": 0,
+      "configuration_version": 1,
+      "operation": "register",
+      "revision": 1
+    },
+    {
+      "after_sequence": 2,
+      "configuration_version": 2,
+      "operation": "configure",
+      "revision": 2
+    },
+    {
+      "after_sequence": 4,
+      "configuration_version": 3,
+      "operation": "configure",
+      "revision": 3
+    }
+  ],
+  "provenance": {
+    "contains_real_data": false,
+    "declaration": "entirely_synthetic",
+    "fixture_author": "sentinel-development"
+  },
+  "schema": "sentinel.librenms.recording",
+  "schema_version": 1,
+  "scope": "example-lab",
+  "source_instance": "librenms-lab",
+  "upstream": {
+    "api_version": "v0",
+    "commit": "49d74d08e636521ceeb4d78b672ddec2a5ea8fdb",
+    "release": "26.11.0"
+  }
+}
