@@ -1,6 +1,6 @@
 # LibreNMS synthetic local recordings — schema 1
 
-Status: implementation in progress on 13 December 2026. This document freezes the initial API/manifest decisions for independent implementation and tests; passing runtime claims will be added only after execution. The [pinned research](research/LIBRENMS-COLLECTION-CONTRACT-2026-12-13.md) and original [draft plan](../fixtures/librenms/PLAN-DRAFT.json) remain historical design evidence.
+Implemented in **0.0.9**, 13 December 2026. The initial API/manifest contract was frozen before independent tests. The complete suite passes **635 tests**, including 26 scenario and 39 independent adversarial methods; the installed package passes 77 checks across 82 commands. Exact results and limits are in [TEST-RESULTS.md](TEST-RESULTS.md). This status/link paragraph was finalized after execution; dated focused records preserve their earlier documentation hashes. Runtime and fixture bytes did not change. The [pinned research](research/LIBRENMS-COLLECTION-CONTRACT-2026-12-13.md) and original [draft plan](../fixtures/librenms/PLAN-DRAFT.json) remain historical design evidence.
 
 ## Scope and API
 
@@ -62,7 +62,7 @@ Attempt configuration/revision must match the latest applicable lifecycle declar
 
 Transport status is `complete`, `partial`, `unknown` or `failed`. Completion provenance is exactly `fixture-author-assertion`. HTTP status is null or integer 100..599. A failed transport requires a safe code from `timeout`, `connection`, `tls`, `cancelled`, `unknown`; other transport statuses require null failure_code. HTTP metadata contains no arbitrary headers. A missing body, non-200 HTTP, source error or incomplete transport retains unsuccessful accounting.
 
-Request method is a bounded uppercase token; path is a simple `/api/v0/` ASCII endpoint; query has at most 12 short scalar-string entries using the keys type/order/state/severity/rule/rule_id/page/limit/offset/cursor. Arbitrary headers, credential keys and URLs are structurally refused. Only these exact requests are accepted for projection:
+Request method is a bounded uppercase token; path is a simple `/api/v0/` ASCII endpoint; query has at most 12 short scalar-string entries using the keys type/order/state/severity/rule/rule_id/page/limit/offset/cursor. Arbitrary headers and credential query keys are refused. Request paths and body references cannot be URLs. Allowed query values remain bounded strings; that validation does not detect secrets embedded in their contents. Only these exact requests are accepted for projection:
 
 - `devices`: GET `/api/v0/devices`, query `{"type":"all","order":"device_id asc"}`.
 - `faults`: GET `/api/v0/faults`, query `{"state":"0,1,2,3,4,5","order":"id asc"}`; response array is `alerts`.

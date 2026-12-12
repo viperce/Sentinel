@@ -48,7 +48,7 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
     with output.open("x", encoding="utf-8") as destination:
         record = {"schema_version": 1, "validation_date": None if validation_date is None else validation_date.isoformat(), "status": "running",
                   "completed": False,
-                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp, capture, ledger-bridge and migration-prefix validation",
+                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp, capture, ledger-bridge, migration-prefix and LibreNMS recording validation",
                   "evaluation_clock": CLOCK, "commands": [], "checks": {}, "failures": [],
                   "environment": {"python": sys.version, "platform": platform.platform()},
                   "limitations": ["Only the available host Python was exercised; Python 3.11 remains untested.",
@@ -62,9 +62,11 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
                                   "Bridge declarations are explicit synthetic assertions; completion hashes and sidecar checks do not authenticate a source.",
                                   "Bundle marker publication was exercised on this host filesystem, not Windows, network storage or power-loss recovery.",
                                   "Installed schema-1 fixture construction uses the preserved internal writer; the separate pinned historical oracle establishes earlier-code compatibility.",
-                                  "Migration-prefix consistency detects inconsistent retained history, not coherent malicious rewriting or authenticated custody."]}
+                                  "Migration-prefix consistency detects inconsistent retained history, not coherent malicious rewriting or authenticated custody.",
+                                  "LibreNMS inputs are explicitly synthetic local recordings; their declarations and hashes do not establish source authenticity, real coverage or upstream interoperability."]}
         frozen = {}
         frozen_fixtures = {}
+        frozen_recordings = {}
         temporary = None
 
         def redact(value):
@@ -152,6 +154,20 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
                     artifact_name = "fixtures/capture/artifacts/" + artifact["id"] + ".jsonl"
                     frozen_fixtures[artifact_name] = (ROOT / artifact_name).read_bytes()
             record["capture_fixtures_at_validation"] = {name: fingerprint(data) for name, data in frozen_fixtures.items()}
+            for case in ("complete", "history", "attempts"):
+                name = f"fixtures/librenms/{case}/manifest.json"
+                data = (ROOT / name).read_bytes()
+                frozen_recordings[name] = data
+                manifest = json.loads(data)
+                for attempt in manifest["attempts"]:
+                    body = attempt["body"]
+                    if body is None:
+                        continue
+                    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.json", body["path"]):
+                        raise ValueError("LibreNMS packaging fixture has an unsafe body path")
+                    body_name = f"fixtures/librenms/{case}/" + body["path"]
+                    frozen_recordings[body_name] = (ROOT / body_name).read_bytes()
+            record["librenms_fixtures_at_validation"] = {name: fingerprint(data) for name, data in frozen_recordings.items()}
             project = tomllib.loads(frozen["pyproject.toml"].decode("utf-8"))["project"]
             record["project_version"] = project["version"]
             check("project_has_no_declared_runtime_dependencies", project["dependencies"] == [])
@@ -180,6 +196,13 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
                 check("capture_fixtures_are_copied_exactly_outside_checkout", not work.resolve().is_relative_to(ROOT) and all(
                     (work / Path(name).relative_to("fixtures")).read_bytes() == data
                     for name, data in frozen_fixtures.items()))
+                for name, data in frozen_recordings.items():
+                    path = work / Path(name).relative_to("fixtures")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                check("librenms_fixtures_are_copied_exactly_outside_checkout", not work.resolve().is_relative_to(ROOT) and all(
+                    (work / Path(name).relative_to("fixtures")).read_bytes() == data
+                    for name, data in frozen_recordings.items()))
                 host_python = str(Path(sys.executable).resolve())
                 command("build local wheel with installed backend", [host_python, "-I", "-c", AUDIT_GUARD +
                         "import setuptools.build_meta as backend; print(backend.build_wheel('dist'))"], staged)
@@ -937,6 +960,208 @@ finally: conn.close()
                     "negative_database_before_and_after": fingerprint(corrupted_bytes),
                     "authenticity": "internal_consistency_only_not_source_authentication",
                 }
+
+                # Exercise the separately packaged infrastructure recording path
+                # through its public CLI. These inputs are copied fixture bytes,
+                # never a live source or an authentication-ledger import.
+                recording_root = work / "librenms"
+                recording_ledger_bytes = {path: path.read_bytes()
+                                          for path in (database, prefix_database, prefix_original)}
+
+                def recording(label: str, directory: Path, *, output_path: Path | None = None,
+                              expected: int = 0) -> dict:
+                    argv = [str(python), "-I", "-m", "sentinel", "librenms", "assess",
+                            "--manifest", str(directory / "manifest.json"), "--artifacts", str(directory)]
+                    if output_path is not None:
+                        argv.extend(["--output", str(output_path)])
+                    output_text = command(label, argv, work, expected=expected, runtime=True)
+                    return json.loads(output_text) if output_text else {}
+
+                def recording_variant(name: str) -> tuple[Path, dict]:
+                    directory = work / name
+                    directory.mkdir()
+                    for path in (recording_root / "complete").iterdir():
+                        (directory / path.name).write_bytes(path.read_bytes())
+                    return directory, json.loads((directory / "manifest.json").read_bytes())
+
+                def write_recording_manifest(directory: Path, value: dict) -> None:
+                    (directory / "manifest.json").write_text(json.dumps(value, sort_keys=True) + "\n", encoding="utf-8")
+
+                def replace_recording_body(directory: Path, manifest: dict, path: str, raw: bytes) -> None:
+                    (directory / path).write_bytes(raw)
+                    for attempt in manifest["attempts"]:
+                        if attempt["body"] is not None and attempt["body"]["path"] == path:
+                            attempt["body"] = {"path": path, **fingerprint(raw)}
+                    write_recording_manifest(directory, manifest)
+
+                recording_output = work / "librenms-assessment.json"
+                complete = recording("assess installed complete synthetic LibreNMS recording", recording_root / "complete",
+                                     output_path=recording_output)
+                complete_stdout = record["commands"][-1]["stdout"]
+                complete_manifest_raw = (recording_root / "complete" / "manifest.json").read_bytes()
+                complete_manifest = json.loads(complete_manifest_raw)
+                check("installed_librenms_retains_manifest_and_explicit_unknowns",
+                      complete["schema"] == "sentinel.librenms.assessment" and complete["schema_version"] == 1
+                      and complete["manifest"] == complete_manifest
+                      and complete["manifest_file_sha256"] == fingerprint(complete_manifest_raw)["sha256"]
+                      and complete["coverage"] == {"population": "unknown", "transitions": "unknown",
+                                                   "cross_endpoint_snapshot": False}
+                      and complete["upstream_authenticated"] is False
+                      and complete["synthetic_origin_verified"] is False and complete["incident_actions"] == []
+                      and complete["counts"] == {"attempt_entries": 2, "unique_attempts": 2, "replays": 0,
+                                                 "accepted": 2, "failed": 0, "rejected": 0, "observations": 7,
+                                                 "bodies": 2, "body_bytes": 3400}
+                      and len(complete["observations"]) == 7 and len(complete["receipts"]) == 2
+                      and all(item["status"] == "accepted" and item["request_completed"] is True
+                              for item in complete["receipts"]))
+                check("installed_librenms_written_assessment_matches_stdout",
+                      json.loads(recording_output.read_bytes()) == complete)
+
+                body_checks = []
+                for observation in complete["observations"]:
+                    reference = observation["raw_reference"]
+                    raw = (recording_root / "complete" / reference["path"]).read_bytes()
+                    _, array_key, index = reference["json_pointer"].split("/")
+                    item = json.loads(raw)[array_key][int(index)]
+                    canonical = json.dumps(item, sort_keys=True, separators=(",", ":"), ensure_ascii=True,
+                                           allow_nan=False).encode("ascii")
+                    body_checks.append(reference["bytes"] == len(raw)
+                                       and reference["sha256"] == fingerprint(raw)["sha256"]
+                                       and observation["canonical_item_sha256"] == fingerprint(canonical)["sha256"])
+                device_attempt = next(a["attempt_id"] for a in complete_manifest["attempts"] if a["endpoint"] == "devices")
+                devices = [o for o in complete["observations"] if o["attempt_id"] == device_attempt]
+                faults = [o for o in complete["observations"] if o["attempt_id"] != device_attempt]
+                check("installed_librenms_preserves_raw_pointers_native_entities_and_source_times",
+                      all(body_checks) and len({o["entity_id"] for o in faults}) == 6
+                      and {o["values"]["state"] for o in faults} == set(range(6))
+                      and {o["values"]["id"] for o in faults} == {str(i) for i in range(101, 107)}
+                      and all(o["device_reference"]["resolution"] == "unknown"
+                              and o["claim"]["physical_recovery"] == "unknown" for o in faults)
+                      and all(o["times"]["timestamp"]["raw"] == "2026-12-13 07:59:00.123456"
+                              and o["times"]["timestamp"]["utc"] == "2026-12-13T07:59:00.123456Z"
+                              and o["times"]["timestamp"]["time_basis"] == "UTC" for o in faults)
+                      and devices[0]["times"]["last_polled"]["raw"] == "2026-12-13T07:00:00.000000Z")
+                check("installed_librenms_recent_recording_keeps_stale_source_poll_separate",
+                      devices[0]["poll_freshness"]["state"] == "stale"
+                      and devices[0]["poll_freshness"]["age_microseconds"] == 3_601_000_000
+                      and devices[0]["poll_freshness"]["threshold_seconds"] == 300
+                      and complete["receipts"][0]["request_completed"] is True)
+
+                history = recording("assess installed LibreNMS configuration generation and rename history", recording_root / "history")
+                history_manifest = json.loads((recording_root / "history" / "manifest.json").read_bytes())
+                by_entity = {}
+                for observation in history["observations"]:
+                    by_entity.setdefault(observation["entity_id"], []).append(observation)
+                renamed = [items for items in by_entity.values()
+                           if len({o["fields"].get("hostname") for o in items if "hostname" in o["fields"]}) > 1]
+                device_generations = {(o["entity"]["generation"], o["entity_id"])
+                                      for o in history["observations"] if "hostname" in o["fields"]}
+                check("installed_librenms_identity_survives_rename_with_explicit_generation_context",
+                      history["manifest"] == history_manifest and len(renamed) >= 1
+                      and len(history["observations"]) == 9 and len(history["receipts"]) == 6
+                      and all(r["status"] == "accepted" for r in history["receipts"])
+                      and len({generation for generation, _ in device_generations}) >= 2
+                      and len({entity for _, entity in device_generations}) >= 2
+                      and len({o["configuration_version"] for o in history["observations"]}) >= 2
+                      and history["incident_actions"] == [] and history["coverage"] == complete["coverage"])
+
+                attempts = recording("assess installed LibreNMS failed partial retry replay and lifecycle history", recording_root / "attempts")
+                attempts_manifest = json.loads((recording_root / "attempts" / "manifest.json").read_bytes())
+                receipts = attempts["receipts"]
+                failed = [r for r in receipts if r["status"] == "failed"]
+                replayed = [r for r in receipts if r["replay_of_entry"] is not None]
+                accepted_retries = [r for r in receipts if r["status"] == "accepted"
+                                    and r["attempt"]["retry_of"] is not None and r["replay_of_entry"] is None]
+                unique_receipts = {r["attempt_id"]: r for r in receipts if r["replay_of_entry"] is None}
+                check("installed_librenms_failure_replay_retry_and_lifecycle_receipts_remain_explicit",
+                      attempts["manifest"] == attempts_manifest
+                      and [r["attempt"] for r in receipts] == attempts_manifest["attempts"]
+                      and len(receipts) == len(attempts_manifest["attempts"])
+                      and attempts["counts"] == {"attempt_entries": 11, "unique_attempts": 10, "replays": 1,
+                                                 "accepted": 4, "failed": 5, "rejected": 1, "observations": 3,
+                                                 "bodies": 4, "body_bytes": 1326}
+                      and bool(failed) and bool(replayed) and len(accepted_retries) >= 2
+                      and all(r["first_successful_attempt"] is None for r in failed)
+                      and {key: unique_receipts[key]["code"] for key in
+                           ("devices-1", "devices-2", "faults-4", "devices-6", "faults-8", "devices-9")} == {
+                               "devices-1": "transport_timeout", "devices-2": "http_status_unsuccessful",
+                               "faults-4": "transport_partial", "devices-6": "source_retired",
+                               "faults-8": "transport_unknown", "devices-9": "source_error"}
+                      and unique_receipts["devices-7"]["first_successful_attempt"] == "devices-3"
+                      and unique_receipts["devices-7"]["retry_root"] == "devices-1"
+                      and unique_receipts["devices-2"]["request_completed"] is True
+                      and unique_receipts["faults-4"]["request_completed"] is False
+                      and unique_receipts["faults-8"]["request_completed"] is None
+                      and replayed[0]["replay_of_entry"] == 3 and replayed[0]["observation_ids"] == []
+                      and all(not r["observation_ids"] for r in receipts if r["status"] != "accepted")
+                      and len({o["observation_id"] for o in attempts["observations"]}) == len(attempts["observations"])
+                      and attempts["incident_actions"] == [] and attempts["coverage"] == complete["coverage"])
+
+                repeated = recording("repeat installed LibreNMS assessment deterministically", recording_root / "complete")
+                check("installed_librenms_repeat_is_byte_deterministic",
+                      repeated == complete and record["commands"][-1]["stdout"] == complete_stdout)
+                saved_recording_output = recording_output.read_bytes()
+                recording("refuse installed LibreNMS output overwrite", recording_root / "complete",
+                          output_path=recording_output, expected=2)
+                check("installed_librenms_existing_output_is_preserved", recording_output.read_bytes() == saved_recording_output)
+
+                precise_directory, precise_manifest = recording_variant("librenms-unsupported-precision")
+                device_body_path = next(a["body"]["path"] for a in precise_manifest["attempts"] if a["endpoint"] == "devices")
+                precise_body = json.loads((precise_directory / device_body_path).read_bytes())
+                precise_body["devices"][0]["last_polled"] = "2026-12-13T07:00:00.1234567Z"
+                replace_recording_body(precise_directory, precise_manifest, device_body_path,
+                                       (json.dumps(precise_body, sort_keys=True) + "\n").encode())
+                precision = recording("retain installed LibreNMS finer-precision response rejection", precise_directory)
+                precision_receipt = next(r for r in precision["receipts"] if r["attempt_id"] == device_attempt)
+                check("installed_librenms_unsupported_precision_rejects_response_without_partial_projection",
+                      precision_receipt["status"] == "rejected" and precision_receipt["code"] == "timestamp_unsupported"
+                      and precision_receipt["observation_ids"] == []
+                      and len(precision["observations"]) == 6
+                      and all(o["attempt_id"] != device_attempt for o in precision["observations"])
+                      and precision["incident_actions"] == [])
+
+                refused_outputs = []
+                bad_hash_directory, bad_hash_manifest = recording_variant("librenms-bad-hash")
+                bad_hash_manifest["attempts"][0]["body"]["sha256"] = "0" * 64
+                write_recording_manifest(bad_hash_directory, bad_hash_manifest)
+                real_directory, real_manifest = recording_variant("librenms-refuse-real-declaration")
+                real_manifest["provenance"]["contains_real_data"] = True
+                write_recording_manifest(real_directory, real_manifest)
+                large_directory, large_manifest = recording_variant("librenms-oversized")
+                replace_recording_body(large_directory, large_manifest, device_body_path, b" " * 1_048_577)
+                secret_directory, secret_manifest = recording_variant("librenms-secret-shaped")
+                secret_body = json.loads((secret_directory / device_body_path).read_bytes())
+                secret_marker = "SYNTHETIC_PACKAGE_SECRET_MUST_NOT_BE_ECHOED"
+                secret_body["devices"][0]["authpass"] = secret_marker
+                replace_recording_body(secret_directory, secret_manifest, device_body_path,
+                                       (json.dumps(secret_body, sort_keys=True) + "\n").encode())
+                fatal_records = []
+                for label, directory in (("fingerprint mismatch", bad_hash_directory),
+                                         ("real-data declaration", real_directory),
+                                         ("oversized evidence", large_directory),
+                                         ("non-null secret-shaped field", secret_directory)):
+                    rejected_output = directory / "must-not-exist.json"
+                    before_files = {p.name: p.read_bytes() for p in directory.iterdir()}
+                    recording("refuse installed LibreNMS " + label, directory, output_path=rejected_output, expected=2)
+                    result = record["commands"][-1]
+                    fatal_records.append({"label": label, "stdout": result["stdout"], "stderr": result["stderr"],
+                                          "input_fingerprints": {name: fingerprint(raw) for name, raw in before_files.items()}})
+                    refused_outputs.append(not rejected_output.exists() and result["stdout"] == ""
+                                           and secret_marker not in result["stdout"] + result["stderr"]
+                                           and before_files == {p.name: p.read_bytes() for p in directory.iterdir()})
+                check("installed_librenms_fatal_hash_provenance_capacity_and_secret_errors_are_safe",
+                      all(refused_outputs))
+                check("installed_librenms_leaves_source_fixtures_and_authentication_ledgers_unchanged",
+                      all((work / Path(name).relative_to("fixtures")).read_bytes() == raw
+                          for name, raw in frozen_recordings.items())
+                      and all(path.read_bytes() == raw for path, raw in recording_ledger_bytes.items()))
+                record["librenms_recording_smoke"] = {
+                    "complete": complete, "history": history, "attempts": attempts,
+                    "unsupported_precision": precision, "fatal_refusals": fatal_records,
+                    "assessment_fingerprint": fingerprint(saved_recording_output),
+                    "source_authenticity": "explicit_synthetic_assertion_not_verified_origin",
+                    "live_collection_executed": False,
+                }
             record["completed"] = True
         except Exception as exc:
             record["failures"].append({"type": type(exc).__name__, "message": str(exc)})
@@ -957,6 +1182,13 @@ finally: conn.close()
                 except OSError:
                     record["checks"]["capture_fixture_files_unchanged_at_end"] = False
                     record["failures"].append({"type": "FixtureComparisonError", "message": "Could not compare capture fixtures after validation."})
+            if frozen_recordings:
+                try:
+                    record["checks"]["librenms_fixture_files_unchanged_at_end"] = all((ROOT / name).is_file()
+                        and (ROOT / name).read_bytes() == data for name, data in frozen_recordings.items())
+                except OSError:
+                    record["checks"]["librenms_fixture_files_unchanged_at_end"] = False
+                    record["failures"].append({"type": "FixtureComparisonError", "message": "Could not compare LibreNMS fixtures after validation."})
             if not record["completed"] and not record["failures"]:
                 record["failures"].append({"type": "IncompleteValidation",
                     "message": "Validation ended before every installed-package check completed."})

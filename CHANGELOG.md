@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.9 — 2026-12-13
+
+- Add a strict schema-1 synthetic LibreNMS local recording validator and `librenms assess` CLI, separate from authentication events and the collection ledger.
+- Preserve exact raw response bytes/hashes/item pointers, original selected scalar/date text, source-scoped native identities, explicit generation/configuration/lifecycle context and ordered failed/rejected/retry/replay receipts.
+- Enforce pinned device/fault request semantics, whole-response projection, all-body secret/integrity/capacity checks and bounded repeated-item accounting. No truncated or partially accepted response is emitted.
+- Keep capture completion, source poll freshness and unknown coverage separate. Support all six fault notification states without claiming physical recovery or mutating incidents.
+- Require explicit synthetic provenance and separate device ISO/naive UTC timestamp profiles. Unsupported finer precision is refused; existing Wazuh and legacy behavior remains unchanged.
+- Add three executable synthetic fixture sets and 65 tests for **635 passing tests**. Preserve 77-check/82-command installed-package and four-reference/28-current historical validation records.
+- Keep all 19 pre-existing behavioral runtime modules byte-identical to 0.0.8, including ledgers, migration-prefix checks, timestamps and the verified capture bridge. Only old CLI routing/version metadata changed; two modules were added.
+
+This remains a private offline prototype. Local hashes and fixture-author assertions establish internal consistency, not authenticated source origin, synthetic truth, coverage or production readiness.
+
 ## 0.0.8 — 2026-12-13
 
 - Reconstruct each selected migrated scope's original schema-1 prefix during subsequent schema-2 read and write-time verification, using the existing consistent transaction and frozen state contract.

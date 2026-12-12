@@ -1,6 +1,6 @@
 # Architecture decisions — draft, 2026-12-11
 
-Implementation checkpoint: [0.0.6 collection/provenance contract](COLLECTION-LAB.md), [source lifecycle/copy migration](SOURCE-LIFECYCLE.md), [timestamp compatibility](TIMESTAMP-COMPATIBILITY.md) and [synthetic capture comparison](CAPTURE-FIXTURES.md), with the [compatible v2 offline contract](OFFLINE-LAB.md) retained separately. Original candidate decisions below remain proposals unless supported by the current [research](research/PLATFORMS-2026-12-11.md) and [next steps](NEXT-STEPS.md). No live service or complete virtual appliance is implemented.
+Implementation checkpoint: [0.0.9 local LibreNMS recordings](LIBRENMS-RECORDINGS.md), [collection/provenance contract](COLLECTION-LAB.md), [source lifecycle/copy migration](SOURCE-LIFECYCLE.md), [timestamp compatibility](TIMESTAMP-COMPATIBILITY.md) and [synthetic capture comparison](CAPTURE-FIXTURES.md), with the [compatible v2 offline contract](OFFLINE-LAB.md) retained separately. Original candidate decisions below remain proposals unless supported by the current [research](research/PLATFORMS-2026-12-11.md) and [next steps](NEXT-STEPS.md). No live service or complete virtual appliance is implemented.
 
 ## Scope and ownership
 Build a reusable integration platform, not a rebranded third-party distribution. Priory is the first intended pilot. Generic source, synthetic tests, deployment templates and docs belong in the core repository; site-specific config, assets, credentials and real events remain separate and private. Keep secrets outside Git entirely. Do not publish until rights and repository history are reviewed. Working name is provisional; perform trademark/name checks before a public release.
@@ -29,3 +29,12 @@ Required fields: scope, source, event_id, timestamp, kind, principal, asset. Sco
 
 ## Release profiles (proposals)
 Core lab: replay + synthetic data; baseline security: Wazuh + a selected collector; network: selected infrastructure monitor and optional passive sensor; investigation: optional case management and intelligence; distributed: independent service roles as justified by measurements. Profiles must have explicit dependency locks and acceptance results before they are advertised as supported.
+
+
+## ADR-014 — separate bounded infrastructure recordings (implemented in 0.0.9)
+
+LibreNMS device/fault snapshots are a separate versioned recording/observation contract. They do not masquerade as authentication events or mutate incident/collection-ledger state. A strict manifest binds pinned query semantics, visibility, explicit generation, configuration/lifecycle barriers and ordered attempts to exact local body bytes. Recording-wide provenance/structure/integrity/capacity failures yield no assessment; admitted unsuccessful attempts retain safe failure receipts. Every successful response is projected atomically.
+
+Entity identity uses source scope, logical instance, explicit generation, entity kind and native ID. Observation identity additionally includes full attempt/configuration/lifecycle context and raw response/item references. Label changes preserve entity identity; separately declared polls and reordered evidence remain distinct observations. Exact replay adds a receipt reference but no new observations. Retry roots retain first success known at that sequence; earlier failures/replays are never rewritten.
+
+Separate source date profiles preserve raw text and refuse unsupported precision. Poll age is measured using the attempt end and a versioned threshold; capture success or a fresh ping does not update a stale poll. Fault `state`, `open` and notification `alerted` are independent upstream claims. Missing/partial/filtered/failed input cannot imply recovery, removal, retirement or a new generation. Population and transition coverage stay unknown; cross-endpoint references remain unresolved. The [recording guide](LIBRENMS-RECORDINGS.md) defines exact bounds and optional-output limitations. Durable infrastructure history and build provenance require separate compatibility design.
