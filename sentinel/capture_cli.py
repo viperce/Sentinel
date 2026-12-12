@@ -69,9 +69,27 @@ def configure(commands) -> None:
     assess.add_argument("--manifest", required=True, type=Path)
     assess.add_argument("--artifacts", required=True, type=Path, help="Directory containing declared ID.jsonl artifacts")
     assess.add_argument("--output", type=Path, help="Optional new JSON output; existing paths are refused")
+    bridge = subcommands.add_parser("from-ledger", help="Derive a synthetic Sentinel sample from a verified collection ledger")
+    bridge.add_argument("--database", required=True, type=Path)
+    bridge.add_argument("--request", required=True, type=Path, help="Explicit synthetic declaration bound to expected snapshot hashes")
+    bridge.add_argument("--output", required=True, type=Path, help="New bundle directory under an existing parent")
+    verify = subcommands.add_parser("verify-bundle", help="Check a completed bundle's byte and internal provenance consistency")
+    verify.add_argument("--bundle", required=True, type=Path)
 
 
 def run(args) -> int:
+    if args.capture_command == "verify-bundle":
+        from .bundle_verify import verify_bundle
+        result = verify_bundle(args.bundle)
+        print(json.dumps(result, indent=2, ensure_ascii=True))
+        return 0
+    if args.capture_command == "from-ledger":
+        from .bridge import convert_ledger
+        from .bridge_contract import MAX_REQUEST_BYTES
+        request = _read_regular(args.request, MAX_REQUEST_BYTES)
+        result = convert_ledger(args.database, request, args.output)
+        print(json.dumps(result, indent=2, ensure_ascii=True))
+        return 0
     result = load_assessment(args.manifest, args.artifacts)
     rendered = json.dumps(result, indent=2, ensure_ascii=True) + "\n"
     if args.output is not None:

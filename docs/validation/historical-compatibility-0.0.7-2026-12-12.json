@@ -1,0 +1,2059 @@
+{
+  "baseline_commit": "fac2928ed9e4c1b55daa936e586a3c856124a48d",
+  "baseline_sources": {
+    "sentinel/__init__.py": {
+      "bytes": 92,
+      "sha256": "23afec9d6f2adf16aa26ddc46281781f008deb728bad6dcffd527fd303cf81b7"
+    },
+    "sentinel/__main__.py": {
+      "bytes": 3600,
+      "sha256": "5215b7caadecde6e5d746b91e35b0ba0ca05c6d409c7cba9930c98fcf05b8ce8"
+    },
+    "sentinel/adapters.py": {
+      "bytes": 11431,
+      "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+    },
+    "sentinel/collection.py": {
+      "bytes": 16421,
+      "sha256": "7ca3409193081519face8540943c23ec13019e5f51733e7f6ea9ae56f9608dcd"
+    },
+    "sentinel/collection_cli.py": {
+      "bytes": 6023,
+      "sha256": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e"
+    },
+    "sentinel/collection_report.py": {
+      "bytes": 19671,
+      "sha256": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361"
+    },
+    "sentinel/envelope.py": {
+      "bytes": 11793,
+      "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+    },
+    "sentinel/evidence.py": {
+      "bytes": 18634,
+      "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+    },
+    "sentinel/health.py": {
+      "bytes": 16765,
+      "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+    },
+    "sentinel/journal.py": {
+      "bytes": 40302,
+      "sha256": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9"
+    },
+    "sentinel/journal_v1.py": {
+      "bytes": 24659,
+      "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+    },
+    "sentinel/lifecycle.py": {
+      "bytes": 23105,
+      "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+    },
+    "sentinel/migration.py": {
+      "bytes": 13225,
+      "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+    },
+    "sentinel/replay.py": {
+      "bytes": 13125,
+      "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+    },
+    "sentinel/report.py": {
+      "bytes": 7607,
+      "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "REPOSITORY/scripts/check_historical_compatibility.py",
+        "--worker",
+        "reference",
+        "TEMP/reference",
+        "TEMP/data",
+        "TEMP/reference.json"
+      ],
+      "exit_code": 0,
+      "mode": "reference",
+      "seconds": 0.368144,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "REPOSITORY/scripts/check_historical_compatibility.py",
+        "--worker",
+        "current",
+        "TEMP/current",
+        "TEMP/data",
+        "TEMP/current.json"
+      ],
+      "exit_code": 0,
+      "mode": "current",
+      "seconds": 0.238897,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "completed": true,
+  "current": {
+    "checks": {
+      "all_eleven_supported_timestamp_identities_and_envelopes_match_oracle": true,
+      "collection_v1_backup_reproduces_view_and_tables": true,
+      "collection_v1_complete_view_matches_pinned_oracle": true,
+      "collection_v1_exact_table_values_unchanged_by_read": true,
+      "collection_v1_source_bytes_unchanged_by_read_and_backup": true,
+      "collection_v2_backup_reproduces_view_and_tables": true,
+      "collection_v2_complete_view_matches_pinned_oracle": true,
+      "collection_v2_exact_table_values_unchanged_by_read": true,
+      "collection_v2_source_bytes_unchanged_by_read_and_backup": true,
+      "copy_upgrade_leaves_source_bytes_unchanged": true,
+      "copy_upgrade_preserves_every_original_column_and_archived_state": true,
+      "copy_upgrade_preserves_historical_interpretation": true,
+      "copy_upgrade_preserves_unknown_registration_times": true,
+      "legacy_adapter_still_rejects_both_padded_spellings": true,
+      "legacy_rejected_import_preserves_original_bytes": true,
+      "legacy_v2_backup_reproduces_view_and_tables": true,
+      "legacy_v2_complete_view_matches_pinned_oracle": true,
+      "legacy_v2_exact_table_values_unchanged_by_read": true,
+      "legacy_v2_source_bytes_unchanged_by_read_and_backup": true,
+      "schema_one_write_refusal_preserves_original_bytes": true,
+      "schema_two_all_earlier_rows_except_derived_state_remain_exact": true,
+      "schema_two_coverage_remains_unknown": true,
+      "schema_two_old_receipt_prefix_including_rejection_is_unchanged": true,
+      "schema_two_padded_input_now_accepts_one_original_two_occurrences": true,
+      "upgraded_all_earlier_rows_except_derived_state_remain_exact": true,
+      "upgraded_coverage_remains_unknown": true,
+      "upgraded_old_receipt_prefix_including_rejection_is_unchanged": true,
+      "upgraded_padded_input_now_accepts_one_original_two_occurrences": true
+    },
+    "completed": true,
+    "failures": [],
+    "loaded_modules": {
+      "sentinel/__init__.py": {
+        "bytes": 92,
+        "sha256": "1c4bdfad1a469c83baeecdecd52bbfe6a56f969f7c56aa1ae3c6157f2466fe4b"
+      },
+      "sentinel/adapters.py": {
+        "bytes": 11431,
+        "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+      },
+      "sentinel/collection.py": {
+        "bytes": 17609,
+        "sha256": "cf1583f5c751260e87fa42407e88aa3b47b4026d3310073e9847f9cab5fa74b9"
+      },
+      "sentinel/envelope.py": {
+        "bytes": 11793,
+        "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+      },
+      "sentinel/evidence.py": {
+        "bytes": 18634,
+        "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+      },
+      "sentinel/health.py": {
+        "bytes": 16765,
+        "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+      },
+      "sentinel/journal.py": {
+        "bytes": 40302,
+        "sha256": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9"
+      },
+      "sentinel/journal_v1.py": {
+        "bytes": 24659,
+        "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+      },
+      "sentinel/lifecycle.py": {
+        "bytes": 23105,
+        "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+      },
+      "sentinel/migration.py": {
+        "bytes": 13225,
+        "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+      },
+      "sentinel/replay.py": {
+        "bytes": 13125,
+        "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+      }
+    },
+    "mode": "current",
+    "network_audit_guard_installed": true,
+    "new_imports": {
+      "schema_two": {
+        "evaluation_id": "6a0d9bc2ccab049a2462fdad2c9a2da26b1f3e4d536a359a1dc5e11565e60046",
+        "old_rejection": {
+          "batch": {
+            "batch_id": "9e943469f75f7dc5e15722bc6ebc5d047651418d564f90caf2a13240cae3aa9e",
+            "collection_version": "0.1.0",
+            "configuration_sha256": "784df05f5df3de873657e37dcd3dc105ddc74064a1680e3f7b7763677e6baa25",
+            "counts": {
+              "accepted": 0,
+              "blank": 0,
+              "duplicates": 0,
+              "lines": 2,
+              "records": 2,
+              "rejected": 2,
+              "skipped": 0,
+              "timestamp_precision_reductions": 0,
+              "unique": 0
+            },
+            "input_sha256": "dfd2c0a26b74fbeac7a76f5aa2eae641ebe2ba1895c4dd20b4a875a8343fba09",
+            "rejection_details_omitted": 0,
+            "rejections": [
+              {
+                "line": 1,
+                "reason": "invalid_or_unmapped_record"
+              },
+              {
+                "line": 2,
+                "reason": "invalid_or_unmapped_record"
+              }
+            ],
+            "skipped": {}
+          },
+          "configuration_sha256": "784df05f5df3de873657e37dcd3dc105ddc74064a1680e3f7b7763677e6baa25",
+          "envelopes_added": 0,
+          "new_observations": 0,
+          "new_source_observations": 0,
+          "receipt": {
+            "accepted": 0,
+            "failure_code": "rejected_records",
+            "heartbeat_at": null,
+            "is_retry": false,
+            "latest_event_at": null,
+            "outcome": "rejected",
+            "recorded_at": "2026-12-12T08:07:00+00:00",
+            "rejected": 2,
+            "schema_version": 1,
+            "scope": "historical-lab",
+            "sequence": 3,
+            "skipped": 0,
+            "source": "synthetic-wazuh"
+          },
+          "schema_version": 1
+        },
+        "result": {
+          "configuration_version": 3,
+          "counts": {
+            "accepted": 2,
+            "blank": 0,
+            "duplicates": 1,
+            "lines": 2,
+            "records": 2,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 2,
+            "unique": 1
+          },
+          "envelopes_added": 2,
+          "evaluation_id": "6a0d9bc2ccab049a2462fdad2c9a2da26b1f3e4d536a359a1dc5e11565e60046",
+          "failure_code": null,
+          "findings": 1,
+          "health": {
+            "activation_after_attempt": 6,
+            "activation_revision": 5,
+            "allowed_clock_skew_seconds": 30,
+            "attempt_freshness": "current",
+            "attempts": 7,
+            "configuration_sha256": "784df05f5df3de873657e37dcd3dc105ddc74064a1680e3f7b7763677e6baa25",
+            "configuration_version": 3,
+            "coverage": "unknown",
+            "current_period_receipts": 1,
+            "data_freshness": "current",
+            "data_receipt_age_seconds": 0.0,
+            "event_age_seconds": 719.926919,
+            "event_receipt_skew_anomalies": 0,
+            "failed_attempts": 1,
+            "heartbeat_after_seconds": null,
+            "heartbeat_age_seconds": null,
+            "heartbeat_freshness": "not_configured",
+            "heartbeat_receipt_skew_anomalies": 0,
+            "historical_health": {
+              "allowed_clock_skew_seconds": 30,
+              "attempt_freshness": "current",
+              "attempts": 7,
+              "coverage": "unknown",
+              "data_freshness": "current",
+              "data_receipt_age_seconds": 0.0,
+              "event_age_seconds": 209.926919,
+              "event_receipt_skew_anomalies": 0,
+              "failed_attempts": 1,
+              "heartbeat_after_seconds": null,
+              "heartbeat_age_seconds": null,
+              "heartbeat_freshness": "not_configured",
+              "heartbeat_receipt_skew_anomalies": 0,
+              "issues": [],
+              "last_data_receipt_at": "2026-12-12T08:16:00+00:00",
+              "last_failure_at": "2026-12-12T08:08:00+00:00",
+              "last_failure_code": "input_unreadable",
+              "last_heartbeat_at": null,
+              "latest_attempt_at": "2026-12-12T08:16:00+00:00",
+              "latest_attempt_sequence": 7,
+              "latest_effective_attempt_at": "2026-12-12T08:16:00+00:00",
+              "latest_event_at": "2026-12-12T08:12:30.073081+00:00",
+              "parsed_non_retry_counts": {
+                "accepted": 7,
+                "rejected": 2,
+                "skipped": 0
+              },
+              "parser_error_rate": 0.2222222222222222,
+              "receipt_clock_regressions": 0,
+              "rejected_attempts": 1,
+              "retries": 2,
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "stale_after_seconds": 900,
+              "state": "current",
+              "successful_attempts": 5
+            },
+            "issues": [],
+            "last_data_receipt_at": "2026-12-12T08:16:00+00:00",
+            "last_failure_at": "2026-12-12T08:08:00+00:00",
+            "last_failure_code": "input_unreadable",
+            "last_heartbeat_at": null,
+            "latest_attempt_at": "2026-12-12T08:16:00+00:00",
+            "latest_attempt_sequence": 7,
+            "latest_effective_attempt_at": "2026-12-12T08:16:00+00:00",
+            "latest_event_at": "2026-12-12T08:04:00.073081+00:00",
+            "lifecycle_state": "active",
+            "parsed_non_retry_counts": {
+              "accepted": 7,
+              "rejected": 2,
+              "skipped": 0
+            },
+            "parser_error_rate": 0.2222222222222222,
+            "receipt_clock_regressions": 0,
+            "rejected_attempts": 1,
+            "retained_state": "current",
+            "retries": 2,
+            "revision": 5,
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "stale_after_seconds": 900,
+            "state": "current",
+            "successful_attempts": 5,
+            "unresolved_failure_sequence": null
+          },
+          "is_retry": false,
+          "lifecycle_revision": 5,
+          "new_observations": 1,
+          "new_source_observations": 1,
+          "receipt_persisted": true,
+          "scope": "historical-lab",
+          "scope_observations": 6,
+          "sequence": 7,
+          "source": "synthetic-wazuh",
+          "state_sha256": "c8aac46744ebb91ef826672de6502d9baf73d0dc7c0e5f56ae06c2cd952a06ea",
+          "status": "imported"
+        },
+        "state_sha256": "c8aac46744ebb91ef826672de6502d9baf73d0dc7c0e5f56ae06c2cd952a06ea",
+        "tables": {
+          "attempts": {
+            "columns": [
+              "scope",
+              "sequence",
+              "source",
+              "document",
+              "sha256",
+              "configuration_version",
+              "lifecycle_revision"
+            ],
+            "rows": 7,
+            "sha256": "492173cff163167f2e1802820e83c2e56812624a4589e02ada13fc73abb57b46"
+          },
+          "batches": {
+            "columns": [
+              "scope",
+              "batch_id",
+              "source",
+              "document",
+              "sha256",
+              "configuration_version"
+            ],
+            "rows": 4,
+            "sha256": "488a5d5824c5afe7fceb08f063e4b51e61ed59d796ff2d93ed54bc6a66529db8"
+          },
+          "envelopes": {
+            "columns": [
+              "scope",
+              "batch_id",
+              "line",
+              "document",
+              "sha256"
+            ],
+            "rows": 11,
+            "sha256": "32c51e594c191d8040255db6ac34ee108d1e651eb15fca08b941b79627f56de8"
+          },
+          "legacy_scope_state": {
+            "columns": [
+              "scope",
+              "document",
+              "sha256"
+            ],
+            "rows": 0,
+            "sha256": "6ffc770067034a2a06f2310453017e1288985a5a2ad7487e557c6e604515ab5c"
+          },
+          "lifecycle_events": {
+            "columns": [
+              "scope",
+              "sequence",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 7,
+            "sha256": "52385f0bdafe0847d392d3b3758bec54c29d9707586003ad6d7bb271f22fd275"
+          },
+          "migration_manifest": {
+            "columns": [
+              "id",
+              "document",
+              "sha256"
+            ],
+            "rows": 0,
+            "sha256": "9be3acf0c0414f5ef76486e601e022edefbbfce7f4d54f4609b63ef04ae83d1b"
+          },
+          "scope_state": {
+            "columns": [
+              "scope",
+              "document",
+              "sha256"
+            ],
+            "rows": 1,
+            "sha256": "7c8c9d6043faea1e2720fb8e186485d87dbd0eab04f62b7542ed848530d6f2c9"
+          },
+          "source_versions": {
+            "columns": [
+              "scope",
+              "source",
+              "version",
+              "document",
+              "sha256"
+            ],
+            "rows": 4,
+            "sha256": "dad91b45bee7ae639016a209e748cd8c1aca6c2c152109ed5079c3eab820b2ad"
+          },
+          "sources": {
+            "columns": [
+              "scope",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 2,
+            "sha256": "c5af514eca585517cf00a8c28c6a49966fdbf5dc363a86454c98bc8d76f677f8"
+          }
+        },
+        "view_sha256": "38ad3e6f4d81bf67667309cc68d17480529fd60b3d6a3194a8e5d298253a5d67"
+      },
+      "upgraded": {
+        "evaluation_id": "176a65d1cbb81e14f5a4a2f9a9b5f978528e1fdedb9079c430f021de479bd814",
+        "old_rejection": {
+          "batch": {
+            "batch_id": "9e943469f75f7dc5e15722bc6ebc5d047651418d564f90caf2a13240cae3aa9e",
+            "collection_version": "0.1.0",
+            "configuration_sha256": "784df05f5df3de873657e37dcd3dc105ddc74064a1680e3f7b7763677e6baa25",
+            "counts": {
+              "accepted": 0,
+              "blank": 0,
+              "duplicates": 0,
+              "lines": 2,
+              "records": 2,
+              "rejected": 2,
+              "skipped": 0,
+              "timestamp_precision_reductions": 0,
+              "unique": 0
+            },
+            "input_sha256": "dfd2c0a26b74fbeac7a76f5aa2eae641ebe2ba1895c4dd20b4a875a8343fba09",
+            "rejection_details_omitted": 0,
+            "rejections": [
+              {
+                "line": 1,
+                "reason": "invalid_or_unmapped_record"
+              },
+              {
+                "line": 2,
+                "reason": "invalid_or_unmapped_record"
+              }
+            ],
+            "skipped": {}
+          },
+          "configuration_sha256": "784df05f5df3de873657e37dcd3dc105ddc74064a1680e3f7b7763677e6baa25",
+          "envelopes_added": 0,
+          "new_observations": 0,
+          "new_source_observations": 0,
+          "receipt": {
+            "accepted": 0,
+            "failure_code": "rejected_records",
+            "heartbeat_at": null,
+            "is_retry": false,
+            "latest_event_at": null,
+            "outcome": "rejected",
+            "recorded_at": "2026-12-12T08:07:00+00:00",
+            "rejected": 2,
+            "schema_version": 1,
+            "scope": "historical-lab",
+            "sequence": 3,
+            "skipped": 0,
+            "source": "synthetic-wazuh"
+          },
+          "schema_version": 1
+        },
+        "result": {
+          "configuration_version": 1,
+          "counts": {
+            "accepted": 2,
+            "blank": 0,
+            "duplicates": 1,
+            "lines": 2,
+            "records": 2,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 2,
+            "unique": 1
+          },
+          "envelopes_added": 2,
+          "evaluation_id": "176a65d1cbb81e14f5a4a2f9a9b5f978528e1fdedb9079c430f021de479bd814",
+          "failure_code": null,
+          "findings": 1,
+          "health": {
+            "activation_after_attempt": 0,
+            "activation_revision": 1,
+            "allowed_clock_skew_seconds": 30,
+            "attempt_freshness": "current",
+            "attempts": 5,
+            "configuration_sha256": "784df05f5df3de873657e37dcd3dc105ddc74064a1680e3f7b7763677e6baa25",
+            "configuration_version": 1,
+            "coverage": "unknown",
+            "current_period_receipts": 5,
+            "data_freshness": "current",
+            "data_receipt_age_seconds": 0.0,
+            "event_age_seconds": 719.926919,
+            "event_receipt_skew_anomalies": 0,
+            "failed_attempts": 1,
+            "heartbeat_after_seconds": null,
+            "heartbeat_age_seconds": null,
+            "heartbeat_freshness": "not_configured",
+            "heartbeat_receipt_skew_anomalies": 0,
+            "historical_health": {
+              "allowed_clock_skew_seconds": 30,
+              "attempt_freshness": "current",
+              "attempts": 5,
+              "coverage": "unknown",
+              "data_freshness": "current",
+              "data_receipt_age_seconds": 0.0,
+              "event_age_seconds": 719.926919,
+              "event_receipt_skew_anomalies": 0,
+              "failed_attempts": 1,
+              "heartbeat_after_seconds": null,
+              "heartbeat_age_seconds": null,
+              "heartbeat_freshness": "not_configured",
+              "heartbeat_receipt_skew_anomalies": 0,
+              "issues": [],
+              "last_data_receipt_at": "2026-12-12T08:16:00+00:00",
+              "last_failure_at": "2026-12-12T08:08:00+00:00",
+              "last_failure_code": "input_unreadable",
+              "last_heartbeat_at": null,
+              "latest_attempt_at": "2026-12-12T08:16:00+00:00",
+              "latest_attempt_sequence": 5,
+              "latest_effective_attempt_at": "2026-12-12T08:16:00+00:00",
+              "latest_event_at": "2026-12-12T08:04:00.073081+00:00",
+              "parsed_non_retry_counts": {
+                "accepted": 6,
+                "rejected": 2,
+                "skipped": 0
+              },
+              "parser_error_rate": 0.25,
+              "receipt_clock_regressions": 0,
+              "rejected_attempts": 1,
+              "retries": 1,
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "stale_after_seconds": 900,
+              "state": "current",
+              "successful_attempts": 3
+            },
+            "issues": [],
+            "last_data_receipt_at": "2026-12-12T08:16:00+00:00",
+            "last_failure_at": "2026-12-12T08:08:00+00:00",
+            "last_failure_code": "input_unreadable",
+            "last_heartbeat_at": null,
+            "latest_attempt_at": "2026-12-12T08:16:00+00:00",
+            "latest_attempt_sequence": 5,
+            "latest_effective_attempt_at": "2026-12-12T08:16:00+00:00",
+            "latest_event_at": "2026-12-12T08:04:00.073081+00:00",
+            "lifecycle_state": "active",
+            "parsed_non_retry_counts": {
+              "accepted": 6,
+              "rejected": 2,
+              "skipped": 0
+            },
+            "parser_error_rate": 0.25,
+            "receipt_clock_regressions": 0,
+            "rejected_attempts": 1,
+            "retained_state": "current",
+            "retries": 1,
+            "revision": 1,
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "stale_after_seconds": 900,
+            "state": "current",
+            "successful_attempts": 3,
+            "unresolved_failure_sequence": null
+          },
+          "is_retry": false,
+          "lifecycle_revision": 1,
+          "new_observations": 1,
+          "new_source_observations": 1,
+          "receipt_persisted": true,
+          "scope": "historical-lab",
+          "scope_observations": 5,
+          "sequence": 5,
+          "source": "synthetic-wazuh",
+          "state_sha256": "967a72dc68fe7c7144627e7dd52a56df26fc9e7854e11885b6ba3f34ae554fcf",
+          "status": "imported"
+        },
+        "state_sha256": "967a72dc68fe7c7144627e7dd52a56df26fc9e7854e11885b6ba3f34ae554fcf",
+        "tables": {
+          "attempts": {
+            "columns": [
+              "scope",
+              "sequence",
+              "source",
+              "document",
+              "sha256",
+              "configuration_version",
+              "lifecycle_revision"
+            ],
+            "rows": 5,
+            "sha256": "0eaa05ad23f16659801cebe64a6f780c1349d0c5971de20a161086872639bd52"
+          },
+          "batches": {
+            "columns": [
+              "scope",
+              "batch_id",
+              "source",
+              "document",
+              "sha256",
+              "configuration_version"
+            ],
+            "rows": 2,
+            "sha256": "66bbd11a495ebb7a1232e6c84fe047cb46f20a9ce92ba8ed755b28e237d5b6df"
+          },
+          "envelopes": {
+            "columns": [
+              "scope",
+              "batch_id",
+              "line",
+              "document",
+              "sha256"
+            ],
+            "rows": 6,
+            "sha256": "76c94c09248ea304c5c8a0593c436078be10fecf5016788989bf61179763a6d6"
+          },
+          "legacy_scope_state": {
+            "columns": [
+              "scope",
+              "document",
+              "sha256"
+            ],
+            "rows": 1,
+            "sha256": "ffbe6c4516280a4450bd6d03c8498e86f5acf1c97fa883c06dd4b599c39fb1f8"
+          },
+          "lifecycle_events": {
+            "columns": [
+              "scope",
+              "sequence",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 2,
+            "sha256": "8e0557fcba0d59383a2247f9360432c4c4aa65ea598fae7bfeafb4e3f5bdf492"
+          },
+          "migration_manifest": {
+            "columns": [
+              "id",
+              "document",
+              "sha256"
+            ],
+            "rows": 1,
+            "sha256": "45679deb7812ff55a7228c4c44bd207bfcee8448ee36caef1fc2824e21a5a5f7"
+          },
+          "scope_state": {
+            "columns": [
+              "scope",
+              "document",
+              "sha256"
+            ],
+            "rows": 1,
+            "sha256": "9a17c27cdd40b79dfad267dcc392ed033c9aa96e2dedc69622687fa874ec843a"
+          },
+          "source_versions": {
+            "columns": [
+              "scope",
+              "source",
+              "version",
+              "document",
+              "sha256"
+            ],
+            "rows": 2,
+            "sha256": "eb8aed6f31ffd71f7b0ab2df00e3cecec519592978619eea12a0cfd9ce603d44"
+          },
+          "sources": {
+            "columns": [
+              "scope",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 2,
+            "sha256": "c5af514eca585517cf00a8c28c6a49966fdbf5dc363a86454c98bc8d76f677f8"
+          }
+        },
+        "view_sha256": "2c70853c2ba095d372b303988fead3460b3af1f7868b7c7cc21d0f56784f2deb"
+      }
+    },
+    "package_version": "0.0.7",
+    "status": "passed",
+    "supported_identity_oracle_sha256": "4f98d1858afcdfeb9303e9b1d3b90709c5879a9e31623fb42ae06559ddc92f3f",
+    "upgrade": {
+      "database_schema_version": 2,
+      "directory_synced": true,
+      "historical_rows_preserved": true,
+      "manifest_sha256": "0cf2a3b8515bfa60208f0062166079437dc46c3724bc180b5a1cbcc3dbc15ea0",
+      "migrated_scopes": 1,
+      "scopes": {
+        "historical-lab": {
+          "evaluation_id": "c5e0cfb6dc368068c560af3536d419569febad57b76031265705e6143bd7db81",
+          "legacy_state_sha256": "b45e92897f1a64357ba3d1f1c79228b887e7881c8a76ca80411736f1bbd2d53e",
+          "state_sha256": "c00c5b525434924503235192a887bf42f3a4e5a9cc71f216e3ae0168f8327c1f"
+        }
+      },
+      "snapshot_database_sha256": "f26cb71319f4d887f86b86d46ede5f5f0a19827c77d9aa582b9f84990e278c6e",
+      "source_open_mode": "read_only",
+      "staging_removed": true,
+      "status": "migrated"
+    }
+  },
+  "current_sources": {
+    "sentinel/__init__.py": {
+      "bytes": 92,
+      "sha256": "1c4bdfad1a469c83baeecdecd52bbfe6a56f969f7c56aa1ae3c6157f2466fe4b"
+    },
+    "sentinel/__main__.py": {
+      "bytes": 3785,
+      "sha256": "d84022340f7ad90988cd3b7c423b5958fad127ac7d0c3fa2460bf3c697a88fbd"
+    },
+    "sentinel/adapters.py": {
+      "bytes": 11431,
+      "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+    },
+    "sentinel/collection.py": {
+      "bytes": 17609,
+      "sha256": "cf1583f5c751260e87fa42407e88aa3b47b4026d3310073e9847f9cab5fa74b9"
+    },
+    "sentinel/collection_cli.py": {
+      "bytes": 6023,
+      "sha256": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e"
+    },
+    "sentinel/collection_report.py": {
+      "bytes": 19671,
+      "sha256": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361"
+    },
+    "sentinel/envelope.py": {
+      "bytes": 11793,
+      "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+    },
+    "sentinel/evidence.py": {
+      "bytes": 18634,
+      "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+    },
+    "sentinel/health.py": {
+      "bytes": 16765,
+      "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+    },
+    "sentinel/journal.py": {
+      "bytes": 40302,
+      "sha256": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9"
+    },
+    "sentinel/journal_v1.py": {
+      "bytes": 24659,
+      "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+    },
+    "sentinel/lifecycle.py": {
+      "bytes": 23105,
+      "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+    },
+    "sentinel/migration.py": {
+      "bytes": 13225,
+      "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+    },
+    "sentinel/replay.py": {
+      "bytes": 13125,
+      "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+    },
+    "sentinel/report.py": {
+      "bytes": 7607,
+      "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    }
+  },
+  "current_sources_unchanged_during_run": true,
+  "date": "2026-12-12",
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "system": "Linux"
+  },
+  "evaluation_clock": "2026-12-12T08:20:00+00:00",
+  "failures": [],
+  "harness": {
+    "bytes": 25212,
+    "sha256": "7b97fdb1c08f3448ba1a91f2e80c79961b463cd358a4949484cae3e28c2a1671"
+  },
+  "limitations": [
+    "Synthetic bounded fixtures only; no live source or complete coverage is established.",
+    "The pinned Git commit must already exist locally; no network fetch is attempted.",
+    "Only this host Python/SQLite/OS combination was exercised.",
+    "Byte preservation is measured on quiescent local files, not hostile or concurrent writers.",
+    "Frozen journal_v1 is used as a supported reader; old-format fixture writes use only the pinned baseline package.",
+    "The baseline legacy writer's clock is replaced only in its disposable process for deterministic fixture timestamps."
+  ],
+  "reference": {
+    "checks": {
+      "baseline_attempts_include_success_retry_rejection_and_missing_input": true,
+      "baseline_collection_rejects_both_padded_spellings": true,
+      "baseline_has_three_configuration_versions_and_retired_history": true,
+      "baseline_legacy_adapter_rejects_both_padded_spellings": true
+    },
+    "completed": true,
+    "failures": [],
+    "loaded_modules": {
+      "sentinel/__init__.py": {
+        "bytes": 92,
+        "sha256": "23afec9d6f2adf16aa26ddc46281781f008deb728bad6dcffd527fd303cf81b7"
+      },
+      "sentinel/adapters.py": {
+        "bytes": 11431,
+        "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+      },
+      "sentinel/collection.py": {
+        "bytes": 16421,
+        "sha256": "7ca3409193081519face8540943c23ec13019e5f51733e7f6ea9ae56f9608dcd"
+      },
+      "sentinel/envelope.py": {
+        "bytes": 11793,
+        "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+      },
+      "sentinel/evidence.py": {
+        "bytes": 18634,
+        "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+      },
+      "sentinel/health.py": {
+        "bytes": 16765,
+        "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+      },
+      "sentinel/journal.py": {
+        "bytes": 40302,
+        "sha256": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9"
+      },
+      "sentinel/journal_v1.py": {
+        "bytes": 24659,
+        "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+      },
+      "sentinel/lifecycle.py": {
+        "bytes": 23105,
+        "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+      },
+      "sentinel/migration.py": {
+        "bytes": 13225,
+        "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+      },
+      "sentinel/replay.py": {
+        "bytes": 13125,
+        "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+      }
+    },
+    "mode": "reference",
+    "network_audit_guard_installed": true,
+    "oracle": {
+      "identity_cases": [
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 0,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "9b2e2f79b3c8a0b4550cd9958ef5a3df1528d49e18ebd93c44ba25fcc0942d21",
+              "line": 1,
+              "raw_sha256": "9b2e2f79b3c8a0b4550cd9958ef5a3df1528d49e18ebd93c44ba25fcc0942d21"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 0,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00+00:00"
+          },
+          "legacy_precision_reduced": false,
+          "source_time": "2026-12-12T08:00:00Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 0,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "0ee8f845aa8d9c3261224b5390b37242f0c59a918f63fd72306453129df8d7af",
+              "line": 1,
+              "raw_sha256": "0ee8f845aa8d9c3261224b5390b37242f0c59a918f63fd72306453129df8d7af"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 0,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00+00:00"
+          },
+          "legacy_precision_reduced": false,
+          "source_time": "2026-12-12T08:00:00.0Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 0,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "0b3f57b27e01598f172d40a6c6e04b7e136efe84bf21c0bf2a22b47f89b12367",
+              "line": 1,
+              "raw_sha256": "0b3f57b27e01598f172d40a6c6e04b7e136efe84bf21c0bf2a22b47f89b12367"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 0,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00+00:00"
+          },
+          "legacy_precision_reduced": false,
+          "source_time": "2026-12-12T08:00:00.00Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 0,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "8034b8d4800783c881d841d0b83553e75c7786be910ae0263d66c1753c6adef1",
+              "line": 1,
+              "raw_sha256": "8034b8d4800783c881d841d0b83553e75c7786be910ae0263d66c1753c6adef1"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 0,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00+00:00"
+          },
+          "legacy_precision_reduced": false,
+          "source_time": "2026-12-12T08:00:00.000Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 0,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "b83d52128de3e12b6c8247269e3f25e903c0c940930c2ad4464ef7a43d1a11ef",
+              "line": 1,
+              "raw_sha256": "b83d52128de3e12b6c8247269e3f25e903c0c940930c2ad4464ef7a43d1a11ef"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 0,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00+00:00"
+          },
+          "legacy_precision_reduced": false,
+          "source_time": "2026-12-12T08:00:00.0000Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 0,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "e1fc3c60f005410a55a434a82f6a92a98960d471d472c7b3fc91778f2abd36b3",
+              "line": 1,
+              "raw_sha256": "e1fc3c60f005410a55a434a82f6a92a98960d471d472c7b3fc91778f2abd36b3"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 0,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00+00:00"
+          },
+          "legacy_precision_reduced": false,
+          "source_time": "2026-12-12T08:00:00.00000Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 0,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "1c1020262f0aed11846612044038dac00ef62e4d9c811c34aa0ab01e3e59f968",
+              "line": 1,
+              "raw_sha256": "1c1020262f0aed11846612044038dac00ef62e4d9c811c34aa0ab01e3e59f968"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 0,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00+00:00"
+          },
+          "legacy_precision_reduced": false,
+          "source_time": "2026-12-12T08:00:00.000000Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 1,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "493dc16eb4134862dab65f2ee2d3563ec4055c9150fb324a346fffb949d25308",
+              "line": 1,
+              "raw_sha256": "493dc16eb4134862dab65f2ee2d3563ec4055c9150fb324a346fffb949d25308"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 0,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:df578aacb7eb88df5f32285c767f274c675f0cce87cacdff6252b14523eac546",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00+00:00"
+          },
+          "legacy_precision_reduced": true,
+          "source_time": "2026-12-12T08:00:00.0000000Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 1,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:fa400de1aab1ecc16db99f57b8d2996fdf6cc61de0002516e242eca2219274db",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00.123456+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "dd35a3fb516d9c4954097a356cf8d0e9cdd005825da5d36e26ae5975711e2082",
+              "line": 1,
+              "raw_sha256": "dd35a3fb516d9c4954097a356cf8d0e9cdd005825da5d36e26ae5975711e2082"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 7,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:fa400de1aab1ecc16db99f57b8d2996fdf6cc61de0002516e242eca2219274db",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00.123456+00:00"
+          },
+          "legacy_precision_reduced": true,
+          "source_time": "2026-12-12T08:00:00.1234567Z"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 1,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:fa400de1aab1ecc16db99f57b8d2996fdf6cc61de0002516e242eca2219274db",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00.123456+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "be6265fb2001602353aea441c47ade028f2fce80a428271f147297a8baebb82f",
+              "line": 1,
+              "raw_sha256": "be6265fb2001602353aea441c47ade028f2fce80a428271f147297a8baebb82f"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 7,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:fa400de1aab1ecc16db99f57b8d2996fdf6cc61de0002516e242eca2219274db",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00.123456+00:00"
+          },
+          "legacy_precision_reduced": true,
+          "source_time": "2026-12-12T10:00:00.1234567+02:00"
+        },
+        {
+          "collection_counts": {
+            "accepted": 1,
+            "blank": 0,
+            "duplicates": 0,
+            "lines": 1,
+            "records": 1,
+            "rejected": 0,
+            "skipped": 0,
+            "timestamp_precision_reductions": 1,
+            "unique": 1
+          },
+          "envelope": {
+            "completeness": "partial",
+            "event": {
+              "asset": "asset:historical-lab",
+              "event_id": "win:fa400de1aab1ecc16db99f57b8d2996fdf6cc61de0002516e242eca2219274db",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00.123456+00:00"
+            },
+            "identity_assurance": "configured",
+            "logon_type": "3",
+            "origin": {
+              "generation": "reviewed-fixture-generation-1",
+              "namespace": "synthetic-endpoint.security",
+              "native_id": "1999"
+            },
+            "parse_status": "accepted",
+            "raw_reference": {
+              "input_sha256": "e82958ba300b68dbda1907b192e0b40a9f7b14f43526e17993c83b38a02fcf87",
+              "line": 1,
+              "raw_sha256": "e82958ba300b68dbda1907b192e0b40a9f7b14f43526e17993c83b38a02fcf87"
+            },
+            "received_at": "2026-12-12T08:15:00+00:00",
+            "schema_version": 3,
+            "submicrosecond_tick": 7,
+            "upstream": {
+              "event_type": "4625",
+              "rule_ids": [
+                "synthetic-rule"
+              ]
+            }
+          },
+          "legacy_event": {
+            "asset": "asset:historical-lab",
+            "event_id": "win:fa400de1aab1ecc16db99f57b8d2996fdf6cc61de0002516e242eca2219274db",
+            "kind": "auth.failure",
+            "principal": "principal:synthetic-example",
+            "scope": "historical-lab",
+            "source": "synthetic-wazuh",
+            "timestamp": "2026-12-12T08:00:00.123456+00:00"
+          },
+          "legacy_precision_reduced": true,
+          "source_time": "2026-12-12T03:00:00.1234567-05:00"
+        }
+      ],
+      "original_files": {
+        "collection_v1": {
+          "bytes": 45056,
+          "sha256": "7ee1ff5339403d26e2343e181635453d338d3144b2913741cc7bac8e85fd8db2"
+        },
+        "collection_v2": {
+          "bytes": 102400,
+          "sha256": "0038165d0589ced69c0ea52b4ec41908215093234515f5539e9c7f4aa2b887d8"
+        },
+        "legacy_v2": {
+          "bytes": 53248,
+          "sha256": "1eb0a222951b8f4a7b769615bf21b61554c182ca88bc57ca3ef8f75488200d95"
+        }
+      },
+      "tables": {
+        "collection_v1": {
+          "attempts": {
+            "columns": [
+              "scope",
+              "sequence",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 4,
+            "sha256": "47da5c2b6d27988b344e51051e7924f91e55a5749c102f30078218305400d9ad"
+          },
+          "batches": {
+            "columns": [
+              "scope",
+              "batch_id",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 1,
+            "sha256": "9ef38225adf8d9a99785a60a0282bc9dd08e4caef5dcb23563b0c90afca0473b"
+          },
+          "envelopes": {
+            "columns": [
+              "scope",
+              "batch_id",
+              "line",
+              "document",
+              "sha256"
+            ],
+            "rows": 4,
+            "sha256": "1c0113f70e3143fe01357f5c937271860fdfbded91a7680789922951c6e3450f"
+          },
+          "scope_state": {
+            "columns": [
+              "scope",
+              "document",
+              "sha256"
+            ],
+            "rows": 1,
+            "sha256": "ffbe6c4516280a4450bd6d03c8498e86f5acf1c97fa883c06dd4b599c39fb1f8"
+          },
+          "sources": {
+            "columns": [
+              "scope",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 2,
+            "sha256": "c5af514eca585517cf00a8c28c6a49966fdbf5dc363a86454c98bc8d76f677f8"
+          }
+        },
+        "collection_v2": {
+          "attempts": {
+            "columns": [
+              "scope",
+              "sequence",
+              "source",
+              "document",
+              "sha256",
+              "configuration_version",
+              "lifecycle_revision"
+            ],
+            "rows": 6,
+            "sha256": "5ec86bf6229e16ba0be229c776984545831d0f459fa8e610623b7548e3d23b63"
+          },
+          "batches": {
+            "columns": [
+              "scope",
+              "batch_id",
+              "source",
+              "document",
+              "sha256",
+              "configuration_version"
+            ],
+            "rows": 3,
+            "sha256": "85172a2a678b022fa906da90c48e54232663580cdaf9ab001b70bbd417f035bf"
+          },
+          "envelopes": {
+            "columns": [
+              "scope",
+              "batch_id",
+              "line",
+              "document",
+              "sha256"
+            ],
+            "rows": 9,
+            "sha256": "6007c6ae311a4e6cbf0a56af7e2e76ec6167efbde2d0e13b2187792b2732ff7c"
+          },
+          "legacy_scope_state": {
+            "columns": [
+              "scope",
+              "document",
+              "sha256"
+            ],
+            "rows": 0,
+            "sha256": "6ffc770067034a2a06f2310453017e1288985a5a2ad7487e557c6e604515ab5c"
+          },
+          "lifecycle_events": {
+            "columns": [
+              "scope",
+              "sequence",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 7,
+            "sha256": "52385f0bdafe0847d392d3b3758bec54c29d9707586003ad6d7bb271f22fd275"
+          },
+          "migration_manifest": {
+            "columns": [
+              "id",
+              "document",
+              "sha256"
+            ],
+            "rows": 0,
+            "sha256": "9be3acf0c0414f5ef76486e601e022edefbbfce7f4d54f4609b63ef04ae83d1b"
+          },
+          "scope_state": {
+            "columns": [
+              "scope",
+              "document",
+              "sha256"
+            ],
+            "rows": 1,
+            "sha256": "3c8a72dda65a7d2fba382a94a645c36f9347d518b378e6afa006b919815e1a95"
+          },
+          "source_versions": {
+            "columns": [
+              "scope",
+              "source",
+              "version",
+              "document",
+              "sha256"
+            ],
+            "rows": 4,
+            "sha256": "dad91b45bee7ae639016a209e748cd8c1aca6c2c152109ed5079c3eab820b2ad"
+          },
+          "sources": {
+            "columns": [
+              "scope",
+              "source",
+              "document",
+              "sha256"
+            ],
+            "rows": 2,
+            "sha256": "c5af514eca585517cf00a8c28c6a49966fdbf5dc363a86454c98bc8d76f677f8"
+          }
+        },
+        "legacy_v2": {
+          "batches": {
+            "columns": [
+              "batch_id",
+              "scope",
+              "source",
+              "input_sha256",
+              "config_sha256",
+              "adapter",
+              "adapter_version",
+              "counts_json",
+              "skipped_json",
+              "imported_at"
+            ],
+            "rows": 1,
+            "sha256": "d1a0f1c8ea6ba9e5c5adb58c2492684497dca57f1184eb847b79ac07d0d342ee"
+          },
+          "evaluations": {
+            "columns": [
+              "evaluation_id",
+              "scope",
+              "event_set_sha256",
+              "finding_set_sha256",
+              "rule_version",
+              "evaluated_at"
+            ],
+            "rows": 1,
+            "sha256": "90094296f6c4ee7827e24affee5cb071a1ec5092c35c0318f600d36a04219836"
+          },
+          "events": {
+            "columns": [
+              "scope",
+              "source",
+              "event_id",
+              "record_json",
+              "record_sha256"
+            ],
+            "rows": 4,
+            "sha256": "cde5e49836252fc64655384286d989d126821375218f804b43487ce4d85f13c6"
+          },
+          "findings": {
+            "columns": [
+              "scope",
+              "finding_id",
+              "finding_json"
+            ],
+            "rows": 1,
+            "sha256": "ffff426fab0325edd7abf4cf42f05c6eefb290f1f26de73455f840be81a7a715"
+          },
+          "provenance": {
+            "columns": [
+              "batch_id",
+              "line",
+              "scope",
+              "source",
+              "event_id",
+              "raw_sha256"
+            ],
+            "rows": 4,
+            "sha256": "0286fdcacbd30e71c4c8028605822cbc1ec82c6c95146d3bd7aed1c8b54814ff"
+          },
+          "scope_state": {
+            "columns": [
+              "scope",
+              "evaluation_id"
+            ],
+            "rows": 1,
+            "sha256": "3f3f92a00ad43e29e7fca2d0b1d4754e075c83ef6a151d099caf234979051c57"
+          }
+        }
+      },
+      "views": {
+        "collection_v1": {
+          "attempt_outcomes": [
+            "imported",
+            "imported",
+            "rejected",
+            "failed"
+          ],
+          "evaluation_id": "c5e0cfb6dc368068c560af3536d419569febad57b76031265705e6143bd7db81",
+          "events": [
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:49b210ff74ac381049f473f7ec36ca3b50a9735af29c5181dd41f796fe6ef4a0",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:00:00.123456+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:c8359a676ac390d095f03f86277b35016b9919e2a07419d2d38b96721ccacb09",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:01:00+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:e663aac03ddf5b4eb238d89a1f0902e6628f270823e2c78cbdf088e4c4322681",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:02:00+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:acf35b10815e57952c4387819e082c706e044f29ea8d24f1ee3a5c7561d5d2af",
+              "kind": "auth.success",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:03:00+00:00"
+            }
+          ],
+          "findings": [
+            {
+              "asset": "asset:historical-lab",
+              "evidence_refs": [
+                {
+                  "event_id": "obs:49b210ff74ac381049f473f7ec36ca3b50a9735af29c5181dd41f796fe6ef4a0",
+                  "scope": "historical-lab",
+                  "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+                },
+                {
+                  "event_id": "obs:c8359a676ac390d095f03f86277b35016b9919e2a07419d2d38b96721ccacb09",
+                  "scope": "historical-lab",
+                  "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+                },
+                {
+                  "event_id": "obs:e663aac03ddf5b4eb238d89a1f0902e6628f270823e2c78cbdf088e4c4322681",
+                  "scope": "historical-lab",
+                  "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+                },
+                {
+                  "event_id": "obs:acf35b10815e57952c4387819e082c706e044f29ea8d24f1ee3a5c7561d5d2af",
+                  "scope": "historical-lab",
+                  "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+                }
+              ],
+              "finding_id": "sha256:4884903df5d04eb650bb049b543a597e4c475b711ba0235e27e70fc0a7691a2b",
+              "interpretation": "Repeated failed authentication followed by success; verify legitimate activity. Not proof of compromise.",
+              "principal": "principal:synthetic-example",
+              "rule": "LAB-AUTH-001",
+              "rule_version": "0.0.3",
+              "scope": "historical-lab",
+              "severity": "review",
+              "sources": [
+                "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+              ],
+              "timestamp": "2026-12-12T08:03:00+00:00"
+            }
+          ],
+          "sha256": "66d1483383c6f5e647640d19b976d5d488cfb1fcc6fadc43174fed6d31be1781",
+          "state_sha256": "b45e92897f1a64357ba3d1f1c79228b887e7881c8a76ca80411736f1bbd2d53e"
+        },
+        "collection_v2": {
+          "attempt_outcomes": [
+            "imported",
+            "imported",
+            "rejected",
+            "failed",
+            "imported",
+            "imported"
+          ],
+          "evaluation_id": "6dd7390412cba268a5d4873d2b0484efbb613139467e39f97a3c780c013aebbc",
+          "events": [
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:49b210ff74ac381049f473f7ec36ca3b50a9735af29c5181dd41f796fe6ef4a0",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:00:00.123456+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:c8359a676ac390d095f03f86277b35016b9919e2a07419d2d38b96721ccacb09",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:01:00+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:e663aac03ddf5b4eb238d89a1f0902e6628f270823e2c78cbdf088e4c4322681",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:02:00+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:acf35b10815e57952c4387819e082c706e044f29ea8d24f1ee3a5c7561d5d2af",
+              "kind": "auth.success",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:03:00+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "obs:3d0b8d07b96a61be189e76cb5276a04a38a4b9130acc8d028faed0063481ba4e",
+              "kind": "auth.success",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566",
+              "timestamp": "2026-12-12T08:12:30.073081+00:00"
+            }
+          ],
+          "findings": [
+            {
+              "asset": "asset:historical-lab",
+              "evidence_refs": [
+                {
+                  "event_id": "obs:49b210ff74ac381049f473f7ec36ca3b50a9735af29c5181dd41f796fe6ef4a0",
+                  "scope": "historical-lab",
+                  "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+                },
+                {
+                  "event_id": "obs:c8359a676ac390d095f03f86277b35016b9919e2a07419d2d38b96721ccacb09",
+                  "scope": "historical-lab",
+                  "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+                },
+                {
+                  "event_id": "obs:e663aac03ddf5b4eb238d89a1f0902e6628f270823e2c78cbdf088e4c4322681",
+                  "scope": "historical-lab",
+                  "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+                },
+                {
+                  "event_id": "obs:acf35b10815e57952c4387819e082c706e044f29ea8d24f1ee3a5c7561d5d2af",
+                  "scope": "historical-lab",
+                  "source": "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+                }
+              ],
+              "finding_id": "sha256:4884903df5d04eb650bb049b543a597e4c475b711ba0235e27e70fc0a7691a2b",
+              "interpretation": "Repeated failed authentication followed by success; verify legitimate activity. Not proof of compromise.",
+              "principal": "principal:synthetic-example",
+              "rule": "LAB-AUTH-001",
+              "rule_version": "0.0.3",
+              "scope": "historical-lab",
+              "severity": "review",
+              "sources": [
+                "origin:b5ab90eae6b80d6fffd75567e90e81769ac0f597363337ea6758c38362394566"
+              ],
+              "timestamp": "2026-12-12T08:03:00+00:00"
+            }
+          ],
+          "sha256": "7b32539c65919299eaa44a191485bfd3cc1879716e12ae697075b0e3f2b4858f",
+          "state_sha256": "c3d38fdea3e20c48bee8de5ac6355500e22327cbf9c1a741b4c784bef8424ad6"
+        },
+        "legacy_v2": {
+          "attempt_outcomes": [],
+          "evaluation_id": "d6e695230f2c73394ca577d3444e552ce20d5f465e7ce60760c0497f6c3c93fb",
+          "events": [
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "win:da2f14cbeaae38c9fdfdb066d1300a6c13d6814d7e5a4538f3e3a4d72028e0ce",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:00:00.123456+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "win:9d9227351b5eda848dc4f7577fd81fdad2269996826222e3f5929d68d3c8831a",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:01:00+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "win:4707cad8816765c721783f427dccb8345df1cd08b622890775ec1458df810afb",
+              "kind": "auth.failure",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:02:00+00:00"
+            },
+            {
+              "asset": "asset:historical-lab",
+              "event_id": "win:1a409fcf3e9cd3c099bef8ed535651403e987b30df8f72a3b29dd51a3bb27e94",
+              "kind": "auth.success",
+              "principal": "principal:synthetic-example",
+              "scope": "historical-lab",
+              "source": "synthetic-wazuh",
+              "timestamp": "2026-12-12T08:03:00+00:00"
+            }
+          ],
+          "findings": [
+            {
+              "asset": "asset:historical-lab",
+              "evidence_refs": [
+                {
+                  "event_id": "win:da2f14cbeaae38c9fdfdb066d1300a6c13d6814d7e5a4538f3e3a4d72028e0ce",
+                  "scope": "historical-lab",
+                  "source": "synthetic-wazuh"
+                },
+                {
+                  "event_id": "win:9d9227351b5eda848dc4f7577fd81fdad2269996826222e3f5929d68d3c8831a",
+                  "scope": "historical-lab",
+                  "source": "synthetic-wazuh"
+                },
+                {
+                  "event_id": "win:4707cad8816765c721783f427dccb8345df1cd08b622890775ec1458df810afb",
+                  "scope": "historical-lab",
+                  "source": "synthetic-wazuh"
+                },
+                {
+                  "event_id": "win:1a409fcf3e9cd3c099bef8ed535651403e987b30df8f72a3b29dd51a3bb27e94",
+                  "scope": "historical-lab",
+                  "source": "synthetic-wazuh"
+                }
+              ],
+              "finding_id": "sha256:ac6b91cc47d6d7c20654ffd15c74f6ab4ec3e928dd6d5ecf1a90ffebeffdc8c3",
+              "interpretation": "Repeated failed authentication followed by success; verify legitimate activity. Not proof of compromise.",
+              "principal": "principal:synthetic-example",
+              "rule": "LAB-AUTH-001",
+              "rule_version": "0.0.3",
+              "scope": "historical-lab",
+              "severity": "review",
+              "sources": [
+                "synthetic-wazuh"
+              ],
+              "timestamp": "2026-12-12T08:03:00+00:00"
+            }
+          ],
+          "sha256": "2c54e1bb38b8dec52f8fa5ead87ecba7a470065f8386d04250679d482f66a575",
+          "state_sha256": null
+        }
+      }
+    },
+    "package_version": "0.0.5",
+    "status": "passed"
+  },
+  "schema_version": 1,
+  "status": "passed",
+  "synthetic_inputs": {
+    "authentication.jsonl": {
+      "bytes": 1895,
+      "sha256": "92ee8eec2293afafd8b555373e5dc61d3c2332f5450df0baebb3a6b28d8f1a3f"
+    },
+    "identity-oracle.jsonl": {
+      "bytes": 481,
+      "sha256": "e82958ba300b68dbda1907b192e0b40a9f7b14f43526e17993c83b38a02fcf87"
+    },
+    "new-seven-digit.jsonl": {
+      "bytes": 476,
+      "sha256": "3941418d2ecf6a4efc01ae8f44981aec8acd89a93ad2fa9d002a30582911fc75"
+    },
+    "padded.jsonl": {
+      "bytes": 955,
+      "sha256": "dfd2c0a26b74fbeac7a76f5aa2eae641ebe2ba1895c4dd20b4a875a8343fba09"
+    }
+  },
+  "temporary_artifacts_removed": true,
+  "unchanged_legacy_contract_modules": {
+    "sentinel/adapters.py": true,
+    "sentinel/journal_v1.py": true,
+    "sentinel/replay.py": true
+  }
+}

@@ -1,6 +1,6 @@
-# Next offline task: verified ledger-to-capture measurements
+# Ledger-to-capture design and implementation
 
-Status: **design proposal, not implemented**. Reviewed against the 0.0.6 code on 12 December 2026. This proposal follows the completed [timestamp correction](TIMESTAMP-COMPATIBILITY.md) and [synthetic capture assessor](CAPTURE-FIXTURES.md). It requires no live source, production credentials or upstream service.
+Status: **implemented in 0.0.7**. The original proposal below was reviewed against 0.0.6 on 12 December 2026 and is retained as the design history. The [operator guide and exact implemented contract](LEDGER-CAPTURE.md) cover the strict declaration/sidecar, first-commit mapping, completed-bundle publication and subsequent read-only bundle verification. This work follows the [timestamp correction](TIMESTAMP-COMPATIBILITY.md) and [synthetic capture assessor](CAPTURE-FIXTURES.md); it requires no live source, production credentials or upstream service.
 
 ## Purpose
 
@@ -62,4 +62,4 @@ Validate the generated manifest/artifact with the existing pure assessor before 
 
 ## Inspected implementation
 
-This proposal came from read-only review of [journal snapshots](../sentinel/journal.py), [collection export](../sentinel/collection_cli.py), [envelopes](../sentinel/envelope.py), [capture schema/comparisons](../sentinel/capture.py) and [the declared-file loader](../sentinel/capture_cli.py). No converter, export validator, new schema or live laboratory capability was implemented by this design review.
+This proposal came from read-only review of [journal snapshots](../sentinel/journal.py), [collection export](../sentinel/collection_cli.py), [envelopes](../sentinel/envelope.py), [capture schema/comparisons](../sentinel/capture.py) and [the declared-file loader](../sentinel/capture_cli.py). That original design review did not implement a converter. The subsequent 0.0.7 implementation adds [the database bridge](../sentinel/bridge.py), [strict request/provenance contract](../sentinel/bridge_contract.py), [bounded publisher](../sentinel/bundle.py) and [read-only completed-bundle verifier](../sentinel/bundle_verify.py). Arbitrary exported-ledger JSON and real laboratory capture remain outside this contract.

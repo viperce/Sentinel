@@ -1,0 +1,42 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bridge_review.py",
+    "-v"
+  ],
+  "date": "2026-12-12",
+  "errors": 0,
+  "exit_code": 0,
+  "failures": 0,
+  "fingerprint_scope": "Fingerprints captured at the read-only review handoff after the focused run; parent final integrated suite records its own frozen source inputs.",
+  "initial_attempt_record": "bridge-review-first-attempt-2026-12-12.json",
+  "limits": [
+    "Synthetic temporary ledgers only; no live source or upstream collection.",
+    "Windows/Python3.11 and hostile filesystem-owner behavior not executed.",
+    "The sidecar verifies internal consistency, not external authentication or independent full-scope reconstruction.",
+    "The 512MiB preflight is quiescent and does not isolate concurrent hostile growth."
+  ],
+  "reported_seconds": 10.063,
+  "review_handoff_sha256": {
+    "sentinel/bridge.py": "ced7377328cbf72e4590c2dba7e749c1a21a3f5f306759f8d1e768391b55b52f",
+    "sentinel/bridge_contract.py": "905dd7681c0b1759e69165550f4deaaa84bb156bbf4e9ae68821391eca776c16",
+    "sentinel/capture.py": "e3434e9b5635eabe31c92399804e61de82bff96f85827dce23855bc9ecc518a1",
+    "sentinel/journal.py": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9",
+    "tests/test_bridge_review.py": "44955fb1a31fe7854ee4d6d56483a14d818f5e4f9474bab4c3673583575a2db7"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "system": "Linux"
+  },
+  "schema_version": 1,
+  "skips": 0,
+  "status": "passed",
+  "tests": 29
+}

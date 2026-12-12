@@ -1,0 +1,30 @@
+{
+  "cause": "The test held a SQLite connection but had not established an active read transaction. Connection existence alone did not pin WAL frames. This was a fixture setup error, not a confirmed bridge runtime defect.",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_bridge_review.py",
+    "-v"
+  ],
+  "correction": "Start BEGIN and execute a SELECT before the writer append, retaining that read transaction until cleanup.",
+  "date": "2026-12-12",
+  "error": "FileNotFoundError while stat-ing the expected synthetic.sqlite-wal fixture file after a writer had already checkpointed/deleted it.",
+  "errors": 1,
+  "exit_code": 1,
+  "failed_test": "test_wal_committed_evidence_is_not_replaced_by_main_file_hash",
+  "failures": 0,
+  "passed": 22,
+  "production_connections": false,
+  "reported_seconds": 3.319,
+  "schema_version": 1,
+  "skips": 0,
+  "status": "failed",
+  "synthetic": true,
+  "test_file_sha256": "418200470c0fcf60bd8721da645d64d2ca253698f3d664ed06e05fbe85790389",
+  "tests": 23
+}
