@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.8 — 2026-12-13
+
+- Reconstruct each selected migrated scope's original schema-1 prefix during subsequent schema-2 read and write-time verification, using the existing consistent transaction and frozen state contract.
+- Preserve original zero-attempt sources, ordered failures/rejections/retries, successful empty batches and semantic-retry first commits. Exclude later registrations and batches first committed after migration even when a prior rejection names the same batch ID.
+- Compare exact canonical archived state and digests; refuse mismatches without repairing or rewriting evidence. Require actual integer migration identifiers, rejecting Boolean/float equality aliases.
+- Keep valid later source/lifecycle/generation changes, timestamp profiles, historical documents, identity constants, schemas and ledger-to-capture bundles unchanged.
+- Add 31 regressions for 570 passing tests. Preserve the pinned old-code gap probe, a 19-reference/41-current preservation and bounded-cost comparison, historical compatibility and 64-check/72-command installed-package evidence.
+- Advance a draft recorded LibreNMS devices/faults contract from pinned official source, keeping all live collection and incident mutation outside this release.
+
+This remains a private offline prototype. Stronger internal consistency does not authenticate source history or defeat a fully coherent rewrite. Runtime and deployment limits remain explicit in the test report.
+
 ## 0.0.7 — 2026-12-12
 
 - Derive bounded Sentinel-stage measurements from one verified schema-2 synthetic Wazuh ledger snapshot, pinned to its whole-scope state/evaluation fingerprints. Preserve original identities, seventh ticks, raw references and historical configuration/lifecycle context.

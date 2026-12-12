@@ -48,7 +48,7 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
     with output.open("x", encoding="utf-8") as destination:
         record = {"schema_version": 1, "validation_date": None if validation_date is None else validation_date.isoformat(), "status": "running",
                   "completed": False,
-                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp, capture and ledger-bridge validation",
+                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp, capture, ledger-bridge and migration-prefix validation",
                   "evaluation_clock": CLOCK, "commands": [], "checks": {}, "failures": [],
                   "environment": {"python": sys.version, "platform": platform.platform()},
                   "limitations": ["Only the available host Python was exercised; Python 3.11 remains untested.",
@@ -60,7 +60,9 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
                                   "Python socket audit hooks are validation instrumentation, not an operating-system security boundary.",
                                   "The package exposes python -m sentinel; no console-script entry point is configured.",
                                   "Bridge declarations are explicit synthetic assertions; completion hashes and sidecar checks do not authenticate a source.",
-                                  "Bundle marker publication was exercised on this host filesystem, not Windows, network storage or power-loss recovery."]}
+                                  "Bundle marker publication was exercised on this host filesystem, not Windows, network storage or power-loss recovery.",
+                                  "Installed schema-1 fixture construction uses the preserved internal writer; the separate pinned historical oracle establishes earlier-code compatibility.",
+                                  "Migration-prefix consistency detects inconsistent retained history, not coherent malicious rewriting or authenticated custody."]}
         frozen = {}
         frozen_fixtures = {}
         temporary = None
@@ -735,6 +737,205 @@ print(json.dumps({'schema_version':value['schema_version'],'bridge_version':valu
                     "sidecar_validation": sidecar_result,
                     "negative_expected_state": "0" * 64, "negative_schema1_request": schema1_request,
                     "refused_input_fingerprints": refused_fingerprints,
+                }
+
+                # Validate the installed migration-prefix path independently of
+                # the checkout's tests. Preserve old documents while exercising
+                # legitimate appends, then alter only a disposable copy with
+                # coordinated archive/manifest/current-state hash changes.
+                prefix_original = work / "prefix-schema1.sqlite"
+                prefix_database = work / "prefix-schema2.sqlite"
+                prefix_empty_scope = "package-prefix-empty"
+                prefix_history = python_json("prepare installed migrated prefix with later histories and empty scope", '''
+import hashlib,json,sqlite3,sys
+from pathlib import Path
+from sentinel import journal,journal_v1,migration
+from sentinel.adapters import digest_json
+from sentinel.collection import load_config,parse_config
+from sentinel.replay import parse_timestamp
+old,new,a_path,b_path,seven,padded,rejected,fresh=map(Path,sys.argv[1:9])
+clock,empty_scope=sys.argv[9:11]
+a=load_config(a_path); b=load_config(b_path); raw_a=json.loads(a_path.read_text())
+scope,source=raw_a['scope'],raw_a['source']
+def at(second): return parse_timestamp('2026-12-12T08:04:%02dZ' % second)
+def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+def documents(path,migrated=False):
+    conn=sqlite3.connect(path.absolute().as_uri()+'?mode=ro',uri=True)
+    try:
+        result={}
+        for table,columns in migration._TABLE_COLUMNS.items():
+            physical='legacy_scope_state' if migrated and table=='scope_state' else table
+            where=''
+            if migrated and table=='sources': physical='source_versions'; where=' WHERE version=1'
+            result[table]=[list(row) for row in conn.execute(
+                'SELECT '+columns+' FROM '+physical+where+' ORDER BY '+migration._TABLE_ORDER[table])]
+        return result
+    finally: conn.close()
+original_unused=parse_config({**raw_a,'source':'prefix-original-unobserved'})
+later_unused=parse_config({**raw_a,'source':'prefix-later-unobserved'})
+empty_raw={'schema_version':2,'adapter':'normalized-v2','scope':empty_scope,'source':'prefix-zero-original',
+           'origin':{'namespace':'prefix-empty','generation':'synthetic-generation-1'},
+           'collection':{'stale_after_seconds':900,'allowed_clock_skew_seconds':30}}
+empty_original=parse_config(empty_raw)
+empty_later=parse_config({**empty_raw,'source':'prefix-zero-later'})
+operations=[]
+operations.append(journal_v1.collect(old,a,seven,now=at(0)))
+operations.append(journal_v1.collect(old,a,rejected,now=at(1)))
+operations.append(journal_v1.collect(old,a,old.parent/'deliberately-absent-prefix-input.jsonl',now=at(2)))
+operations.append(journal_v1.collect(old,a,seven,now=at(3)))
+journal_v1.register(old,original_unused,now=at(3))
+journal_v1.register(old,empty_original,now=at(3))
+old_documents=documents(old); old_sha=sha(old)
+before=journal_v1.snapshot(old,scope,now=parse_timestamp(clock))
+upgrade=migration.migrate(old,new,now=at(4))
+operations.append(journal.register(new,empty_later,now=at(4)))
+operations.append(journal.register(new,later_unused,now=at(4)))
+operations.append(journal.configure(new,b,expected_revision=1,reason='Synthetic migrated prefix policy B',now=at(5)))
+operations.append(journal.collect(new,b,padded,now=at(6)))
+operations.append(journal.retire(new,scope,source,expected_revision=2,reason='Synthetic prefix retirement',now=at(7)))
+operations.append(journal.reactivate(new,scope,source,expected_revision=3,reason='Synthetic prefix reactivation',now=at(8)))
+operations.append(journal.configure(new,a,expected_revision=4,reason='Synthetic migrated prefix policy A again',now=at(9)))
+operations.append(journal.collect(new,a,seven,now=at(10)))
+operations.append(journal.collect(new,a,fresh,now=at(11)))
+after=journal.snapshot(new,scope,now=parse_timestamp(clock))
+empty=journal.snapshot(new,empty_scope,now=parse_timestamp(clock))
+current_documents=documents(new,True)
+retained={table:[row for row in current_documents[table] if row in values]
+          for table,values in old_documents.items()}
+print(json.dumps({'upgrade':upgrade,'operations':operations,'before':before,'after':after,'empty_scope':empty,
+ 'historical_documents_preserved':retained==old_documents,
+ 'original_sha256_before':old_sha,'original_sha256_after':sha(old),
+ 'old_table_fingerprints':{table:{'rows':len(values),'sha256':digest_json(values)} for table,values in old_documents.items()},
+ 'retained_table_fingerprints':{table:{'rows':len(values),'sha256':digest_json(values)} for table,values in retained.items()}}))
+''', str(prefix_original), str(prefix_database), str(time_config), str(bridge_config_b),
+                    str(seven_input), str(padded_input), str(rejected), str(bridge_new_input),
+                    bridge_clock, prefix_empty_scope)
+                prefix_view = prefix_history["after"]
+                check("installed_migrated_prefix_preserves_archived_documents_and_original_bytes",
+                      prefix_history["historical_documents_preserved"]
+                      and prefix_history["old_table_fingerprints"] == prefix_history["retained_table_fingerprints"]
+                      and prefix_history["original_sha256_before"] == prefix_history["original_sha256_after"]
+                      and prefix_history["upgrade"]["migrated_scopes"] == 2)
+                empty = prefix_history["empty_scope"]
+                empty_operations = {item["source"]: item for item in empty["lifecycle_events"]}
+                check("installed_zero_attempt_migration_distinguishes_later_registration_at_zero_barrier",
+                      empty["attempts"] == [] and empty["envelopes"] == []
+                      and empty["migration"]["legacy_scopes"][prefix_empty_scope]["attempt_count"] == 0
+                      and set(empty_operations) == {"prefix-zero-original", "prefix-zero-later"}
+                      and empty_operations["prefix-zero-original"]["provenance"] == "migration"
+                      and empty_operations["prefix-zero-original"]["recorded_at"] is None
+                      and empty_operations["prefix-zero-later"]["provenance"] == "local"
+                      and all(item["after_attempt"] == 0 for item in empty_operations.values()))
+                check("installed_migrated_prefix_allows_later_lifecycle_configuration_and_retry_history",
+                      prefix_view["attempts"][:4] == prefix_history["before"]["attempts"]
+                      and (len(prefix_view["attempts"]), len(prefix_view["batches"]),
+                           len(prefix_view["envelopes"]), len(prefix_view["events"])) == (7, 3, 4, 2)
+                      and sum(item["source"] == time_source for item in prefix_view["configuration_versions"]) == 3
+                      and sum(item["source"] == time_source for item in prefix_view["lifecycle_events"]) == 5
+                      and prefix_view["migration"]["legacy_scopes"][time_scope]["attempt_count"] == 4)
+                prefix_bytes = prefix_database.read_bytes()
+                cli("verify installed migrated Wazuh prefix after valid appends", "verify", "--scope", time_scope, db=prefix_database)
+                cli("verify installed migrated zero-attempt prefix after later registration", "verify", "--scope", prefix_empty_scope,
+                    db=prefix_database)
+                prefix_request = {**bridge_request, "case_id": "C1", "phase_plan": None,
+                    "description": "Synthetic installed migrated-ledger sample with retained original prefix",
+                    "expected_state_sha256": prefix_view["state_sha256"],
+                    "expected_evaluation_id": prefix_view["evaluation_id"]}
+                prefix_request_path = json_file("prefix-request.json", prefix_request)
+                prefix_output = work / "prefix-bundle"
+                prefix_publication = from_ledger("derive installed capture bundle from verified migrated ledger", prefix_output,
+                                                 db=prefix_database, request_path=prefix_request_path)
+                prefix_members = {name: (prefix_output / name).read_bytes() for name in completed_bytes}
+                prefix_provenance = json.loads(prefix_members["provenance.json"])
+                prefix_measurements = [json.loads(line) for line in prefix_members["measurements.jsonl"].splitlines()]
+                prefix_verification = json.loads(command("verify installed completed migrated-ledger bundle",
+                    [str(python), "-I", "-m", "sentinel", "capture", "verify-bundle", "--bundle", str(prefix_output)],
+                    work, runtime=True))
+                check("installed_migrated_prefix_bridge_retains_first_commits_ticks_and_unknowns",
+                      prefix_publication["status"] == "published"
+                      and [item["first_commit"]["attempt_sequence"] for item in prefix_provenance["measurements"]] == [1, 5, 5, 7]
+                      and [item["submicrosecond_tick"] for item in prefix_measurements] == [7, 7, 7, 0]
+                      and prefix_provenance["source_history"]["attempts"] == prefix_view["attempts"]
+                      and prefix_provenance["source_history"]["lifecycle_events"][0]["recorded_at"] is None
+                      and prefix_provenance["coverage"] == "unknown"
+                      and prefix_provenance["real_capture_executed"] is False
+                      and prefix_verification["status"] == "bundle_consistent"
+                      and prefix_verification["ledger_reverified"] is False)
+                prefix_backup = work / "prefix-backup.sqlite"
+                cli("back up installed migrated ledger with retained prefix", "backup", "--output", prefix_backup, db=prefix_database)
+                cli("verify installed restored migrated prefix", "verify", "--scope", time_scope, db=prefix_backup)
+                restored_output = work / "prefix-restored-bundle"
+                from_ledger("derive identical installed bundle from restored migrated prefix", restored_output,
+                            db=prefix_backup, request_path=prefix_request_path)
+                check("installed_migrated_prefix_backup_restores_identical_capture_bundle",
+                      all((restored_output / name).read_bytes() == data for name, data in prefix_members.items())
+                      and prefix_database.read_bytes() == prefix_bytes)
+
+                corrupted = work / "prefix-inconsistent-copy.sqlite"
+                corrupted.write_bytes(prefix_bytes)
+                prefix_alteration = python_json("alter archived prefix and repair dependent hashes on disposable installed fixture", '''
+import json,sqlite3,sys
+from pathlib import Path
+from sentinel.adapters import canonical_json,digest_json
+path=Path(sys.argv[1]); scope=sys.argv[2]
+conn=sqlite3.connect(path)
+try:
+    original_archive=json.loads(conn.execute('SELECT document FROM legacy_scope_state WHERE scope=?',(scope,)).fetchone()[0])
+    altered_archive={**original_archive,'source_set_sha256':'0'*64}
+    conn.execute('UPDATE legacy_scope_state SET document=?,sha256=? WHERE scope=?',
+                 (canonical_json(altered_archive),digest_json(altered_archive),scope))
+    manifest=json.loads(conn.execute('SELECT document FROM migration_manifest WHERE id=1').fetchone()[0])
+    manifest['legacy_scopes'][scope]['state_sha256']=digest_json(altered_archive)
+    conn.execute('UPDATE migration_manifest SET document=?,sha256=? WHERE id=1',
+                 (canonical_json(manifest),digest_json(manifest)))
+    repaired={}
+    for state_scope,document in conn.execute('SELECT scope,document FROM scope_state ORDER BY scope').fetchall():
+        state=json.loads(document); state['migration_sha256']=digest_json(manifest)
+        conn.execute('UPDATE scope_state SET document=?,sha256=? WHERE scope=?',
+                     (canonical_json(state),digest_json(state),state_scope))
+        repaired[state_scope]={'state_sha256':digest_json(state),'evaluation_id':state['evaluation_id']}
+    conn.commit()
+    print(json.dumps({'changed_field':'legacy_scope_state.source_set_sha256','original_archive':original_archive,
+                      'altered_archive':altered_archive,'manifest':manifest,'current_scope_bindings':repaired,
+                      'repair_method':'direct canonical document/hash updates; no candidate snapshot or repair helper'}))
+finally: conn.close()
+''', str(corrupted), time_scope)
+                corrupted_request = {**prefix_request, **{
+                    "expected_state_sha256": prefix_alteration["current_scope_bindings"][time_scope]["state_sha256"],
+                    "expected_evaluation_id": prefix_alteration["current_scope_bindings"][time_scope]["evaluation_id"]}}
+                corrupted_request_path = json_file("prefix-inconsistent-request.json", corrupted_request)
+                corrupted_bytes = corrupted.read_bytes()
+                check("installed_prefix_negative_fixture_repairs_archive_manifest_and_current_bindings",
+                      prefix_alteration["original_archive"]["source_set_sha256"] != "0" * 64
+                      and prefix_alteration["altered_archive"]["source_set_sha256"] == "0" * 64
+                      and corrupted_request["expected_state_sha256"] != prefix_request["expected_state_sha256"]
+                      and corrupted_request["expected_evaluation_id"] == prefix_request["expected_evaluation_id"])
+                cli("refuse installed rehashed archived prefix mismatch on read", "verify", "--scope", time_scope,
+                    db=corrupted, expected=2)
+                cli("refuse installed write to ledger with inconsistent archived prefix", "import", "--config", time_config,
+                    "--input", seven_input, db=corrupted, expected=2)
+                check("installed_inconsistent_prefix_read_and_write_refusal_preserve_database_bytes",
+                      corrupted.read_bytes() == corrupted_bytes and prefix_database.read_bytes() == prefix_bytes)
+                refused_report = work / "prefix-refused-report.html"
+                refused_bundle = work / "prefix-refused-bundle"
+                cli("refuse installed report from inconsistent migrated prefix", "report", "--scope", time_scope,
+                    "--output", refused_report, db=corrupted, expected=2)
+                from_ledger("refuse installed bridge from rehashed inconsistent migrated prefix", refused_bundle,
+                            db=corrupted, request_path=corrupted_request_path, expected=2)
+                check("installed_inconsistent_prefix_creates_no_report_or_capture_bundle",
+                      not refused_report.exists() and not refused_bundle.exists()
+                      and corrupted.read_bytes() == corrupted_bytes and prefix_database.read_bytes() == prefix_bytes
+                      and fingerprint(prefix_original.read_bytes())["sha256"] == prefix_history["original_sha256_before"])
+                record["migration_prefix_smoke"] = {
+                    "fixture_history": prefix_history, "evaluation_clock": bridge_clock,
+                    "request": prefix_request, "publication": prefix_publication,
+                    "verification": prefix_verification, "provenance": prefix_provenance,
+                    "measurements": prefix_measurements, "bundle_members": {
+                        name: fingerprint(data) for name, data in prefix_members.items()},
+                    "source_database_before_and_after": fingerprint(prefix_bytes),
+                    "negative_alteration": prefix_alteration, "negative_request": corrupted_request,
+                    "negative_database_before_and_after": fingerprint(corrupted_bytes),
+                    "authenticity": "internal_consistency_only_not_source_authentication",
                 }
             record["completed"] = True
         except Exception as exc:

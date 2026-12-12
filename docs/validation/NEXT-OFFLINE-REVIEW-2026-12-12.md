@@ -1,5 +1,7 @@
 # Next offline priority: retained migration-prefix consistency
 
+> Implemented and validated in 0.0.8 on 13 December 2026. This original dated design review is retained below; use [the implemented contract](../MIGRATION-PREFIX.md) and [current results](../TEST-RESULTS.md) for the present state.
+
 Date: **12 December 2026**. Status: **read-only design review; implementation and new experiments remain pending**. The completed bridge work provides the starting checkpoint. This review changed no runtime or test files and ran no additional tests.
 
 ## Current coverage and the remaining gap

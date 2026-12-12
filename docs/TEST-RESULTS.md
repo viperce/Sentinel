@@ -1,105 +1,109 @@
-# Test results — 0.0.7 verified ledger-to-capture bridge
+# Test results — 0.0.8 retained migration-prefix consistency
 
 ## Latest executed validation
 
-Date: **12 December 2026**. Runtime: **Python 3.12.16, SQLite 3.53.1, Linux x86_64**. All inputs were generated synthetic/local fixtures. No production system, upstream appliance, hosted CI, public release or paid resource was used.
+Date: **13 December 2026**. Runtime: **Python 3.12.16, SQLite 3.53.1, Linux x86_64**. Runtime tests used generated local synthetic evidence. No production system, real collector, hosted CI, public release or paid resource was used.
 
 | Check | Observed result |
 |---|---|
-| Current-head 0.0.6 baseline | **401 passed in 2.251 seconds**; project checks passed; starting tree clean |
-| Final captured regression suite | **539 passed in 21.454 seconds**, zero failures/errors/skips |
-| Project metadata and existing fixtures | Passed; version 0.0.7, no external runtime dependencies |
-| Bundle publication | 35 focused tests passed in 0.033 seconds after the recorded failure/fix experiment |
-| Strict bridge request/provenance contract | 35 focused tests passed in 3.135 seconds |
-| Root bridge integration | 16 focused tests passed in 6.292 seconds |
-| Independent bridge integrity review | 29 focused tests passed in 10.063 seconds |
-| Read-only completed-bundle verifier | 23 focused tests passed in 0.055 seconds |
-| Synthetic bridge demonstration | **19 acceptance checks across 28 CLI commands**; first run passed |
-| Pinned 0.0.5 historical reference | Four reference-construction and **28 current compatibility checks passed** |
-| Installed 0.0.7 wheel | **56 acceptance checks across 59 commands**; all 44 preceding gates retained; first extended run passed |
-| Restored synthetic ledger | Derives byte-identical whole-sample bundle members and completion inventory |
+| Unchanged 0.0.7 baseline | **539 tests passed in 22.379 seconds**; project checks passed; starting tree clean |
+| Captured integrated 0.0.8 suite | **570 tests passed in 29.214 seconds**, zero failures/errors/skips |
+| Independent migration-prefix regressions | **31 tests passed in 6.511 seconds** on the first focused execution |
+| Initial existing migration/lifecycle/timestamp suites | 30 passed in 0.552 seconds; 25 in 0.711 seconds; 23 in 0.143 seconds |
+| Pinned 0.0.7 prefix comparison | **19 reference and 41 current checks passed**, first complete comparison |
+| Pinned 0.0.5 historical compatibility | **4 reference and 28 current checks passed**, first current run |
+| Installed 0.0.8 wheel | **64 checks passed across 72 commands**, retaining all 56 prior gates |
+| Valid migrated evidence | Five fixture views and SQL table-value fingerprints match pinned 0.0.7; complete bridge bundle unchanged |
+| Synthetic restored backup | Verified view and five-file bridge bundle reproduce the original |
 
-The 138 new test methods are 35 publication + 35 contract + 16 bridge integration + 29 independent review + 23 bundle verifier tests. They are included in 539, not additional to that total. The final regression subprocess wall time was **21.601716 seconds**; the unittest-reported duration was 21.454 seconds. The large-record and byte-bound tests use real bounded fixtures. These durations are development observations, not production throughput or capacity measurements.
+The 31 new regression methods are included in 570. The integrated unittest subprocess took **29.362617 seconds** wall time; unittest reported 29.214 seconds. Baseline wall time was 22.567858 seconds. All captured source/test hashes stayed unchanged during the final run. These durations are development observations, not production ingestion or detection benchmarks.
 
-Starting head: [`602312d0fc468e6455af8a6eadc994412777db89`](https://github.com/gregvaneyk/Priory-Sentinel/commit/602312d0fc468e6455af8a6eadc994412777db89). Publication was saved incrementally as [`0544964e3a958c77a2401df4816f6f37cfe3a5a3`](https://github.com/gregvaneyk/Priory-Sentinel/commit/0544964e3a958c77a2401df4816f6f37cfe3a5a3). The tested bridge, verifier, examples and integrated evidence were saved as [`4b1902b1513023ac1c2a600865b82a39a3fd3258`](https://github.com/gregvaneyk/Priory-Sentinel/commit/4b1902b1513023ac1c2a600865b82a39a3fd3258); its 188 remote blobs matched the staged local snapshot. This validation/handoff follow-up retains the final installed-package record and documentation. Inspect the current branch rather than assuming an earlier checkpoint is the latest.
+Starting head: [`24235ae86616bdb3581f8b138ead3c5b236e06b0`](https://github.com/gregvaneyk/Priory-Sentinel/commit/24235ae86616bdb3581f8b138ead3c5b236e06b0). The verifier, independent tests, initial probe and full regression evidence were saved incrementally as [`3e59dc060faf3505c7f056bd97690374106cc01d`](https://github.com/gregvaneyk/Priory-Sentinel/commit/3e59dc060faf3505c7f056bd97690374106cc01d), tree `146908a430a28dbe8344921663198c1158b5a446`; all 205 remote blobs matched the staged local snapshot. Later validation and documentation checkpoints retain the completed comparison, package evidence and handoff. Use the current head as the authority.
 
 ## Reproduce and inspect
 
-Run from the repository root. Every output path below must be new; use different names for another run.
+Run from the repository root. Result paths and demonstration directories must be new; never overwrite dated evidence.
 
 ```bash
 python3 scripts/check_project.py
 python3 -m unittest discover -s tests -v
-python3 scripts/demo_bridge.py --directory local-data/bridge-demo-NEW
-python3 -m sentinel capture verify-bundle --bundle local-data/bridge-demo-NEW/whole
-python3 scripts/check_historical_compatibility.py --output local-data/historical-NEW.json --date 2026-12-12
-python3 scripts/validate_package.py --output local-data/package-NEW.json --date 2026-12-12
+python3 scripts/check_migration_prefix.py --output local-data/prefix-NEW.json --date 2026-12-13
+python3 scripts/check_historical_compatibility.py --output local-data/historical-NEW.json --date 2026-12-13
+python3 scripts/validate_package.py --output local-data/package-NEW.json --date 2026-12-13
 ```
 
-The historical harness requires its pinned 0.0.5 Git commit already present locally; it does not fetch it. The package harness requires the already installed tools identified in its saved record, performs no dependency download, and runs the installed wheel outside the checkout. Result-file parent directories must exist. Reproduce only experiments relevant to changed code or a concrete remaining risk.
+The prefix comparison requires pinned 0.0.7 commit `24235ae86616bdb3581f8b138ead3c5b236e06b0` already in local Git; the older historical oracle requires pinned 0.0.5 commit `fac2928ed9e4c1b55daa936e586a3c856124a48d`. Neither fetches dependencies or repository history. The package harness uses already installed build tools and a fresh environment outside the checkout. Parent directories for result files must exist. Reproduce checks when a changed component or concrete risk warrants them.
 
-Current exact evidence:
+Exact evidence:
 
-- [Verified private GitHub validation checkpoint](validation/remote-checkpoint-0.0.7-2026-12-12.json): all 193 remote blobs matched the local index and actual working bytes, the handoff was read back, and the tree was clean before the documentation-only follow-up retaining this record.
-- [Starting 0.0.6 baseline](validation/bridge-baseline-0.0.6-2026-12-12.json), [final test summary and source hashes](validation/test-summary-bridge-0.0.7-2026-12-12.json), [complete unittest output](validation/unit-tests-bridge-0.0.7-2026-12-12.txt), and [project checks](validation/project-checks-bridge-0.0.7-2026-12-12.txt).
-- [Publication review and failure/fix record](validation/BUNDLE-PUBLICATION-2026-12-12.md), [request/provenance review](validation/BRIDGE-CONTRACT-2026-12-12.md), and [read-only verifier review](validation/BUNDLE-VERIFY-2026-12-12.md).
-- [Independent review](validation/BRIDGE-INDEPENDENT-REVIEW-2026-12-12.md), [final exact record](validation/bridge-independent-review-0.0.7-2026-12-12.json), and [first unsuccessful WAL-fixture run](validation/bridge-review-first-attempt-2026-12-12.json).
-- [Bridge demonstration with commands, checks, mappings and hashes](validation/bridge-demo-0.0.7-2026-12-12.json), [saved complete synthetic bundle](examples/ledger-capture-bundle/manifest.json), and [operator guide](LEDGER-CAPTURE.md).
-- [Historical compatibility method and scope](validation/HISTORICAL-COMPATIBILITY-0.0.7-2026-12-12.md) and [successful exact record](validation/historical-compatibility-0.0.7-2026-12-12.json).
-- [Installed package method and results](validation/PACKAGE-BRIDGE-0.0.7-2026-12-12.md) and [complete 56-check/59-command record](validation/package-bridge-0.0.7-2026-12-12.json).
-- [Final source/evidence audit](validation/final-source-audit-0.0.7-2026-12-12.json): all 48 captured regression source/test files, 23 package build inputs, 22 demonstration source/script files and 11 loaded historical modules still match; all 15 other existing runtime modules are byte-identical to 0.0.6.
+- [Baseline commands/output](validation/prefix-baseline-0.0.7-2026-12-13.json), [initial existing-suite runs](validation/prefix-initial-existing-suites-2026-12-13.json), [final regression summary/source hashes](validation/test-summary-prefix-0.0.8-2026-12-13.json), [full unittest output](validation/unit-tests-prefix-0.0.8-2026-12-13.txt), and [project checks](validation/project-checks-prefix-0.0.8-2026-12-13.txt).
+- [Initial pinned gap probe](validation/migration-prefix-initial-probe-2026-12-13.json), including exact normalized probe source, baseline module fingerprints, fixture hashes and results.
+- [Independent regression review](validation/MIGRATION-PREFIX-REVIEW-2026-12-13.md) and [first focused exact record](validation/migration-prefix-review-first-attempt-2026-12-13.json).
+- [Pinned/current comparison method and limits](validation/MIGRATION-PREFIX-EXPERIMENT-2026-12-13.md), [first reference-only record](validation/migration-prefix-reference-first-2026-12-13.json), and [complete final comparison](validation/migration-prefix-0.0.8-2026-12-13.json).
+- [Historical method/results](validation/HISTORICAL-COMPATIBILITY-0.0.8-2026-12-13.md) and [exact current historical record](validation/historical-compatibility-0.0.8-2026-12-13.json).
+- [Installed-package method/results](validation/PACKAGE-PREFIX-0.0.8-2026-12-13.md) and [complete 64-check/72-command record](validation/package-prefix-0.0.8-2026-12-13.json).
+- [Final source/evidence audit](validation/final-source-audit-0.0.8-2026-12-13.json): all 49 regression source/test inputs, 23 package build inputs, 21 staged comparison modules and 11 loaded historical modules match; 19 other runtime modules and all persisted journal schema/identity constants remain unchanged from 0.0.7.
 
-The preceding [0.0.6 report](archive/TEST-RESULTS-0.0.6.md) is archived without relabelling its capture demonstration or historical runs. The [0.0.5](archive/TEST-RESULTS-0.0.5.md), [0.0.4](archive/TEST-RESULTS-0.0.4.md), [0.0.3](archive/TEST-RESULTS-0.0.3.md) and [0.0.2](archive/TEST-RESULTS-0.0.2.md) reports remain dated evidence. Current regression/package checks exercise the preserved earlier behavior.
+The preceding [0.0.7 report](archive/TEST-RESULTS-0.0.7.md) is archived with its original date/version/results. Earlier bridge/capture/lifecycle demonstrations retain their original labels. The [0.0.6](archive/TEST-RESULTS-0.0.6.md), [0.0.5](archive/TEST-RESULTS-0.0.5.md), [0.0.4](archive/TEST-RESULTS-0.0.4.md), [0.0.3](archive/TEST-RESULTS-0.0.3.md) and [0.0.2](archive/TEST-RESULTS-0.0.2.md) reports remain historical evidence; they have not been relabelled as new executions.
 
-## What the bridge now verifies
+## Reproduced gap and resulting behavior
 
-Conversion starts with an explicit synthetic declaration, reviewed source origins, one selected scope/source and a bounded source-event window. It reads one verified schema-2 journal snapshot, checks the expected whole-scope logical state/evaluation fingerprints, and refuses arbitrary exported JSON, schema 1, the separate legacy v2 store, mixed adapter history, invalid requests and exceeded bounds. Database/WAL preflight and output limits are documented in [LEDGER-CAPTURE.md](LEDGER-CAPTURE.md).
+The old reader checked archived documents/manifest references and current state separately. The pinned 0.0.7 process accepted three deliberately inconsistent migrated ledgers after dependent hashes were repaired:
 
-Measurements come from stored envelopes, preserving original namespace/generation/native ID, source time, the seventh fractional tick, principal/asset/type, collector-local identity and raw file/line references. Each line maps to its envelope/context and earliest imported receipt for that committed batch. An earlier rejection with the same batch ID cannot become its first commit; a first imported receipt can itself be a semantic retry. Later identical-batch retries preserve history without duplicating deliveries or shifting phase assignment.
+1. An altered archived source-set fingerprint, with archive/manifest/current migration hashes repaired.
+2. An altered genuinely pre-migration envelope raw-line fingerprint, with its row and current envelope-set hashes repaired.
+3. Archived integer schema version 1 replaced by Boolean true, with dependent hashes repaired.
 
-The sidecar retains every selected-source attempt and historical context, including read failures without source timestamps and failures outside the observation window. Configuration A → B → A produces a third version; retirement/reactivation preserves prior configurations, bindings, receipts and failures. Phase assignments are explicit over all retained selected-source attempt sequences, including scope-wide gaps. Tied/regressed clocks cannot infer phases or generations. Missing stages/phases retain unknown counts and causal classification; only the bounded Sentinel sample is measured.
+The current 0.0.8 process refuses all three on snapshot verification, attempted import and bridge conversion. The failed operations leave fixture bytes unchanged. The bridge negatives use repaired current-state pins, so stale request metadata is not an alternative explanation for refusal.
 
-The demonstration has eight measurements for three originals, nine selected-source attempts, four committed batches, three configuration versions and five lifecycle revisions. Its first committing sequences are `[1, 1, 1, 6, 6, 6, 8, 9]`. There is one rejected attempt, two failed reads and four semantic retry receipts. A second source accounts for the retained global sequence gap. One failed read occurs well outside the original-event window and remains in the sidecar. A verified backup and restored conversion reproduce the exact five whole-bundle files.
+The new helper reconstructs only the selected scope's archived prefix using the same connection and existing transaction. Migration-provenance registrations identify original sources, including sources with no attempts; later registrations at the same zero-attempt barrier are excluded. The original scope-wide attempt cutoff selects complete documents, preserving failures/rejections/retries. Only imported prefix receipts select original batches and aligned envelopes. A rejected old receipt does not pull a batch first committed after migration into old state; semantic-retry first commits and empty successful batches remain included.
 
-Independent review exercised real 1,001-record refusal, 1,000 valid records exceeding the 1-MiB measurement bound, a sparse oversized database, symlinks/FIFOs, WAL-only committed evidence absent from the main-file hash, and a controlled concurrent append while a read snapshot was held. These checks establish the tested local behavior; the 512-MiB preflight is not a hard resource guarantee against a hostile concurrent writer.
+The exact frozen schema-1 state is recomputed and compared as canonical bytes plus state/evaluation digests. Related manifest/archive numeric identifiers now reject Boolean/float aliases. No schema, identity constant, timestamp profile, historical document or valid logical fingerprint is changed. Read inspection and write-time state inspection both execute the check. Fresh scopes skip reconstruction; global migration metadata validation remains, and another scope's retained prefix is not implicitly semantically revalidated.
 
-## Publication and subsequent verification
+See [MIGRATION-PREFIX.md](MIGRATION-PREFIX.md) for the implemented contract and refusal/recovery boundaries.
 
-Publication uses an exclusively created output directory and exclusive fixed members, then a no-replacement completion-marker hard link. Existing destinations are not overwritten. Before publication, cleanup removes only files still identified as owned by that call. After publication, synchronization/cleanup warnings preserve the completed files. An interrupt after an observed completion link also preserves the bundle.
+## Independent regression coverage
 
-The practical follow-on task adds `capture verify-bundle`. It reads only the bounded marker and its four fixed members, validates the exact byte inventory and strict provenance/measurement/assessment semantics, rereads the marker and checks directory identity. It writes nothing, scans no unlisted content and never reopens a ledger. Results explicitly identify `verification: internal_consistency`, `ledger_reverified: false`, `coverage: unknown` and `real_capture_executed: false`.
+All 31 new test methods passed first time. The focused run preceded the version-metadata/module-docstring freeze; its original hashes and metadata label are retained. The final integrated run covers the later exact 0.0.8 bytes. No behavioral runtime change was needed after that focused run.
 
-Tests include incomplete markers, actual non-regular/symlink inputs, size/hash mismatch, dependent hashes updated around semantic tampering, first-commit/request-phase tampering, marker replacement and directory replacement. Rewriting every assertion and hash remains outside this consistency guarantee. A valid marker is not source authentication, immutable custody or proof that a separately held database still matches.
+Valid cases cover initial multi-scope migration, Wazuh and normalized sources, unknown original registration times, zero-attempt originals versus later sources, interleaved scope attempts, empty and unsupported-only successful batches, first-committing semantic retries, same-ID rejection/import boundaries, new sources/scopes, A → B → A, retirement/reactivation and explicit generation changes. An actual 1,001-observation normalized prefix and 33-origin configuration ensure general verification does not inherit the bridge's narrower limits.
 
-## Timestamp and historical compatibility
+Mutation cases repair dependent hashes independently of the candidate verifier, then test changed archive components, extra fields/rules, numeric aliases, changed cutoffs, relabelled registrations, historical raw references and failed-receipt metadata. Public writes refuse corrupted history without mutation. A trigger changes archive/manifest rows after a valid pre-write inspection; the later write-time check detects it and rolls back all changes. This specifically exercises the `require_state=False` gate rather than relying only on an initial read rejection.
 
-No existing identity, adapter/rule, capture schema or ledger schema constant was changed. The 0.0.6 adapter/replay/journal/envelope/capture contract modules remain byte-identical; CLI dispatch and version metadata changed separately. The collection-only eight/nine-digit zero-padding rule remains intact, preserving the seventh tick and exact raw hashes. Nonzero precision beyond the seventh digit is refused. Legacy top-level Wazuh parsing remains limited to seven digits; core/receipt parsing remains limited to six.
+Actual WAL tests retain committed evidence outside main-file bytes, append while a read snapshot is held, and alter an archive concurrently. The active snapshot remains consistent; later reads see the append or reject the alteration. Snapshot uses one SQLite connection. Ordinary backup keeps its separate SQLite-integrity contract; its restored copy still requires explicit semantic verification.
 
-The independently executed pinned 0.0.5 package builds the historical fixtures; current 0.0.7 code verifies all three ledger formats, previous views and exact historical SQL documents/hash columns. Four reference construction checks and 28 current checks passed, including unchanged old failed/rejected receipts, backup/copy-upgrade behavior and timestamp identity cases. The reference/current worker subprocesses took 0.368144 and 0.238897 seconds. Eleven loaded current-module fingerprints matched; ten functional modules are byte-identical to the starting 0.0.6 head, with only version metadata changed within that harness's scope. This harness does not exercise the new bridge, CLI or capture reader; those have separate evidence.
+## Exact preservation and bounded cost
 
-## Installed package result
+The reproducible comparison stages the complete pinned 0.0.7 package and the frozen current package into isolated local worker processes. Its first reference-only run passed 19 checks, then its first full comparison passed 19 reference and 41 current checks. It compares five fixtures: empty original history with later registration, mixed-source/lifecycle history, and three larger original/later-record samples.
 
-A local 0.0.7 wheel was built with already installed setuptools 84.2.1, wheel 0.48.0 and pip 26.2.2, then installed without dependencies into a new disposable environment. All **56 checks passed across 59 commands**: 49 exits were 0 and ten deliberate negative cases returned 2 as expected. All 44 previous gates remain. Every installed module matched its frozen source; all 23 build inputs, 11 capture fixtures and the harness matched at completion.
+Every valid snapshot fingerprint and SQL table-value fingerprint matched across versions, and verification preserved quiescent database bytes. The complete five-file synthetic bridge bundle matched byte for byte. A consistent backup and restored verification also matched. The main fixture retains six archived attempts, nine current attempts, four sources, eleven envelopes and seven original observations; its selected Wazuh source produces ten measurements with eight retained attempts. Coverage remains unknown and completed-bundle verification reports `ledger_reverified: false`.
 
-The wheel contained 21 Python modules and four metadata files, measured **98,936 bytes**, and had SHA-256 `5cc6eb6862738262c29cbe627b4f590ccbcbbc5be88c066b94187addae821738`. It was not published or retained as a release. Temporary wheel, environment, staging and synthetic evidence were removed. Recorded subprocess durations sum to 4.4774 seconds, excluding harness bookkeeping.
+Median of three sequential full-snapshot reads on each local warm-cache fixture:
 
-The installed fixture independently retained six measurements/two originals/eight attempts and first-committing sequences `[1, 1, 1, 5, 5, 8]`, exact raw/tick/configuration/lifecycle context, missing-phase uncertainty and full failure/retry history. State mismatch, genuine schema-1 input with its own matching hashes, separate v2 input, exported JSON and completed-directory reuse were refused without modifying inputs/outputs. The installed verifier reported internal consistency with `ledger_reverified: false`. Python socket audit hooks rejected network operations; these are validation instrumentation, not OS isolation.
+| Original records | Later records | Pinned 0.0.7 | Current 0.0.8 |
+|---:|---:|---:|---:|
+| 128 | 32 | 0.118136 s | 0.147660 s |
+| 1,024 | 256 | 0.921127 s | 1.178398 s |
+| 4,096 | 512 | 3.332102 s | 4.492101 s |
 
-## Failed experiments and corrections
+The largest measured sample adds approximately 1.160 seconds for the stronger full verification. Keep the check for supported histories; this evidence does not justify skipping it or inferring production capacity. These are full reads with warm caches, not isolated helper cost, ingestion throughput, memory bounds or a statistically controlled benchmark. The small mixed-source fixture's median was slightly lower under the new code, illustrating local timing noise rather than an optimization claim.
 
-| Experiment | Observed issue and correction |
-|---|---|
-| Publication fault injection | Initial 32-test run passed in 0.043 seconds. A 34-test run in 0.026 seconds had one failure and one error after a completion link succeeded but raised/was interrupted. Cleanup wrongly treated the bundle as unpublished. The publisher now observes its own completed marker before cleanup; 35 focused tests passed in 0.033 seconds. |
-| First strict-contract tests | 34 tests in 3.098 seconds had two fixture assertion failures: `{}` is unsupported/skipped rather than rejected, and the intended oversized request was only 64,993 bytes. The fixtures now use invalid JSON and a genuinely oversized valid request. Final 35 passed in 3.135 seconds. The first raw log was not retained separately; the note records this limitation. |
-| First independent WAL test | 23 tests in 3.319 seconds had one error because an idle connection did not hold a read transaction; SQLite checkpointed/deleted the expected WAL. The fixture now explicitly begins and reads before the writer appends. Final 29 passed in 10.063 seconds; both exact records are retained. |
-| Root contract review | A manifest phase reason was not required to equal the request's phase reason. The strict equality check and a regression that updates dependent hashes were added before the final suite and package run. This was a review-discovered contract omission; no separate failed runtime execution is claimed. |
+The final reference worker took 56.456350 seconds including fixture construction; the current worker took 17.979332 seconds consuming existing fixtures. Those totals do different work and are not a speed comparison. All 21 frozen current-module hashes and the harness remained unchanged. Temporary package/fixture directories were removed.
 
-Root integration, the read-only verifier, the current historical comparison, the bridge demonstration and the extended installed-package run passed on their first executed runs. Expected negative cases are successful refusal tests, not unsuccessful builds. Previous versions' failed experiments remain in their original records.
+## Historical and installed-package compatibility
 
-## Remaining limits and next task
+The unchanged pinned-0.0.5 historical harness passed four reference and 28 current checks. It preserves all three historical store formats, exact SQL documents/hashes, earlier failed/rejected receipts, backups/copy upgrades, unknown original registration times and eleven timestamp identity cases. The migrated formerly rejected padded-time file remains correct: the old rejection survives and its later same-ID successful batch stays outside the archived prefix. Worker times were 0.408609 and 0.294673 seconds. All 11 loaded module fingerprints match; among them only the journal and version metadata changed from 0.0.7.
 
-This is a generic private offline prototype. There is no deployed Wazuh/LibreNMS service, live collector, VM appliance, real capture/restart/reset/restore result, production detection-quality comparison, source authentication or complete coverage claim. C4–C10 remain unexecuted capture plans. The unchanged example detector retains its known false positive and missed case.
+The installed 0.0.8 package passed **64 checks across 72 commands**: 58 exit-0 commands and 14 expected exit-2 refusals, with no unexpected failure. All 56 prior gates remain. The wheel contains 21 modules and four metadata files, measures **100,225 bytes**, and has SHA-256 `faadd89278382289aad83248be2ce1a0d03928de72ceeae512dfd5ee3598a2d7`. Build used already installed setuptools 84.2.1, wheel 0.48.0 and pip 26.2.2 without dependency download. Temporary wheel/environment/staging/evidence were removed; no package was published.
 
-Python 3.11 and Windows have not run. Network filesystems, hostile owner races, crash/power-loss durability, clean-OS installation, build-dependency resolution, source distributions, signed/reproducible builds and visual browser rendering remain unverified. Parent directories are trusted operator choices. Publication is atomic at the marker, not the entire directory; read-only SQLite can use normal WAL/shared-memory machinery. Existing browser/hypervisor capability failures were not repeated. Hosted CI remains manual-only and undispatched.
+All 23 build inputs, 11 capture fixtures and the harness match their frozen fingerprints. Installed execution occurs outside the checkout with Python socket audit hooks. Its migrated-ledger fixture preserves exact old documents, an empty original normalized scope, later same-barrier registration, lifecycle changes and retries. The bridge retains four measurements/two originals/seven attempts with first commits `[1, 5, 5, 7]`, seventh ticks `[7, 7, 7, 0]`, historical versions/revisions and unknown coverage. The restored bundle is byte-identical. Rehashed archive corruption is refused by installed verify/import/report/bridge with no changed database bytes or output publication. Recorded subprocess durations sum to 5.4187 seconds, excluding bookkeeping.
 
-The next bounded offline priority is checking an archived schema-1 snapshot against its retained original prefix during later schema-2 reads. An independent source review confirms this extra cross-check is still unimplemented; the acceptance plan is [saved here](validation/NEXT-OFFLINE-REVIEW-2026-12-12.md). It must preserve historical bytes and allow legitimate later sources/configurations/attempts without inferring chronology from timestamps. After that, recorded LibreNMS API fixture design remains available before any live deployment. The exact continuation prompt is in [NEXT-STEPS.md](NEXT-STEPS.md).
+## Failed experiments, preparation corrections and limitations
+
+No unsuccessful candidate unit-suite, reference-only comparison, final comparison, historical run, build or installed-package run preceded these successful results. The three old-code corruption acceptances are the demonstrated baseline gap; they are not a failed harness execution. Expected refusal checks are successful negative tests.
+
+The independent review records two fixture preparation corrections made before execution: use the actual raw-line fingerprint field (`raw_sha256`) and a supported normalized event kind. They were not failed runtime tests. The experiment note records an early attempt to inspect an exclusively reserved result before its JSON was written; the completed reference run succeeded. Exact first-execution records are preserved, and no missing raw log is fabricated. Earlier versions' failed experiments remain in their dated records.
+
+This remains a private offline prototype. Source authentication, signed custody, coherent wholesale rewrite protection, production accuracy/coverage, live Wazuh/LibreNMS operation, real endpoint restart/reset/restore, Windows/Python 3.11 execution, clean-OS installation, dependency resolution, source distributions, reproducible/signed builds, network filesystems and power-loss durability remain unverified. Parent directories are trusted operator choices. Python audit hooks are validation instrumentation, not OS isolation. The unchanged toy detector retains its known false positive and missed case.
+
+Current public-source research advances a separate [draft LibreNMS recorded-response contract](research/LIBRENMS-COLLECTION-CONTRACT-2026-12-13.md) and [non-executable synthetic fixture plan](../fixtures/librenms/PLAN-DRAFT.json), with 13 pinned source/blob pairs and 12 unexecuted acceptance cases. Static JSON/provenance/link checks passed; no collector, response fixture, parser or adapter test is implemented. Its recorded failed local search/regex-helper attempts are documentation-tooling observations, separate from the passing runtime validation above. The exact next task and Pro-mode prompt are saved in [NEXT-STEPS.md](NEXT-STEPS.md).
