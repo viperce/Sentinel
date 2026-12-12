@@ -1,5 +1,9 @@
 # Next steps — read before continuing
 
+## In-progress ledger bridge checkpoint
+
+The 0.0.6 starting baseline was reverified at `602312d0fc468e6455af8a6eadc994412777db89`:401 tests passed in2.251 seconds. A standalone no-overwrite bundle publisher and35 focused tests are saved as the first implementation step; its completed-marker/cleanup contract and corrected link-then-error experiment are recorded in [the publication review](validation/BUNDLE-PUBLICATION-2026-12-12.md). The complete ledger bridge, strict request/sidecar validator and end-to-end validation are still in integration work. If this session is interrupted, resume from current GitHub files and the bridge design; do not infer a completed 0.0.7 feature or rerun only the old 401-test count as the full new suite. The preceding completed 0.0.6 handoff follows below and will be replaced by final results/prompt when integration is complete.
+
 ## Current verified development state
 
 Version **0.0.6**, developed on **12 December 2026**. The current GitHub head is the authority; inspect it before continuing and preserve local/user changes. The owner authorises independent research, local implementation, synthetic tests and incremental saves to this private repository. Production connections, live data collection, public release and costs require approval.
