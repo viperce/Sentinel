@@ -30,6 +30,9 @@ COUNT_KEYS = frozenset({"lines", "blank", "records", "accepted", "unique", "dupl
 SKIP_CODES = frozenset({"not_windows", "unsupported_windows_event"})
 _OFFSET = re.compile(r"([+-][0-9]{2})([0-9]{2})\Z")
 _SEVEN_DIGITS = re.compile(r"\.[0-9]{6}([0-9])(?:Z|[+-][0-9]{2}:[0-9]{2})\Z")
+_PADDED_SOURCE_TIME = re.compile(
+    r"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2})\."
+    r"([0-9]{7})0{1,2}(Z|[+-][0-9]{2}:[0-9]{2})\Z")
 
 
 class CollectionInputError(ValueError):
@@ -160,6 +163,26 @@ def _receipt_time(value: Any) -> str | None:
     return parse_timestamp(value).isoformat()
 
 
+def _wazuh_source_time_input(raw: Any) -> Any:
+    """Copy only a supported padded source-time spelling before legacy parsing.
+
+    Do not validate or reject here: unsupported event types must retain the
+    legacy adapter's skip-before-time-validation behavior. Unrecognized input
+    is passed through unchanged for its existing type/date/precision checks.
+    The caller still fingerprints original file bytes, never this copied view.
+    """
+    if not isinstance(raw, dict) or not isinstance(data := raw.get("data"), dict):
+        return raw
+    if not isinstance(win := data.get("win"), dict) or not isinstance(system := win.get("system"), dict):
+        return raw
+    stamp = system.get("systemTime")
+    match = _PADDED_SOURCE_TIME.fullmatch(stamp) if isinstance(stamp, str) else None
+    if match is None:
+        return raw
+    stamp = f"{match[1]}.{match[2]}{match[3]}"
+    return {**raw, "data": {**data, "win": {**win, "system": {**system, "systemTime": stamp}}}}
+
+
 def _envelope_record(raw: Any, config: CollectionConfig, line: int, line_sha: str) -> tuple[dict, OriginBinding, bool]:
     if config.legacy.adapter == "normalized-v2":
         event = parse_event(raw)
@@ -171,9 +194,10 @@ def _envelope_record(raw: Any, config: CollectionConfig, line: int, line_sha: st
         event_type = event.kind
         completeness = "unknown"
     else:
-        event, reduced = normalize_wazuh(raw, config.legacy)
+        adapted = _wazuh_source_time_input(raw)
+        event, reduced = normalize_wazuh(adapted, config.legacy)
         origin = config.origins[raw["agent"]["id"]]
-        system = raw["data"]["win"]["system"]
+        system = adapted["data"]["win"]["system"]
         fields = raw["data"]["win"]["eventdata"]
         native_number = int(system["eventRecordID"])
         if native_number > (1 << 64) - 1:

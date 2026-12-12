@@ -1,8 +1,8 @@
 # Sentinel — an evidence-first monitoring integration lab
 
-**Version 0.0.5 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
+**Version 0.0.6 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
 
-The 0.0.5 lifecycle checkpoint passes **331 regression tests** and a **19-check synthetic demonstration**. Exact executed results, package validation and remaining limitations are recorded in [TEST-RESULTS.md](docs/TEST-RESULTS.md); earlier validation records remain dated historical evidence.
+The 0.0.6 timestamp compatibility checkpoint accepts equivalent eight/nine-digit zero-padded Windows source times in the collection path, preserving existing identities and the separate legacy adapter profile. Its 23 focused regressions pass. Historical-ledger comparison, capture fixtures and final validation are in progress; the 0.0.5 [test report](docs/TEST-RESULTS.md) remains dated historical evidence until the final results replace it. See [the compatibility decision](docs/TIMESTAMP-COMPATIBILITY.md) and [progress](docs/PROGRESS.md).
 
 The current deliverable is a working **offline integration laboratory**, with bounded file import, explicitly configured original-event provenance, durable collection-failure accounting, deterministic example detections, transactional SQLite evidence, local HTML reports, and backup verification. A complete SIEM, production collector, deployable VM, and operational integrations remain future milestones.
 

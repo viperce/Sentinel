@@ -1,5 +1,9 @@
 # Next steps — read before continuing
 
+## In-progress 0.0.6 compatibility checkpoint
+
+The collection-only zero-padding correction and 23 focused regressions are implemented. The source decision is in [TIMESTAMP-COMPATIBILITY.md](TIMESTAMP-COMPATIBILITY.md). The section below is the preceding 0.0.5 handoff; final 0.0.6 results and a new prompt will replace it before this session ends. If interrupted, finish the pinned historical-ledger comparison and bounded synthetic capture-fixture work, then record exact current tests/package evidence. Do not repeat the completed timestamp implementation or relabel old validation files.
+
 ## Current verified checkpoint
 
 Version **0.0.5**, developed on 12 December 2026. The source lifecycle implementation was saved as `6ebca0e330d185e12d72cc26c0ca9c7b724b9c69`; final review, validation and handoff files follow that commit. Always inspect the current remote head and working tree. Preserve existing changes. The owner authorises independent research, local implementation, synthetic tests and incremental saves to this private repository. Production connections, public release and costs require approval.
