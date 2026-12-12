@@ -1,5 +1,9 @@
 # Next steps — read before continuing
 
+## In-progress 0.0.5 implementation checkpoint — 12 December 2026
+
+Source lifecycle/schema-2 implementation is now present and the first integrated run passed **324 tests in 2.088 seconds**. The sections below still describe the preceding 0.0.4 handoff and will be replaced by the final session handoff. If this session is interrupted, start by reading the latest progress entry, finish the independent integrity review, run the new lifecycle demonstration, validate the 0.0.5 installed package and update the final test evidence and next prompt. Do not repeat the already implemented lifecycle design or mistake the old test artifacts for current results. All earlier data and legacy interfaces remain preserved.
+
 ## Current verified checkpoint
 
 Version **0.0.4**, implemented on 12 December 2026. Implementation commit: `db34537e1aa7c8e652bd1cbbcb246e82b0ceed01`. Read the current remote head because validation and handoff notes follow that commit. The owner authorised autonomous research, implementation, synthetic tests and private GitHub checkpoints. Continue those activities without asking the same permission again. Public release, paid resources and production changes have not been requested.

@@ -1,6 +1,8 @@
 # Sentinel — an evidence-first monitoring integration lab
 
-**Version 0.0.4 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
+**Version 0.0.5 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
+
+The source-lifecycle implementation checkpoint passes 324 regression tests. Final demonstration, packaging evidence and handoff documentation for 0.0.5 are being completed; earlier 0.0.4 validation records remain dated historical evidence.
 
 The current deliverable is a working **offline integration laboratory**, with bounded file import, explicitly configured original-event provenance, durable collection-failure accounting, deterministic example detections, transactional SQLite evidence, local HTML reports, and backup verification. A complete SIEM, production collector, deployable VM, and operational integrations remain future milestones.
 
@@ -24,12 +26,14 @@ The current deliverable is a working **offline integration laboratory**, with bo
 | Wazuh mapping | Windows Security 4624/4625 observations; source event time, stable record identity and duplicate wrapper suppression |
 | Original observations | v3 envelopes retain deliveries separately; explicitly shared original stream/generation/native IDs deduplicate across collectors |
 | Collection health | Configured source inventory, unknown/stale/degraded/current states, separate original-event and import freshness, injected clock |
+| Source lifecycle | Versioned configurations, explicit retirement/reactivation, revision checks and preserved historical evidence/failures |
 | Failure accounting | Bounded rejected/failed attempt receipts; rejected batches contribute no partial evidence; retries cannot hide failures |
 | Example rules | Repeated failed authentication followed by success; reported backup/device health events |
 | Evidence | Canonical records, source-line SHA-256 fingerprints, batch accounting, deterministic finding IDs and rule version |
 | Storage | Atomic import, conflict rejection, idempotent retry, bounded recomputation on late input, consistency checks |
 | Presentation | Self-contained HTML with escaped values, evidence links and explicit unknown live coverage |
 | Recovery | SQLite backup and verification of a restored copy |
+| Compatibility | Collection schema 1 remains readable; explicit copy upgrade creates schema 2 without replacing the original |
 | Validation | Standard-library tests, independent adversarial review and synthetic benchmark tooling |
 
 Wazuh, LibreNMS, Suricata and other engines have **not** been installed or tested against live telemetry in this environment. Input fixtures are synthetic. This prototype is not yet OCSF-compatible and does not execute Sigma rules. Its example rules do not establish compromise or production detection accuracy.
