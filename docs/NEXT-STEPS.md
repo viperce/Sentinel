@@ -73,3 +73,9 @@ Complete source authentication, user authorisation, secret handling, encrypted d
 Keep [the original platform research](research/PLATFORMS-2026-12-11.md) and [network review](research/NETWORK-2026-12-11.md) as dated evidence. UTMStack's public top-level licence does not expose its whole event engine; Netdata Agent/dashboard licences differ; MISP 3.0 requires migration-aware rollback; moving `latest` tags are not pins; full suites need separate sizing from a small Wazuh baseline. Verify changing facts when returning to those decisions.
 
 Keep source files and failed experiments traceable. Progress can continue independently within a session; these notes are the durable handoff, not a promise of unattended execution after the session ends.
+
+## Next Pro-mode prompt — current handoff
+
+Copy this into the next development session. Replace this section with the updated prompt at the end of every session; the current GitHub head remains authoritative.
+
+> Hal, continue Sentinel development independently from https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md and docs/TEST-RESULTS.md at the current GitHub head. Verify the baseline and preserve existing changes. Prioritise the 0.0.5 source configuration lifecycle: versioned configurations, explicit retirement/reactivation, preservation of historical evidence and failure records, and safe compatibility or migration design. Investigate, implement, experiment, test and improve; then advance the next highest-priority offline task if practical. Save incremental checkpoints, exact test results, failed experiments, decisions, limitations and updated continuation notes to private GitHub. Do not connect production systems, publish the repository, or incur costs without approval. At the end, verify the remote checkpoint and give me the exact next Pro-mode prompt.
