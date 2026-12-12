@@ -1,0 +1,15 @@
+{
+  "all_remote_blobs_match_index_and_working_bytes": true,
+  "branch": "main",
+  "commit": "ebcb017a47451bd88394854206818468bb12de93",
+  "date": "2026-12-12",
+  "local_head_matches": true,
+  "parent": "234e2d87f22e5b3dc8cd50644c47f4734778d853",
+  "record_scope": "Verified implementation and validation checkpoint, before the documentation-only follow-up containing this record. The containing commit is rechecked in the final session handoff.",
+  "remote_blob_count": 155,
+  "remote_handoff_files_match": true,
+  "repository": "gregvaneyk/Priory-Sentinel",
+  "tree": "8b73369bf512c5c89bdd297114917845cb338603",
+  "visibility": "private",
+  "working_tree_clean": true
+}

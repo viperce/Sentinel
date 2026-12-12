@@ -37,6 +37,8 @@ The historical harness requires the pinned commit to be present in local Git; it
 
 Current evidence:
 
+- [Verified private GitHub implementation checkpoint](validation/remote-checkpoint-0.0.6-2026-12-12.json): 155 remote blobs matched the local index and working bytes before the documentation-only follow-up retaining this record.
+
 - [Final test summary and source fingerprints](validation/test-summary-capture-0.0.6-2026-12-12.json), [complete unit output](validation/unit-tests-capture-0.0.6-2026-12-12.txt), and [project checks](validation/project-checks-capture-0.0.6-2026-12-12.txt).
 - [Timestamp review](validation/TIMESTAMP-REVIEW-2026-12-12.md) and [capture review](validation/CAPTURE-REVIEW-2026-12-12.md).
 - [Historical compatibility method](validation/HISTORICAL-COMPATIBILITY-2026-12-12.md), [successful exact record](validation/historical-compatibility-0.0.6-2026-12-12.json), and [first unsuccessful harness record](validation/historical-compatibility-first-attempt-2026-12-12.json).
