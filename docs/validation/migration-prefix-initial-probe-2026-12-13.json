@@ -1,0 +1,75 @@
+{
+  "command": [
+    "python3",
+    "SCRATCH/probe_gap.py"
+  ],
+  "date": "2026-12-13",
+  "exit_code": 0,
+  "failed_attempts": 0,
+  "inputs": {
+    "examples/collection-wazuh.json": {
+      "bytes": 545,
+      "sha256": "251c4080db025501b3c1fb1030cef072b31aed492c4ea38edac4f765bcfc9144"
+    },
+    "fixtures/collection/wazuh.jsonl": {
+      "bytes": 3389,
+      "sha256": "921e6e82b15baf2974e8ce0a3ad2fb4d2935ede29fb4bd78b608eeadc9bd53e1"
+    }
+  },
+  "limitations": [
+    "This confirms current internal consistency gaps in disposable generated ledgers. It is not a source-authentication bypass claim.",
+    "The frozen schema-1 writer is from pinned0.0.7; separately pinned historical-code compatibility remains a different experiment.",
+    "The script source normalizes its original local repository path; its SHA-256 identifies the original execution bytes."
+  ],
+  "mode": "pinned_0.0.7_reference_only",
+  "observation": {
+    "baseline": "24235ae86616bdb3581f8b138ead3c5b236e06b0",
+    "cases": {
+      "archive_boolean_version": {
+        "accepted_by_0_0_7": true,
+        "evaluation_id": "dc4b842817073be6173eb31525c31df81da9a7b33ce6f8041e0eb83083cf43de",
+        "state_sha256": "75f96c4a9a005dc08ade439f8c42136588383e25ed10df339f347ef61c2bf68f",
+        "unchanged_by_read": true
+      },
+      "archive_component": {
+        "accepted_by_0_0_7": true,
+        "evaluation_id": "dc4b842817073be6173eb31525c31df81da9a7b33ce6f8041e0eb83083cf43de",
+        "state_sha256": "4cd575d727243858f6e453c1ca33f72898384137b7b4ee2994106fd85c1093f6",
+        "unchanged_by_read": true
+      },
+      "old_raw_reference": {
+        "accepted_by_0_0_7": true,
+        "evaluation_id": "dc4b842817073be6173eb31525c31df81da9a7b33ce6f8041e0eb83083cf43de",
+        "state_sha256": "ca7cd1ad95c44e2a3d5f4021b4b3b5fab092306462e54cb3778b3ee548b418ac",
+        "unchanged_by_read": true
+      }
+    },
+    "sources": {
+      "sentinel/__init__.py": "1c4bdfad1a469c83baeecdecd52bbfe6a56f969f7c56aa1ae3c6157f2466fe4b",
+      "sentinel/__main__.py": "d84022340f7ad90988cd3b7c423b5958fad127ac7d0c3fa2460bf3c697a88fbd",
+      "sentinel/adapters.py": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79",
+      "sentinel/bridge.py": "ced7377328cbf72e4590c2dba7e749c1a21a3f5f306759f8d1e768391b55b52f",
+      "sentinel/bridge_contract.py": "8875d6f7297744963a4b097f10f731f8e61657a838f7634783f353110e25a24c",
+      "sentinel/bundle.py": "e0b0eeacc1fc34cd2531220db0d2bbe38ee10d6ab62dbd5004a229c64402514d",
+      "sentinel/bundle_verify.py": "988e3da21679f8f67f418bc1d74a32bd49cf1a06827995868cc69560dbe1824f",
+      "sentinel/capture.py": "e3434e9b5635eabe31c92399804e61de82bff96f85827dce23855bc9ecc518a1",
+      "sentinel/capture_cli.py": "4a445dc98b04822b467c6e3bde61e6841e436ba2821dc997321fef52a5348eca",
+      "sentinel/collection.py": "cf1583f5c751260e87fa42407e88aa3b47b4026d3310073e9847f9cab5fa74b9",
+      "sentinel/collection_cli.py": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e",
+      "sentinel/collection_report.py": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361",
+      "sentinel/envelope.py": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912",
+      "sentinel/evidence.py": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec",
+      "sentinel/health.py": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9",
+      "sentinel/journal.py": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9",
+      "sentinel/journal_v1.py": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db",
+      "sentinel/lifecycle.py": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84",
+      "sentinel/migration.py": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc",
+      "sentinel/replay.py": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694",
+      "sentinel/report.py": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    }
+  },
+  "schema_version": 1,
+  "script_sha256": "50d1ba9a56f111a0710a100a6f8415c173aadaad5c2083ca5b2299cd0136e699",
+  "script_source_with_repository_path_normalized": "import hashlib,json,sqlite3,subprocess,sys,tempfile\nfrom pathlib import Path\nfrom datetime import datetime,timezone\nROOT=Path('REPOSITORY')\nPIN='24235ae86616bdb3581f8b138ead3c5b236e06b0'\nwith tempfile.TemporaryDirectory(prefix='sentinel-prefix-gap-') as td:\n d=Path(td); sources={}\n names=subprocess.check_output(['git','ls-tree','-r','--name-only',PIN,'sentinel'],cwd=ROOT,text=True).splitlines()\n for name in names:\n  if not name.endswith('.py'):continue\n  b=subprocess.check_output(['git','show',PIN+':'+name],cwd=ROOT);p=d/name;p.parent.mkdir(exist_ok=True);p.write_bytes(b);sources[name]=hashlib.sha256(b).hexdigest()\n sys.path.insert(0,str(d))\n from sentinel import journal,journal_v1,migration\n from sentinel.collection import parse_config\n from sentinel.adapters import canonical_json,digest_json\n at=datetime(2026,12,13,8,20,tzinfo=timezone.utc)\n config=json.loads((ROOT/'examples/collection-wazuh.json').read_text());cfg=parse_config(config);scope=config['scope']\n old=d/'old.sqlite';new=d/'new.sqlite'\n journal_v1.collect(old,cfg,ROOT/'fixtures/collection/wazuh.jsonl',now=at)\n migration.migrate(old,new,now=at)\n cases={}\n for variant in ('archive_component','old_raw_reference','archive_boolean_version'):\n  path=d/(variant+'.sqlite');journal.backup(new,path)\n  with sqlite3.connect(path) as c:\n   if variant.startswith('archive_'):\n    old_doc=json.loads(c.execute('SELECT document FROM legacy_scope_state WHERE scope=?',(scope,)).fetchone()[0]);old_doc['source_set_sha256' if variant=='archive_component' else 'schema_version']='0'*64 if variant=='archive_component' else True\n    old_digest=digest_json(old_doc);c.execute('UPDATE legacy_scope_state SET document=?,sha256=? WHERE scope=?',(canonical_json(old_doc),old_digest,scope))\n    manifest=json.loads(c.execute('SELECT document FROM migration_manifest').fetchone()[0]);manifest['legacy_scopes'][scope]['state_sha256']=old_digest;c.execute('UPDATE migration_manifest SET document=?,sha256=?',(canonical_json(manifest),digest_json(manifest)))\n    state=json.loads(c.execute('SELECT document FROM scope_state WHERE scope=?',(scope,)).fetchone()[0]);state['migration_sha256']=digest_json(manifest)\n   else:\n    batch,line,doc=c.execute('SELECT batch_id,line,document FROM envelopes WHERE scope=? ORDER BY batch_id,line LIMIT 1',(scope,)).fetchone();envelope=json.loads(doc);envelope['raw_reference']['raw_sha256']='0'*64;c.execute('UPDATE envelopes SET document=?,sha256=? WHERE scope=? AND batch_id=? AND line=?',(canonical_json(envelope),digest_json(envelope),scope,batch,line))\n    state=json.loads(c.execute('SELECT document FROM scope_state WHERE scope=?',(scope,)).fetchone()[0]);state['envelope_set_sha256']=digest_json([json.loads(row[0]) for row in c.execute('SELECT document FROM envelopes WHERE scope=? ORDER BY batch_id,line',(scope,))])\n   c.execute('UPDATE scope_state SET document=?,sha256=? WHERE scope=?',(canonical_json(state),digest_json(state),scope))\n  before=hashlib.sha256(path.read_bytes()).hexdigest()\n  try:\n   view=journal.snapshot(path,scope,now=at);cases[variant]={'accepted_by_0_0_7':True,'state_sha256':view['state_sha256'],'evaluation_id':view['evaluation_id']}\n  except Exception as e:cases[variant]={'accepted_by_0_0_7':False,'error':type(e).__name__+': '+str(e)}\n  cases[variant]['unchanged_by_read']=before==hashlib.sha256(path.read_bytes()).hexdigest()\n print(json.dumps({'baseline':PIN,'sources':sources,'cases':cases},indent=2))\n",
+  "status": "gap_reproduced"
+}

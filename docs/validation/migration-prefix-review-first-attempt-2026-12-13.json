@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "scope": "Independent migration-prefix regressions against candidate runtime; synthetic disposable data only.",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_migration_prefix.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 6.633341,
+  "stdout_stderr": "test_archive_boolean_schema_version_is_not_equal_to_integer_one (test_migration_prefix.MigrationPrefixTests.test_archive_boolean_schema_version_is_not_equal_to_integer_one) ... ok\ntest_archive_rule_version_change_is_not_reinterpreted (test_migration_prefix.MigrationPrefixTests.test_archive_rule_version_change_is_not_reinterpreted) ... ok\ntest_archive_unknown_field_cannot_hide_behind_repaired_hashes (test_migration_prefix.MigrationPrefixTests.test_archive_unknown_field_cannot_hide_behind_repaired_hashes) ... ok\ntest_backup_restored_view_and_bundle_keep_exact_prefix_and_provenance (test_migration_prefix.MigrationPrefixTests.test_backup_restored_view_and_bundle_keep_exact_prefix_and_provenance) ... ok\ntest_changed_cutoff_cannot_drop_original_success (test_migration_prefix.MigrationPrefixTests.test_changed_cutoff_cannot_drop_original_success) ... ok\ntest_committed_wal_append_preserves_original_prefix (test_migration_prefix.MigrationPrefixTests.test_committed_wal_append_preserves_original_prefix) ... ok\ntest_concurrent_archive_edit_cannot_mix_new_archive_with_old_snapshot (test_migration_prefix.MigrationPrefixTests.test_concurrent_archive_edit_cannot_mix_new_archive_with_old_snapshot) ... ok\ntest_concurrent_wal_append_keeps_one_verified_read_snapshot (test_migration_prefix.MigrationPrefixTests.test_concurrent_wal_append_keeps_one_verified_read_snapshot) ... ok\ntest_corrupt_prefix_blocks_all_public_write_kinds_without_mutation (test_migration_prefix.MigrationPrefixTests.test_corrupt_prefix_blocks_all_public_write_kinds_without_mutation) ... ok\ntest_corrupt_prefix_bridge_refusal_uses_actual_verification_even_with_new_hash_pin (test_migration_prefix.MigrationPrefixTests.test_corrupt_prefix_bridge_refusal_uses_actual_verification_even_with_new_hash_pin) ... ok\ntest_cutoff_cannot_claim_more_attempts_than_retained (test_migration_prefix.MigrationPrefixTests.test_cutoff_cannot_claim_more_attempts_than_retained) ... ok\ntest_empty_and_unsupported_successful_batches_remain_in_original_prefix (test_migration_prefix.MigrationPrefixTests.test_empty_and_unsupported_successful_batches_remain_in_original_prefix) ... ok\ntest_first_committed_semantic_retry_inside_prefix_is_retained (test_migration_prefix.MigrationPrefixTests.test_first_committed_semantic_retry_inside_prefix_is_retained) ... ok\ntest_fresh_schema_two_without_migration_retains_existing_read_path (test_migration_prefix.MigrationPrefixTests.test_fresh_schema_two_without_migration_retains_existing_read_path) ... ok\ntest_later_lifecycle_generation_and_new_scope_keep_original_history (test_migration_prefix.MigrationPrefixTests.test_later_lifecycle_generation_and_new_scope_keep_original_history) ... ok\ntest_manifest_identity_numbers_require_exact_integer_types (test_migration_prefix.MigrationPrefixTests.test_manifest_identity_numbers_require_exact_integer_types) ... ok\ntest_multiscope_mixed_sources_preserve_exact_archived_rows_and_initial_views (test_migration_prefix.MigrationPrefixTests.test_multiscope_mixed_sources_preserve_exact_archived_rows_and_initial_views) ... ok\ntest_new_scope_does_not_semantically_revalidate_another_scopes_prefix (test_migration_prefix.MigrationPrefixTests.test_new_scope_does_not_semantically_revalidate_another_scopes_prefix) ... ok\ntest_normalized_prefix_is_not_limited_by_capture_measurement_cap (test_migration_prefix.MigrationPrefixTests.test_normalized_prefix_is_not_limited_by_capture_measurement_cap) ... ok\ntest_ordinary_backup_keeps_its_separate_semantic_verification_contract (test_migration_prefix.MigrationPrefixTests.test_ordinary_backup_keeps_its_separate_semantic_verification_contract) ... ok\ntest_original_configuration_can_have_more_than_capture_origin_cap (test_migration_prefix.MigrationPrefixTests.test_original_configuration_can_have_more_than_capture_origin_cap) ... ok\ntest_rehashed_archived_component_must_match_retained_prefix (test_migration_prefix.MigrationPrefixTests.test_rehashed_archived_component_must_match_retained_prefix) ... ok\ntest_rehashed_failed_attempt_metadata_must_match_original_receipt (test_migration_prefix.MigrationPrefixTests.test_rehashed_failed_attempt_metadata_must_match_original_receipt) ... ok\ntest_rehashed_retained_raw_reference_must_match_archived_evidence (test_migration_prefix.MigrationPrefixTests.test_rehashed_retained_raw_reference_must_match_archived_evidence) ... ok\ntest_rejected_prefix_batch_first_accepted_after_cutoff_is_excluded_from_archive (test_migration_prefix.MigrationPrefixTests.test_rejected_prefix_batch_first_accepted_after_cutoff_is_excluded_from_archive) ... ok\ntest_relabelled_migrated_registration_cannot_erase_original_source (test_migration_prefix.MigrationPrefixTests.test_relabelled_migrated_registration_cannot_erase_original_source) ... ok\ntest_scope_wide_prefix_keeps_interleaved_sources_and_failed_attempts (test_migration_prefix.MigrationPrefixTests.test_scope_wide_prefix_keeps_interleaved_sources_and_failed_attempts) ... ok\ntest_snapshot_uses_one_sqlite_connection_for_current_and_archived_state (test_migration_prefix.MigrationPrefixTests.test_snapshot_uses_one_sqlite_connection_for_current_and_archived_state) ... ok\ntest_unselected_archive_schema_type_is_still_checked_globally (test_migration_prefix.MigrationPrefixTests.test_unselected_archive_schema_type_is_still_checked_globally) ... ok\ntest_write_time_inspection_rolls_back_archive_corruption_introduced_in_transaction (test_migration_prefix.MigrationPrefixTests.test_write_time_inspection_rolls_back_archive_corruption_introduced_in_transaction) ... ok\ntest_zero_attempt_originals_survive_later_zero_barrier_registrations (test_migration_prefix.MigrationPrefixTests.test_zero_attempt_originals_survive_later_zero_barrier_registrations) ... ok\n\n----------------------------------------------------------------------\nRan 31 tests in 6.511s\n\nOK\n",
+  "source_sha256": {
+    "sentinel/__init__.py": "1c4bdfad1a469c83baeecdecd52bbfe6a56f969f7c56aa1ae3c6157f2466fe4b",
+    "sentinel/__main__.py": "d84022340f7ad90988cd3b7c423b5958fad127ac7d0c3fa2460bf3c697a88fbd",
+    "sentinel/adapters.py": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79",
+    "sentinel/bridge.py": "ced7377328cbf72e4590c2dba7e749c1a21a3f5f306759f8d1e768391b55b52f",
+    "sentinel/bridge_contract.py": "8875d6f7297744963a4b097f10f731f8e61657a838f7634783f353110e25a24c",
+    "sentinel/bundle.py": "e0b0eeacc1fc34cd2531220db0d2bbe38ee10d6ab62dbd5004a229c64402514d",
+    "sentinel/bundle_verify.py": "988e3da21679f8f67f418bc1d74a32bd49cf1a06827995868cc69560dbe1824f",
+    "sentinel/capture.py": "e3434e9b5635eabe31c92399804e61de82bff96f85827dce23855bc9ecc518a1",
+    "sentinel/capture_cli.py": "4a445dc98b04822b467c6e3bde61e6841e436ba2821dc997321fef52a5348eca",
+    "sentinel/collection.py": "cf1583f5c751260e87fa42407e88aa3b47b4026d3310073e9847f9cab5fa74b9",
+    "sentinel/collection_cli.py": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e",
+    "sentinel/collection_report.py": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361",
+    "sentinel/envelope.py": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912",
+    "sentinel/evidence.py": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec",
+    "sentinel/health.py": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9",
+    "sentinel/journal.py": "9aa8b9825ffb97851407fcc22a80d9bdd4a4903c21733153f2ea5f1270c68715",
+    "sentinel/journal_v1.py": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db",
+    "sentinel/lifecycle.py": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84",
+    "sentinel/migration.py": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc",
+    "sentinel/replay.py": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694",
+    "sentinel/report.py": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a",
+    "tests/prefix_support.py": "783751b6bc679a10d282e826bc3406b3cdf8d977e0525934de036a4b3cc2c3a0",
+    "tests/test_migration_prefix.py": "cfe140f8960de6cd6b12fe14ffec331e754bd398a5d8a9a03849d533eac1c9e0"
+  },
+  "sources_unchanged": true,
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "system": "Linux"
+  },
+  "status": "passed"
+}

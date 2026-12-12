@@ -1,8 +1,10 @@
 # Sentinel — an evidence-first monitoring integration lab
 
-**Version 0.0.7 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
+**Version 0.0.8 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
 
-Version 0.0.7 derives bounded Sentinel-stage measurements from a verified, explicitly synthetic Wazuh collection ledger. It preserves original identities, seventh fractional ticks, raw references, historical source configurations and the first successful attempt that committed each batch. A strict provenance sidecar retains failed, rejected and retry attempts; a separate read-only command checks saved bundle consistency. The current suite passes **539 tests**. The existing timestamp profiles and historical ledger behavior remain intact. See the [test report](docs/TEST-RESULTS.md), [ledger bridge guide](docs/LEDGER-CAPTURE.md), [timestamp decision](docs/TIMESTAMP-COMPATIBILITY.md) and [progress](docs/PROGRESS.md).
+Version 0.0.8 strengthens verification of migrated ledgers: each selected-scope inspection reconstructs the retained original schema-1 state and compares it with the archive inside the same transaction. Original sources with no attempts, failures/rejections/retries and valid later changes remain intact; inconsistent historical relationships are refused without rewriting evidence. The current suite passes **570 tests**. See [the migration-prefix contract](docs/MIGRATION-PREFIX.md), [test report](docs/TEST-RESULTS.md) and [progress](docs/PROGRESS.md).
+
+The existing ledger-to-capture bridge preserves original identities, seventh fractional ticks, raw references, historical source configurations and the first successful committing attempt. Its strict sidecar retains failure/retry history; saved bundles have a separate read-only consistency verifier. Legacy timestamp and ledger contracts remain intact. See [the bridge guide](docs/LEDGER-CAPTURE.md) and [timestamp profiles](docs/TIMESTAMP-COMPATIBILITY.md).
 
 The current deliverable is a working **offline integration laboratory**, with bounded file import, explicitly configured original-event provenance, durable collection-failure accounting, deterministic example detections, transactional SQLite evidence, local HTML reports, and backup verification. A complete SIEM, production collector, deployable VM, and operational integrations remain future milestones.
 
@@ -15,6 +17,7 @@ The current deliverable is a working **offline integration laboratory**, with bo
 - [Offline contract and limits](docs/OFFLINE-LAB.md)
 - [Versioned collection and provenance contract](docs/COLLECTION-LAB.md)
 - [Source lifecycle, compatibility and copy-upgrade guide](docs/SOURCE-LIFECYCLE.md)
+- [Retained migration-prefix consistency](docs/MIGRATION-PREFIX.md)
 - [Windows source timestamp compatibility](docs/TIMESTAMP-COMPATIBILITY.md)
 - [Synthetic capture/restart fixture comparisons](docs/CAPTURE-FIXTURES.md)
 - [Verified synthetic ledger-to-capture bridge](docs/LEDGER-CAPTURE.md)
@@ -38,7 +41,7 @@ The current deliverable is a working **offline integration laboratory**, with bo
 | Storage | Atomic import, conflict rejection, idempotent retry, bounded recomputation on late input, consistency checks |
 | Presentation | Self-contained HTML with escaped values, evidence links, configuration/audit history and explicit unknown live coverage |
 | Recovery | SQLite backup and verification of a restored copy |
-| Compatibility | Collection schema 1 remains readable; explicit copy upgrade creates schema 2 without replacing the original |
+| Compatibility | Collection schema 1 remains readable; explicit copy upgrade creates schema 2 without replacing the original; later verification cross-checks the archived original prefix |
 | Capture fixtures | Explicit native/archive/alert/Sentinel sample comparison; missing phases and real coverage stay unknown |
 | Ledger bridge | Verified schema-2 synthetic Wazuh ledger to Sentinel measurements; exact snapshot pins, first-commit context and complete retained source-attempt history |
 | Capture bundles | Bounded no-overwrite publication with a completion marker; subsequent read-only byte and provenance consistency checks |
@@ -56,7 +59,7 @@ python3 -m sentinel capture verify-bundle --bundle local-data/bridge-demo/whole
 python3 -m sentinel capture assess --manifest local-data/bridge-demo/phased/manifest.json --artifacts local-data/bridge-demo/phased
 ```
 
-The executed demonstration passes **19 acceptance checks through 28 CLI commands**. It derives eight measurements for three originals while preserving nine selected-source attempts, including rejected/failed reads, retries and a failure outside the event window. Three configuration versions and five lifecycle revisions survive retirement, reactivation and a return to an earlier policy. An explicit phase plan keeps an unavailable phase unknown. A verified backup produces byte-identical bundles after restore.
+The saved **0.0.7** demonstration passes **19 acceptance checks through 28 CLI commands**. It derives eight measurements for three originals while preserving nine selected-source attempts, including rejected/failed reads, retries and a failure outside the event window. Three configuration versions and five lifecycle revisions survive retirement, reactivation and a return to an earlier policy. An explicit phase plan keeps an unavailable phase unknown. A verified backup produces byte-identical bundles after restore. Current regression and installed-package checks exercise the preserved bridge, including migrated-ledger inputs; dated demonstration records keep their original version labels.
 
 `capture from-ledger` requires an explicit synthetic declaration and reviewed stream generations; it never infers them from a local file. Its request pins the verified whole-scope logical snapshot. Only the Sentinel stage is measured, with native/archive/alert stages uncollected. `capture verify-bundle` checks the saved files' internal consistency and explicitly reports `ledger_reverified: false`; neither command authenticates the original source. All real coverage remains unknown. See [the complete contract and limits](docs/LEDGER-CAPTURE.md), [saved example bundle](docs/examples/ledger-capture-bundle/manifest.json) and [exact demonstration record](docs/validation/bridge-demo-0.0.7-2026-12-12.json).
 

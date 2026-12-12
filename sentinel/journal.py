@@ -4,6 +4,8 @@ Schema 2 retains every configuration revision and binds attempts/deliveries to
 their historical configuration. Schema 1 uses a frozen verifier for reads and
 requires explicit copy migration before new writes. Source retirement changes
 future expectations, never earlier evidence, findings or failed attempts.
+Migrated scopes also recheck their exact archived schema-1 state against the
+retained original source/attempt/evidence prefix inside the same inspection.
 """
 from __future__ import annotations
 
@@ -168,8 +170,10 @@ def _migration_record(conn: sqlite3.Connection) -> dict | None:
     keys = {"schema_version", "from_database_version", "to_database_version", "application_id",
             "migrated_at", "snapshot_database_sha256", "legacy_scopes"}
     if (set(record) != keys or type(record["schema_version"]) is not int or record["schema_version"] != 1
-            or record["from_database_version"] != 1 or record["to_database_version"] != DATABASE_VERSION
-            or record["application_id"] != APPLICATION_ID or not isinstance(record["snapshot_database_sha256"], str)
+            or type(record["from_database_version"]) is not int or record["from_database_version"] != 1
+            or type(record["to_database_version"]) is not int or record["to_database_version"] != DATABASE_VERSION
+            or type(record["application_id"]) is not int or record["application_id"] != APPLICATION_ID
+            or not isinstance(record["snapshot_database_sha256"], str)
             or len(record["snapshot_database_sha256"]) != 64
             or any(char not in "0123456789abcdef" for char in record["snapshot_database_sha256"])):
         raise JournalError("invalid migration manifest")
@@ -181,11 +185,69 @@ def _migration_record(conn: sqlite3.Connection) -> dict | None:
         old = _decode(row)
         entry = inventory[row["scope"]]
         if (not isinstance(entry, dict) or set(entry) != {"state_sha256", "evaluation_id", "attempt_count"}
-                or old.get("schema_version") != 1 or old.get("scope") != row["scope"]
+                or type(old.get("schema_version")) is not int or old.get("schema_version") != 1
+                or old.get("scope") != row["scope"]
                 or entry["state_sha256"] != row["sha256"] or entry["evaluation_id"] != old.get("evaluation_id")
                 or type(entry["attempt_count"]) is not int or not 0 <= entry["attempt_count"] <= MAX_RECEIPTS):
             raise JournalError("migration archived-state fingerprint differs")
     return record
+
+
+def _verify_migration_prefix(conn: sqlite3.Connection, scope: str, migration: dict | None, *,
+                             sources: list[dict], operations: list, batches: list[dict],
+                             envelopes: list[dict], envelope_contexts: list[dict], objects: list[Envelope],
+                             attempts: list[dict], attempt_contexts: list[dict]) -> None:
+    """Cross-check this scope's archive against its retained pre-upgrade history.
+
+    Inputs are the bounded, validated arrays from this same inspection/read
+    transaction. Migration provenance selects original registrations, including
+    sources with no attempts; the recorded scope-wide sequence cutoff selects
+    attempts. Neither wall clocks nor current source policy define the prefix.
+    Fresh scopes skip this additional check. No historical bytes are rewritten.
+    """
+    if migration is None or scope not in migration["legacy_scopes"]:
+        return
+    entry = migration["legacy_scopes"][scope]
+    cutoff = entry["attempt_count"]
+    if cutoff > len(attempts):
+        raise JournalError("migration prefix exceeds retained attempt history")
+
+    original_sources = {event.source for event in operations if event.provenance == "migration"}
+    # The main verifier already binds each sources row to its version-1 summary.
+    # Preserve its original lexical order; later local registrations are excluded
+    # even when they also occurred at the zero-attempt barrier.
+    old_sources = [source for source in sources if source["source"] in original_sources]
+    if not old_sources or len(old_sources) != len(original_sources):
+        raise JournalError("migration prefix lacks its original source inventory")
+    old_attempts = attempts[:cutoff]
+    for context in attempt_contexts[:cutoff]:
+        if (context["source"] not in original_sources or context["configuration_version"] != 1
+                or context["lifecycle_revision"] != 1):
+            raise JournalError("migration prefix attempt has non-original source context")
+
+    # A rejected attempt may name a batch first accepted after migration. Only
+    # imported prefix receipts admit historical batches, including empty ones
+    # and first commits that were already semantic original-observation retries.
+    committed = {attempt["batch"]["batch_id"] for attempt in old_attempts
+                 if attempt["receipt"]["outcome"] == "imported"}
+    old_batches = [batch for batch in batches if batch["batch_id"] in committed]
+    old_envelopes, old_objects = [], []
+    for record, context, envelope in zip(envelopes, envelope_contexts, objects, strict=True):
+        if context["batch_id"] in committed:
+            old_envelopes.append(record)
+            old_objects.append(envelope)
+    old_events = project_events(old_objects)
+    old_findings = sorted(analyse(old_events), key=lambda item: item["finding_id"])
+    expected = journal_v1._state(scope, old_sources, old_batches, old_envelopes,
+                                 old_attempts, old_events, old_findings)
+    archived = conn.execute("SELECT * FROM legacy_scope_state WHERE scope=?", (scope,)).fetchone()
+    # Canonical bytes, not dict equality: JSON true must not compare as integer 1.
+    # _migration_record checked the archive/manifest inventory in this transaction.
+    if (archived is None or archived["document"] != canonical_json(expected)
+            or archived["sha256"] != digest_json(expected)
+            or entry["state_sha256"] != archived["sha256"]
+            or entry["evaluation_id"] != expected["evaluation_id"]):
+        raise JournalError("migration archived state differs from retained original prefix")
 
 
 def _inspect(conn: sqlite3.Connection, scope: str, now: datetime, *, require_state: bool = True) -> dict:
@@ -346,6 +408,9 @@ def _inspect(conn: sqlite3.Connection, scope: str, now: datetime, *, require_sta
                                  "configuration_version": row["configuration_version"], "lifecycle_revision": row["lifecycle_revision"]})
     if seen_batches != set(by_batch):
         raise JournalError("collection batch is missing its committed receipt")
+    _verify_migration_prefix(conn, scope, migration, sources=sources, operations=operations,
+                             batches=batches, envelopes=envelopes, envelope_contexts=envelope_contexts,
+                             objects=objects, attempts=attempts, attempt_contexts=attempt_contexts)
     events = project_events(objects)
     findings = sorted(analyse(events), key=lambda item: item["finding_id"])
     expected = _state(scope, sources, batches, envelopes, attempts, events, findings,

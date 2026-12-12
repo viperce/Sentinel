@@ -1,5 +1,9 @@
 # Next steps — read before continuing
 
+## In-progress 0.0.8 migration-prefix checkpoint
+
+The 0.0.7 starting head `24235ae86616bdb3581f8b138ead3c5b236e06b0` was clean and reverified: 539 tests passed in 22.379 seconds. A pinned old-code experiment reproduced three accepted archive/current inconsistencies after dependent hashes were repaired. The candidate now reconstructs and compares the original prefix within the same selected-scope transaction; 31 new independent regressions and the existing migration/lifecycle/timestamp suites pass. The captured 0.0.8 integrated run now passes 570 tests in 29.214 seconds. Installed-package validation passes 64 checks across 72 commands and the pinned historical oracle passes four reference plus 28 current checks. The larger preservation/performance comparison and final documentation remain in progress. See the latest PROGRESS section and dated prefix records. The completed 0.0.7 handoff below remains historical until this session replaces it with final 0.0.8 results and the exact next prompt.
+
 ## Current verified development state
 
 Version **0.0.7**, developed on **12 December 2026**. The current GitHub head is the authority; inspect it before continuing and preserve local/user changes. The owner authorises independent research, local implementation, synthetic tests and incremental saves to this private repository. Production connections, live data collection, public release and costs require approval.
