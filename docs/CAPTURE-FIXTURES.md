@@ -191,3 +191,9 @@ The four CLI examples for C1, C2, C3 and C4 were also executed from this checkou
 ## Next real evidence boundary
 
 Preserve the source plan's actual capture requirements: reviewed source and engine versions, effective query/rule/configuration fingerprints, original native records, available manager archives and alerts, agent/manager metadata, bookmark state and explicit operator generation decisions. A future raw-to-measurement conversion must retain its provenance and explain skipped, rejected and unavailable records. Current fixtures supply no evidence that a real restart or restore is lossless. Complete the existing isolated-lab gates before measuring C1–C3 on an actual endpoint; keep the later cases unexecuted until their own evidence exists.
+
+## Implemented synthetic ledger bridge
+
+Version 0.0.7 adds [a separate bounded bridge](LEDGER-CAPTURE.md) from one verified synthetic Wazuh schema-2 collection snapshot. It creates only the Sentinel-stage measurements and retains original envelopes, first-commit context and every selected-source failed/rejected/retry attempt in a strict sidecar. The existing capture schema and assessor stay unchanged. Missing stages/phases and all real coverage remain unknown; origin generations and phase plans stay explicit operator assertions.
+
+`capture verify-bundle` subsequently checks the completion inventory and internal provenance/measurement/assessment consistency without reopening a ledger. Native/archive/alert raw conversion, arbitrary exported-ledger JSON verification and real upstream experiments remain pending. The bridge's restored synthetic SQLite demonstration does not count as execution of C4–C10.

@@ -48,7 +48,7 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
     with output.open("x", encoding="utf-8") as destination:
         record = {"schema_version": 1, "validation_date": None if validation_date is None else validation_date.isoformat(), "status": "running",
                   "completed": False,
-                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp and capture validation",
+                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp, capture and ledger-bridge validation",
                   "evaluation_clock": CLOCK, "commands": [], "checks": {}, "failures": [],
                   "environment": {"python": sys.version, "platform": platform.platform()},
                   "limitations": ["Only the available host Python was exercised; Python 3.11 remains untested.",
@@ -58,7 +58,9 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
                                   "Synthetic local fixtures do not establish live collection coverage or detector accuracy.",
                                   "Reports were generated and checked for expected audit sections; no browser rendering was performed.",
                                   "Python socket audit hooks are validation instrumentation, not an operating-system security boundary.",
-                                  "The package exposes python -m sentinel; no console-script entry point is configured."]}
+                                  "The package exposes python -m sentinel; no console-script entry point is configured.",
+                                  "Bridge declarations are explicit synthetic assertions; completion hashes and sidecar checks do not authenticate a source.",
+                                  "Bundle marker publication was exercised on this host filesystem, not Windows, network storage or power-loss recovery."]}
         frozen = {}
         frozen_fixtures = {}
         temporary = None
@@ -511,6 +513,229 @@ print(json.dumps({'collection':journal.snapshot(Path(sys.argv[1]),sys.argv[3],no
                 record["capture_smoke"] = {"C1": c1, "C3": c3, "C4": c4,
                     "assessment_file": fingerprint(saved_assessment),
                     "negative_manifest": {"base_case": "C1", "changed_field": "stages.native.artifact.sha256", "replacement": "0" * 64}}
+
+                # Extend the existing synthetic Wazuh spelling ledger through
+                # installed APIs, then exercise the public bridge CLI. The
+                # explicit request binds its synthetic declaration to the
+                # logical verified snapshot, not an arbitrary JSON label.
+                bridge_clock = "2026-12-12T08:05:00Z"
+                bridge_configuration_b = deepcopy(time_configuration)
+                bridge_configuration_b["collection"]["stale_after_seconds"] = 1200
+                bridge_config_b = json_file("bridge-configuration-b.json", bridge_configuration_b)
+                bridge_new_row = deepcopy(time_rows[0])
+                bridge_new_row["id"] = "synthetic-bridge-new-original"
+                bridge_new_row["timestamp"] = "2026-12-12T08:02:01+0000"
+                bridge_new_row["data"]["win"]["system"]["eventRecordID"] = "502"
+                bridge_new_row["data"]["win"]["system"]["systemTime"] = "2026-12-12T08:02:00.0000000Z"
+                bridge_new_input = json_file("bridge-new-original.jsonl", bridge_new_row)
+                bridge_schema1 = work / "bridge-schema1-wazuh.sqlite"
+                bridge_history = python_json("prepare installed synthetic Wazuh bridge history", '''
+import json,sys
+from pathlib import Path
+from sentinel import journal,journal_v1
+from sentinel.collection import load_config
+from sentinel.replay import parse_timestamp
+database=Path(sys.argv[1]); a=load_config(Path(sys.argv[2])); b=load_config(Path(sys.argv[3]))
+original,padded,rejected,new=(Path(value) for value in sys.argv[4:8])
+scope,source,clock=sys.argv[8:11]
+schema1,seven=(Path(value) for value in sys.argv[11:13])
+def at(second): return parse_timestamp('2026-12-12T08:04:%02dZ' % second)
+operations=[]
+operations.append(journal.collect(database,a,rejected,now=at(5)))
+operations.append(journal.collect(database,a,database.parent/'deliberately-absent-bridge-input.jsonl',now=at(6)))
+operations.append(journal.collect(database,a,original,now=at(7)))
+operations.append(journal.configure(database,b,expected_revision=1,reason='Synthetic installed bridge policy B',now=at(8)))
+operations.append(journal.collect(database,b,padded,now=at(9)))
+operations.append(journal.collect(database,b,padded,now=at(10)))
+operations.append(journal.retire(database,scope,source,expected_revision=2,reason='Synthetic installed bridge retirement',now=at(11)))
+operations.append(journal.reactivate(database,scope,source,expected_revision=3,reason='Synthetic installed bridge reactivation',now=at(12)))
+operations.append(journal.configure(database,a,expected_revision=4,reason='Synthetic installed bridge policy A again',now=at(13)))
+operations.append(journal.collect(database,a,original,now=at(14)))
+operations.append(journal.collect(database,a,new,now=at(15)))
+# An internal old-format fixture exercises refusal by this installed package.
+# It is not an independently pinned historical-code compatibility oracle.
+journal_v1.collect(schema1,a,seven,now=at(0))
+old=journal_v1.snapshot(schema1,scope,now=parse_timestamp(clock))
+print(json.dumps({'operations':operations,'snapshot':journal.snapshot(database,scope,now=parse_timestamp(clock)),
+                  'schema1_reference':{key:old[key] for key in ('state_sha256','evaluation_id')}}))
+''', str(time_database), str(time_config), str(bridge_config_b), str(time_input), str(padded_input),
+                    str(rejected), str(bridge_new_input), time_scope, time_source, bridge_clock,
+                    str(bridge_schema1), str(seven_input))
+                bridge_view = bridge_history["snapshot"]
+                check("installed_bridge_fixture_has_expected_retained_history",
+                      len(bridge_view["envelopes"]) == 6 and len(bridge_view["events"]) == 2
+                      and len(bridge_view["batches"]) == 3 and len(bridge_view["attempts"]) == 8
+                      and len(bridge_view["configuration_versions"]) == 3 and len(bridge_view["lifecycle_events"]) == 5
+                      and [entry["receipt"]["outcome"] for entry in bridge_view["attempts"]]
+                          == ["imported", "rejected", "failed", "imported", "imported", "imported", "imported", "imported"])
+                bridge_request = {
+                    "schema_version": 1, "case_id": "C3",
+                    "description": "Synthetic installed bridge fixture with explicit phases and retained failed attempts",
+                    "scope": time_scope, "source": time_source,
+                    "window": {"start": "2026-12-12T08:00:00Z", "end": "2026-12-12T08:03:00Z"},
+                    "synthetic": {"statement": "synthetic_fixture_only", "declared_by": "package-validation",
+                                  "reason": "Only generated package-test records; no real endpoint or source"},
+                    "origins": [{"namespace": "time-lab.security", "generation": "synthetic-generation-1",
+                                 "reviewed_by": "package-validation",
+                                 "reason": "Explicit fictional stream retained across administrative policy changes"}],
+                    "phase_plan": {"segments": {"before": "present", "during": "missing", "after": "present"},
+                                   "assignments": [{"attempt_sequence": sequence, "segment":
+                                                  "before" if sequence == 1 else "during" if sequence in (2, 3) else "after"}
+                                                 for sequence in range(1, 9)],
+                                   "reason": "Explicit synthetic attempt phases; no restart or generation inferred"},
+                    "snapshot_at": bridge_clock, "expected_state_sha256": bridge_view["state_sha256"],
+                    "expected_evaluation_id": bridge_view["evaluation_id"],
+                }
+                bridge_request_path = json_file("bridge-request.json", bridge_request)
+                source_before_bridge = time_database.read_bytes()
+                bridge_inputs = {path.name: fingerprint(path.read_bytes()) for path in
+                                 (time_config, bridge_config_b, time_input, padded_input, bridge_new_input,
+                                  rejected, bridge_request_path)}
+
+                def from_ledger(label: str, output_path: Path, *, db: Path = time_database,
+                                request_path: Path = bridge_request_path, expected: int = 0) -> dict:
+                    value = command(label, [str(python), "-I", "-m", "sentinel", "capture", "from-ledger",
+                                    "--database", str(db), "--request", str(request_path), "--output", str(output_path)],
+                                    work, expected=expected, runtime=True)
+                    return json.loads(value) if value else {}
+
+                bridge_output = work / "bridge-bundle"
+                bridge_publication = from_ledger("derive installed capture bundle from verified synthetic ledger", bridge_output)
+                member_bytes = {name: (bridge_output / name).read_bytes() for name in
+                                ("manifest.json", "measurements.jsonl", "provenance.json", "assessment.json")}
+                completion_bytes = (bridge_output / "completion.json").read_bytes()
+                completion = json.loads(completion_bytes)
+                check("installed_bridge_publishes_exact_completed_byte_inventory",
+                      bridge_publication["status"] == "published"
+                      and bridge_publication["completion_sha256"] == fingerprint(completion_bytes)["sha256"]
+                      and completion["schema_version"] == 1 and completion["status"] == "complete"
+                      and completion["byte_inventory_only"] is True
+                      and completion["members"] == {name: fingerprint(data) for name, data in member_bytes.items()}
+                      and completion["total_member_bytes"] == sum(map(len, member_bytes.values()))
+                      and bridge_publication["members"] == completion["members"])
+                bundle_verification = json.loads(command("verify installed completed bridge bundle consistency",
+                    [str(python), "-I", "-m", "sentinel", "capture", "verify-bundle",
+                     "--bundle", str(bridge_output)], work, runtime=True))
+                check("installed_completed_bundle_reader_checks_consistency_without_reverifying_ledger",
+                      bundle_verification["status"] == "bundle_consistent"
+                      and bundle_verification["verification"] == "internal_consistency"
+                      and bundle_verification["ledger_reverified"] is False
+                      and bundle_verification["coverage"] == "unknown"
+                      and bundle_verification["real_capture_executed"] is False
+                      and bundle_verification["completion_sha256"] == fingerprint(completion_bytes)["sha256"]
+                      and bundle_verification["state_sha256"] == bridge_view["state_sha256"]
+                      and bundle_verification["evaluation_id"] == bridge_view["evaluation_id"]
+                      and (bundle_verification["measurements"], bundle_verification["retained_attempts"]) == (6, 8))
+                provenance = json.loads(member_bytes["provenance.json"])
+                measurements = [json.loads(line) for line in member_bytes["measurements.jsonl"].splitlines()]
+                manifest = json.loads(member_bytes["manifest.json"])
+                assessment = json.loads(member_bytes["assessment.json"])
+                mappings = provenance["measurements"]
+                check("installed_bridge_uses_first_committing_attempt_not_latest_retry",
+                      len(measurements) == 6
+                      and [item["first_commit"]["attempt_sequence"] for item in mappings] == [1, 1, 1, 5, 5, 8]
+                      and [item["first_commit"]["configuration_version"] for item in mappings] == [1, 1, 1, 2, 2, 3]
+                      and [item["first_commit"]["lifecycle_revision"] for item in mappings] == [1, 1, 1, 2, 2, 5]
+                      and [item["local_attempt_at"] for item in measurements] ==
+                          ["2026-12-12T08:04:00+00:00"] * 3 + ["2026-12-12T08:04:09+00:00"] * 2
+                          + ["2026-12-12T08:04:15+00:00"]
+                      and [item["segment"] for item in measurements] == ["before"] * 3 + ["after"] * 3)
+                retained_by_line = {(context["batch_id"], context["line"]): envelope
+                                    for context, envelope in zip(bridge_view["envelope_contexts"], bridge_view["envelopes"])}
+                check("installed_bridge_retains_original_ticks_identities_and_raw_references",
+                      [item["submicrosecond_tick"] for item in measurements] == [7, 7, 7, 7, 7, 0]
+                      and [item["origin"]["native_id"] for item in measurements] == ["501"] * 5 + ["502"]
+                      and all(item["envelope"] == retained_by_line[(item["envelope_context"]["batch_id"],
+                                                                  item["envelope_context"]["line"])]
+                              and item["envelope"]["raw_reference"]["input_sha256"]
+                                  in {fingerprint(path.read_bytes())["sha256"] for path in (time_input, padded_input, bridge_new_input)}
+                              for item in mappings)
+                      and provenance["snapshot"]["state_sha256"] == bridge_view["state_sha256"]
+                      and provenance["snapshot"]["evaluation_id"] == bridge_view["evaluation_id"])
+                check("installed_bridge_preserves_all_failures_retries_and_configuration_history",
+                      provenance["source_history"]["attempts"] == bridge_view["attempts"]
+                      and provenance["source_history"]["attempt_contexts"] == bridge_view["attempt_contexts"]
+                      and provenance["source_history"]["configuration_versions"] == bridge_view["configuration_versions"]
+                      and provenance["source_history"]["lifecycle_events"] == bridge_view["lifecycle_events"]
+                      and provenance["accounting_scope"] == "all_retained_selected_source_attempts"
+                      and {name: provenance["accounting"][name] for name in
+                           ("attempts_total", "imported_attempts", "rejected_attempts", "failed_attempts",
+                            "retry_attempts", "committed_batches", "selected_measurements", "selected_originals")} ==
+                          {"attempts_total": 8, "imported_attempts": 6, "rejected_attempts": 1, "failed_attempts": 1,
+                           "retry_attempts": 4, "committed_batches": 3, "selected_measurements": 6, "selected_originals": 2})
+                check("installed_bridge_keeps_missing_stages_phases_and_coverage_unknown",
+                      bridge_publication["coverage"] == provenance["coverage"] == assessment["coverage"] == "unknown"
+                      and all(value is False for value in (bridge_publication["real_capture_executed"],
+                                                          provenance["real_capture_executed"], assessment["real_capture_executed"]))
+                      and manifest["stages"]["sentinel"]["segments"]["during"] == "missing"
+                      and len(assessment["comparisons"]) == 16
+                      and all(row["status"] == "unknown" and row["causal_classification"] == "unknown"
+                              for row in assessment["comparisons"])
+                      and all(assessment["stages"][name]["records"] is None and manifest["stages"][name]["artifact"] is None
+                              for name in ("native", "archive", "alerts")))
+                sidecar_result = python_json("validate installed bridge sidecar against exact generated members", '''
+import json,sys
+from pathlib import Path
+from sentinel.bridge_contract import validate_provenance
+directory=Path(sys.argv[1])
+value=validate_provenance((directory/'provenance.json').read_bytes(),
+                         manifest_bytes=(directory/'manifest.json').read_bytes(),
+                         measurements=(directory/'measurements.jsonl').read_bytes(),
+                         assessment_bytes=(directory/'assessment.json').read_bytes())
+print(json.dumps({'schema_version':value['schema_version'],'bridge_version':value['bridge_version'],
+                  'request_sha256':value['request_sha256'],'accounting':value['accounting'],
+                  'scope':'internal_consistency_only_not_source_authentication'}))
+''', str(bridge_output))
+                check("installed_bridge_strict_sidecar_validator_reproduces_accounting",
+                      sidecar_result["schema_version"] == provenance["schema_version"] == 1
+                      and sidecar_result["bridge_version"] == provenance["bridge_version"]
+                      and sidecar_result["request_sha256"] == provenance["request_sha256"]
+                      and sidecar_result["accounting"] == provenance["accounting"])
+                reassessed = json.loads(command("reassess installed generated Sentinel measurement artifact",
+                    [str(python), "-I", "-m", "sentinel", "capture", "assess",
+                     "--manifest", str(bridge_output / "manifest.json"), "--artifacts", str(bridge_output)],
+                    work, runtime=True))
+                reassessed.pop("manifest_file_sha256")
+                check("installed_bridge_generated_artifact_reassesses_identically", reassessed == assessment)
+                wrong_request = json_file("bridge-wrong-state-request.json",
+                                          {**bridge_request, "expected_state_sha256": "0" * 64})
+                wrong_output = work / "bridge-wrong-state-output"
+                from_ledger("refuse installed bridge declaration for another snapshot", wrong_output,
+                            request_path=wrong_request, expected=2)
+                check("installed_bridge_wrong_snapshot_binding_creates_no_output", not wrong_output.exists())
+                untrusted_export = json_file("bridge-untrusted-export.json", bridge_view)
+                schema1_request = {**bridge_request, "phase_plan": None,
+                                   "expected_state_sha256": bridge_history["schema1_reference"]["state_sha256"],
+                                   "expected_evaluation_id": bridge_history["schema1_reference"]["evaluation_id"]}
+                schema1_request_path = json_file("bridge-schema1-request.json", schema1_request)
+                refused_inputs = [("schema1", bridge_schema1, schema1_request_path),
+                                  ("legacy-v2", time_legacy_database, bridge_request_path),
+                                  ("export-json", untrusted_export, bridge_request_path)]
+                refused_fingerprints = {name: fingerprint(path.read_bytes()) for name, path, _ in refused_inputs}
+                for name, path, request_path in refused_inputs:
+                    from_ledger("refuse installed bridge " + name + " input", work / ("bridge-refused-" + name),
+                                db=path, request_path=request_path, expected=2)
+                check("installed_bridge_refuses_legacy_databases_and_arbitrary_export_json",
+                      all(not (work / ("bridge-refused-" + name)).exists()
+                          and fingerprint(path.read_bytes()) == refused_fingerprints[name]
+                          for name, path, _ in refused_inputs))
+                completed_bytes = {**member_bytes, "completion.json": completion_bytes}
+                from_ledger("refuse installed bridge completed output overwrite", bridge_output, expected=2)
+                check("installed_bridge_preserves_completed_output_source_database_and_inputs",
+                      all((bridge_output / name).read_bytes() == data for name, data in completed_bytes.items())
+                      and time_database.read_bytes() == source_before_bridge
+                      and all(fingerprint((work / name).read_bytes()) == item for name, item in bridge_inputs.items()))
+                record["bridge_smoke"] = {
+                    "configuration_b": bridge_configuration_b, "new_original": bridge_new_row,
+                    "evaluation_clock": bridge_clock, "fixture_operation_results": bridge_history["operations"],
+                    "source_database_before_and_after": fingerprint(source_before_bridge), "input_fingerprints": bridge_inputs,
+                    "request": bridge_request, "publication": bridge_publication, "completion": completion,
+                    "bundle_verification": bundle_verification,
+                    "manifest": manifest, "measurements": measurements, "provenance": provenance, "assessment": assessment,
+                    "sidecar_validation": sidecar_result,
+                    "negative_expected_state": "0" * 64, "negative_schema1_request": schema1_request,
+                    "refused_input_fingerprints": refused_fingerprints,
+                }
             record["completed"] = True
         except Exception as exc:
             record["failures"].append({"type": type(exc).__name__, "message": str(exc)})

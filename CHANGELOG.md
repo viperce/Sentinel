@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.7 — 2026-12-12
+
+- Derive bounded Sentinel-stage measurements from one verified schema-2 synthetic Wazuh ledger snapshot, pinned to its whole-scope state/evaluation fingerprints. Preserve original identities, seventh ticks, raw references and historical configuration/lifecycle context.
+- Bind measurements to each batch's first successful committing attempt, even when that commit is a semantic retry. Keep every retained selected-source failed, rejected and retry receipt in a strict versioned provenance/accounting sidecar, including history outside the source-event window.
+- Require explicit synthetic/origin declarations and complete attempt-sequence phase plans. Keep missing upstream stages/phases and real coverage unknown; refuse unsupported history, arbitrary JSON exports and exceeded bounds without truncation.
+- Publish new bounded bundles with exclusive member files and a last-published completion marker. Correct the fault-injected link-then-error cleanup case so completed output survives errors/interrupts.
+- Add a read-only completed-bundle verifier for byte inventory and semantic provenance consistency. Explicitly distinguish internal consistency from reopening a ledger or authenticating a source.
+- Add 138 regressions for 539 total passing tests, a 19-check/28-command bridge demonstration, independently pinned historical compatibility checks and a 56-check/59-command installed-package run. Preserve exact results, failed experiments and source fingerprints.
+- Record the next offline migration-prefix consistency design without claiming it is already implemented. Keep existing legacy timestamp/ledger/capture schemas and identity contracts intact.
+
+This remains a private offline prototype. Synthetic ledger conversion and restored local SQLite evidence do not establish real Wazuh capture, reset/restore behavior, source authentication or production detection quality.
+
 ## 0.0.6 — 2026-12-12
 
 - Accept equivalent eight/nine-digit zero-padded Windows source times in collection imports. Preserve old event identities, the seventh fractional tick and exact raw file/line hashes; keep unsupported finer precision refused.

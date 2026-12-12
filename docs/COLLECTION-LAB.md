@@ -179,3 +179,9 @@ The [six-scenario comparison](validation/provenance-2026-12-12.json), generated 
 Three legitimate password mistakes still trigger a review finding, and a stolen password that succeeds immediately still escapes this rule. Those limitations remain in the experiment rather than being removed from the corpus. The results are a bounded integration check, not a production precision/recall estimate or a comparison with Wazuh, SIEMonster or another product.
 
 Focused regressions are in [test_envelope.py](../tests/test_envelope.py), [test_collection.py](../tests/test_collection.py), [test_journal.py](../tests/test_journal.py) and [test_health.py](../tests/test_health.py). Current integration results and outstanding live-lab gates belong in [TEST-RESULTS.md](TEST-RESULTS.md) and [NEXT-STEPS.md](NEXT-STEPS.md).
+
+## Bounded synthetic capture derivation
+
+Version 0.0.7 can derive a bounded Sentinel measurement sample from one verified synthetic Wazuh schema-2 snapshot. [The ledger bridge](LEDGER-CAPTURE.md) preserves original identities, seventh ticks, raw references, historical configuration/lifecycle bindings and the first successful batch commit. Its sidecar retains all selected-source attempts, including rejected/failed/retry history outside the event window. It changes no existing ledger or identity schema and performs no automatic migration.
+
+The request explicitly declares synthetic provenance and reviewed generations, and pins the whole-scope state/evaluation fingerprints. Only the selected source's sample is emitted; unknown upstream stages remain unknown. Arbitrary exported JSON cannot substitute for database verification. Completed bundles have a separate read-only internal-consistency verifier; it does not authenticate a source or revalidate the original ledger. Bounds, refusal/publication behavior and exact validation records are in the bridge guide.

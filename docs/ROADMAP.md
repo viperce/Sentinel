@@ -2,7 +2,7 @@
 
 ## Checkpoint — 12 December 2026
 
-M0 is complete for the recovered prototype and private repository. M0.5 has primary-source reviews, targeted source inspection and bounded synthetic experiments; comparative live benchmarks remain unrun. Parts of M2/M3 now include Wazuh-shaped file mapping, configured original-observation provenance, durable failed-import accounting, versioned source configuration, explicit retirement/reactivation, source freshness, verified evidence reports and backup recovery. The 0.0.5 collection format supports an explicit validated copy upgrade from collection schema 1 while retaining every earlier record. Version 0.0.6 adds collection-only padded Windows timestamp compatibility and a bounded synthetic capture comparison contract, with all real coverage still unknown. Local package verification is documented with its exact version in [TEST-RESULTS.md](TEST-RESULTS.md). M1 (real Wazuh lab), live integrations, VM appliance and production gates are not complete. Current execution order is in [NEXT-STEPS.md](NEXT-STEPS.md).
+M0 is complete for the recovered prototype and private repository. M0.5 has primary-source reviews, targeted source inspection and bounded synthetic experiments; comparative live benchmarks remain unrun. Parts of M2/M3 now include Wazuh-shaped file mapping, configured original-observation provenance, durable failed-import accounting, versioned source configuration, explicit retirement/reactivation, source freshness, verified evidence reports and backup recovery. The 0.0.5 collection format supports an explicit validated copy upgrade from collection schema 1 while retaining every earlier record. Version 0.0.6 adds collection-only padded Windows timestamp compatibility and bounded synthetic capture comparisons. Version 0.0.7 adds the verified synthetic ledger-to-capture bridge, historical sidecar, completion-marked publication and read-only bundle verifier; all real coverage remains unknown. Local package verification is documented with its exact version in [TEST-RESULTS.md](TEST-RESULTS.md). M1 (real Wazuh lab), live integrations, VM appliance and production gates are not complete. Current execution order is in [NEXT-STEPS.md](NEXT-STEPS.md).
 
 
 ## M0 — Foundation
@@ -16,7 +16,7 @@ M0 is complete for the recovered prototype and private repository. M0.5 has prim
 - Gate: documented evidence and rationale, no speculative performance claims, explicit alternatives and constraints.
 
 ## M1 — Reproducible Wazuh laboratory
-- Offline preparation: the timestamp correction and synthetic C1–C3 comparison fixtures are implemented; C4–C10 remain unexecuted plans. Bind normalized measurements back to verified source evidence before treating them as capture results. See [the capture contract](CAPTURE-FIXTURES.md).
+- Offline preparation: the timestamp correction, synthetic C1–C3 comparison fixtures and bounded verified synthetic ledger bridge are implemented. C4–C10 remain unexecuted plans. The bridge binds Sentinel-stage measurements back to stored envelopes and first commits; native/archive/alert conversion and actual captures remain pending. See [the capture contract](CAPTURE-FIXTURES.md) and [bridge guide](LEDGER-CAPTURE.md).
 - Verify supported OS, stable upstream versions, checksums and installation documentation.
 - Build a version-pinned reproducible lab deployment and uninstall/restore instructions.
 - Suggested resource envelope: Ubuntu Server 24.04 LTS, 8 vCPU, 16 GiB RAM, 250 GB SSD-backed disk. Subject to capacity review; not for the complete suite.

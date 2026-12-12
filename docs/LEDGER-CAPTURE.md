@@ -39,7 +39,7 @@ The request file is a bounded regular non-symlink file. Its schema is strict: un
 | `window.start`, `window.end` | Positive half-open source-event interval, no longer than one day; aware timestamps with the existing six-digit core profile |
 | `synthetic` | Exact statement `synthetic_fixture_only`, `declared_by` and `reason`; an explicit operator assertion |
 | `origins` | Reviewed namespace/generation entries with reviewer/reason; each must exist in the selected source's historical configuration, and all selected measurements must be covered |
-| `snapshot_at` | Explicit evaluation clock, also recorded as conversion time in the generated manifest |
+| `snapshot_at` | Explicit evaluation clock; used as Sentinel `captured_at` when any Sentinel phase is present, otherwise `captured_at` is null |
 | `expected_state_sha256`, `expected_evaluation_id` | Must equal the actual verified **whole selected scope** snapshot; a declaration prepared for a different state is refused |
 | `phase_plan` | Null for one `whole` sample, or the explicit phased contract below |
 
@@ -109,7 +109,7 @@ Success is `status: bundle_consistent`, `verification: internal_consistency`, `l
 | Combined four-member guard | 20 MiB |
 | Completion marker read | 16 KiB |
 
-Retained attempt/configuration/lifecycle counts also obey the existing ledger limits. Mixed historical adapter types, normalized-v2 sources and collection schema 1 are refused by bridge version 1. An already verified explicit schema-1 copy upgrade can be used separately; the bridge performs no migration. The separate large-sidecar decoder does not change the legacy 1-MiB JSON parser limit or any existing identity/schema constant.
+Retained attempt/configuration/lifecycle counts also obey the existing ledger limits. Mixed historical adapter types, normalized-v2 sources and collection schema 1 are refused by bridge 0.1.0 (request/provenance schema 1). An already verified explicit schema-1 copy upgrade can be used separately; the bridge performs no migration. The separate large-sidecar decoder does not change the legacy 1-MiB JSON parser limit or any existing identity/schema constant.
 
 Publication reserves a new directory, writes exclusive member files, syncs them and publishes `completion.json` last through a no-replacement hard link. On tested POSIX systems, new directories/files use modes 0700/0600. Hard-link capability is required. Directory existence alone is never a completion signal. Before publication, cleanup removes only files still identified as this call's own and never recursively deletes competing content. After publication, sync/staging-cleanup problems preserve the completed result and return warning codes. An observed successful link followed by an error is recovered explicitly; an interrupt preserves the completed files and carries publication metadata.
 
