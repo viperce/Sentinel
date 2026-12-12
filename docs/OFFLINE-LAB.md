@@ -1,5 +1,7 @@
 # Offline integration contract — 0.0.3
 
+This document describes the retained legacy commands and database format. Version 0.0.4 adds a separate [collection/provenance contract](COLLECTION-LAB.md) with durable failure accounting and original-observation identities. The legacy behavior below remains unchanged; the two database formats are not interchangeable.
+
 ## Purpose and status
 
 Prove a small, reproducible event-to-evidence workflow before connecting upstream services. All committed fixtures use fictional assets/accounts and reserved example domains. The Wazuh adapter is based on primary-source field definitions and synthetic representations, not a capture from a running Wazuh installation. Broader source compatibility remains an acceptance gate.

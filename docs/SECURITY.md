@@ -13,4 +13,10 @@
 
 ## Current prototype boundary
 
-See [offline contract](OFFLINE-LAB.md) for exact limits, source authenticity limitations and SQLite integrity checks. Scope is an identity namespace, not an access-control boundary. This single-operator tool has no authentication service, evidence encryption, durable failed-import alerting or live retention policy. Do not expose it as a web service. Hashes are not forensic signatures.
+See the [collection contract](COLLECTION-LAB.md) and [legacy offline contract](OFFLINE-LAB.md) for exact limits and integrity checks. Scope is an identity namespace, not an access-control boundary. Configured origin generations and identities are assertions, not authenticated provenance. Normalized input identities remain explicitly unverified.
+
+The collection ledger durably records bounded import failures when its configuration and storage are valid. A rejected batch supplies no partial evidence. Storage errors, invalid configuration and full ledgers cannot guarantee a receipt; callers must observe the nonzero exit status. There is no external notification service or automatic response.
+
+Canonical identities/timestamps and even rejected-file hashes may be sensitive. The ledger is plaintext; original payloads and the account-name lookup table are omitted, but that does not make all retained information anonymous. Store originals separately if raw-byte verification is required. Do not place live data in Git.
+
+This single-operator tool has no authentication service, multi-user permissions, deployment encryption or live retention policy. Do not expose it as a web service. Hashes detect inconsistent alterations; they are not forensic signatures or protection against an owner who rewrites a database and its hashes. A backup needs semantic verification before it is treated as a recovered evidence set.

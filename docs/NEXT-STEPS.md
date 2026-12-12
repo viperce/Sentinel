@@ -1,68 +1,75 @@
 # Next steps — read before continuing
 
-## Current working state
+## Current verified checkpoint
 
-The repository is a generic project, temporarily private. The owner authorised autonomous research, implementation, local tests and GitHub checkpoints. Continue those activities without asking the same permission again. Public release, paid infrastructure and live operational changes have not been requested. Keep site deployments separate from the potential public core.
+Version **0.0.4**, implemented on 12 December 2026. Implementation commit: `db34537e1aa7c8e652bd1cbbcb246e82b0ceed01`. Read the current remote head because validation and handoff notes follow that commit. The owner authorised autonomous research, implementation, synthetic tests and private GitHub checkpoints. Continue those activities without asking the same permission again. Public release, paid resources and production changes have not been requested.
 
-Version 0.0.3 is an offline integration lab: Wazuh-shaped Windows exports and normalized fixtures -> configured identities -> evidence database -> example findings -> static report/export -> consistent backup. No live upstream component is installed. The current scope boundary is an identity namespace, not user authorisation.
+The project remains a generic offline integration lab. The new `collection` command group implements configured original-observation provenance, cross-collector deduplication, durable bounded attempt accounting, explicit source freshness, static reporting and backup verification. Legacy v2 commands and databases remain supported separately. Neither path is a running collector, complete SIEM or deployable VM.
 
-## Resume checklist
+Read [COLLECTION-LAB.md](COLLECTION-LAB.md) for the exact new contract and [OFFLINE-LAB.md](OFFLINE-LAB.md) for legacy behavior. The collection database has a distinct SQLite application ID. Do not mix the files or change the legacy adapter/rule version constants casually; their values are part of existing evidence verification.
 
-1. Read `AGENTS.md`, `README.md`, `docs/PROGRESS.md` and `docs/TEST-RESULTS.md` at the current remote head. Inspect repository/branch state before editing and preserve later user changes.
-2. Run `python3 scripts/check_project.py` and `python3 -m unittest discover -s tests -v`.
-3. Read `docs/validation/INDEPENDENT-REVIEW-2026-12-11.md` and the false positives/misses in `docs/validation/benchmark-2026-12-11.json`. Do not rediscover already documented limitations or describe rule conformance as real-world accuracy.
-4. Select one bounded work item below, keep a reproducible fixture and acceptance result, and checkpoint code and notes in GitHub. Recheck upstream versions when returning after time has passed.
+## Resume procedure
 
-## Ordered engineering work
+1. Read `AGENTS.md`, current `README.md`, `docs/PROGRESS.md`, this file and `docs/TEST-RESULTS.md`. Inspect remote head, local Git and any user changes before editing.
+2. Run `python3 scripts/check_project.py` and `python3 -m unittest discover -s tests -v`. The saved checkpoint has **237 tests**, zero failures/errors/skips, on Python 3.12.16.
+3. Read [the independent review](validation/DESIGN-REVIEW-2026-12-12.md), [provenance experiment](validation/provenance-2026-12-12.json), and [package validation](validation/PACKAGE-BUILD-2026-12-12.md). Preserve the experiment's remaining false positive and miss; do not describe conformance as field detection accuracy.
+4. For a full local demonstration, run `python3 scripts/demo_collection.py --directory local-data/NEW-NAME`. It intentionally records one rejection. Existing output directories are refused. Expected results are in [the saved command/acceptance record](validation/collection-demo-2026-12-12.json).
+5. Choose a bounded engineering item below, add evidence for the material risk, update notes and checkpoint in GitHub. Avoid repeating expensive validation unless code changes or a concrete concern justify it.
 
-### 1. Extend the event/provenance contract before adding many adapters
+## Prioritised engineering work
 
-Preserve the stable v2 fixture reader while designing a versioned richer envelope. Include upstream event/rule identity, source and receipt timestamps, logon type, raw evidence references, parse status, completeness and identity-resolution confidence. Do not claim OCSF compatibility until mappings validate against an exact pinned OCSF release. Retain operational metrics in their own suitable schema.
+### 1. Define source lifecycle before adding live collection
 
-Resolve the known duplicate-observation problem across source instances: one underlying failed login forwarded by three configured collectors currently becomes three observations. Require a trusted, explicit original-observation namespace; do not deduplicate by matching text or collapse different customers' identities. Add tests for forwarding copies, record-number reuse, log reset and independent coincident events.
+Current source configuration is immutable. A policy/mapping/generation change requires a new source ID; the old expected source remains visible. This deliberate compatibility boundary needs an explicit lifecycle design before live adoption.
 
-### 2. Add collection health and durable failure accounting
+- Define versioned source configurations and an explicit retire/reactivate operation, preserving all earlier origin bindings and receipts. Retiring a source must not imply its historical coverage was complete or erase a failure.
+- Keep collector identity distinct from the configured endpoint/log namespace and generation. Log resets remain a deployment assertion; investigate documented upstream reset/bookmark evidence before proposing automatic inference.
+- Define a safe, explicit transfer/reimport path from the legacy database. Missing historical receipt/provenance fields must stay unknown. Never fabricate a trusted namespace or silently rewrite old observations.
+- Retain tests for configuration-fingerprint changes, generation reuse, coincident independent streams, cross-scope separation, failure recovery and rollback. Design a supported schema upgrade only after the compatibility policy is clear.
 
-Use an injected clock to test source freshness, missing heartbeats, parser error rates, stale data, retries and clock skew. Persist bounded summaries of rejected imports without retaining raw secrets. Keep current-state health separate from security findings and from unsupported-source coverage. Unknown or stale inputs must not produce a healthy status.
+### 2. Improve evidence quality using a real isolated Wazuh baseline
 
-### 3. Establish the first real Wazuh lab baseline
+Follow [WAZUH-LAB.md](lab/WAZUH-LAB.md) and [ACCEPTANCE.md](lab/ACCEPTANCE.md). Resolve container image digests and certificate-tool inputs; source pins alone do not make a candidate deployable. Refresh upstream releases and advisories before a new deployment session. All upstream profiles remain `not_deployable`.
 
-Follow `docs/lab/WAZUH-LAB.md` and `docs/lab/ACCEPTANCE.md`. Resolve container image digests and certificate-tool inputs; retain exact tags/commits and compare provenance. All upstream profiles currently say `not_deployable`. Do not promote them merely because source metadata exists.
+Use one laboratory endpoint, synthetic observations, restricted management bindings, replaced example secrets, verified TLS and disabled active response. Compare source events with what survives Wazuh filters/thresholds. Check missing receipt/logon metadata, the implemented seven-digit source timestamp limit, collector IDs and record-number behavior. Test restart, failed imports and a complete restore; record actual resources.
 
-In a Docker-capable isolated environment, install upstream Wazuh without modifying its engine. Keep management bindings restricted, replace example secrets, verify TLS and disable active response. Use one laboratory endpoint and synthetic events. Verify which records survive Wazuh's filter/threshold defaults. Test restart, failed import, retention and a complete restore. Record measured resources.
+Docker, Podman, QEMU and a hypervisor were unavailable here. No upstream appliance was started. Code work can continue without the owner provisioning a production VM. When live laboratory work becomes the chosen task, request only its specific missing isolated capacity/access information; never ask for credentials in chat.
 
-Docker and a hypervisor are unavailable in the current execution environment; no appliance was started here. The user does not need to create a production VM for the code/schema work above. When a lab is necessary, ask only for the specific missing capacity/access information; never ask for passwords in chat.
+### 3. Compare detections on equivalent underlying evidence
 
-### 4. Compare detection on equivalent evidence
+Run the same Windows event corpus through Wazuh `wazuh-logtest` and the Sentinel integration path. Measure which records were filtered upstream and what the integration adds. Alert-only exports introduce selection bias and cannot establish full telemetry coverage. Keep benign failed logins, stolen credentials succeeding immediately, password spraying and missing-event cases.
 
-Use the same underlying Windows event corpus for Wazuh `wazuh-logtest` and Sentinel's integration path. Measure upstream detection plus the extra integration's contribution. Alert-only exports introduce selection bias and are not complete raw telemetry. Preserve legitimate failed-logon cases, stolen-password successes and password spraying, rather than choosing cases that flatter the prototype rule.
+The new provenance experiment fixes only the explicitly configured forwarded-copy case. The toy detector still flags ordinary repeated typing mistakes and misses stolen-password first success. Do not tune those cases out of the benchmark or claim superiority to an incumbent.
 
-Evaluate OpenSearch Security Analytics separately on a pinned compatible engine/plugin set. Do not add arbitrary Security Analytics plugins to Wazuh's packaged indexer. Record unsupported Sigma features and identity/time mapping differences.
+Evaluate OpenSearch Security Analytics on its own pinned compatible engine/plugin set. Do not install arbitrary plugins into Wazuh's packaged indexer. Record unsupported rule features and mapping differences. No OCSF or Sigma conformance is implemented yet; validate against exact pinned versions before claiming it.
 
-### 5. Add one infrastructure adapter
+### 4. Add one infrastructure adapter with lifecycle fixtures
 
-Start with recorded **LibreNMS API v0** response fixtures tied to a chosen stable version. Include pagination, explicit IDs, alert transitions/recovery, poller freshness and partial response handling. Zabbix remains an alternative baseline, with its problem/event lifecycle tested separately. An absent item in a partial API response must not be marked resolved.
+Start with recorded **LibreNMS API v0** response fixtures tied to a chosen stable release. Define complete versus partial response manifests before deriving recovery. Include pagination, stable source/device/alert IDs, alert transitions and recovery, poller freshness, timeouts and source retirement. Absence in a partial response must not close an incident. Keep metrics in an appropriate schema rather than forcing everything into authentication events.
 
-### 6. Add optional passive network evidence
+Zabbix remains an alternative infrastructure baseline. A separate fixture-level experiment can compare its problem/event lifecycle without installing both monitors or assuming their IDs mean the same thing.
 
-Suricata EVE import is the first candidate. Preserve signature/revision, action, sensor identity and flow context. Test timestamps, large records, duplicates and unsupported types. A VM needs an explicitly configured traffic feed; it does not see an entire network automatically. Add Zeek/Arkime only after measured investigative benefit, loss/volume and retention tests.
+### 5. Add optional passive network evidence after measuring its value
 
-### 7. Move beyond the offline lab deliberately
+Suricata EVE is the first candidate. Preserve signature/revision, action, sensor identity and flow context. Test large records, duplicates, unsupported types, time and source changes. A VM requires an explicitly configured traffic feed; it does not observe the whole network automatically. Add Zeek/Arkime only when measured investigative benefit, volume/loss and retention justify them.
 
-Define streaming checkpoints/watermarks, bounded durable queues, backpressure, end-to-end delivery accounting, schema migrations, identity assurance, access control, encrypted deployment storage and retention before introducing listeners. SQLite batch recomputation is a development model, not the production scaling decision. Reuse existing case management rather than building a second one without a demonstrated need.
+### 6. Address production transport and scale deliberately
 
-## Operational and publication decisions still open
+The current ledger recomputes bounded evidence and permits 1,000 retained attempts per scope. It is not a persistent production queue or retention design. Before listeners, define checkpoints/watermarks, durable queues, retries/backpressure, delivery accounting, fail-safe storage exhaustion and policy-driven retention. Keep source-event time, upstream receipt time, local journal time and evaluation time distinct.
 
-- Final public project name and original-code licence; component, image, feed and rule-content notices; no public release is authorised yet.
-- Production log sources, retention and resource capacity; no production credentials or telemetry requested.
-- Whether/when to run GitHub-hosted CI. A manual-only workflow is defined; it has not been dispatched. Local tests have run on Python 3.12.16; the declared 3.11 floor still needs execution.
-- Proper installable-package build and clean-host test; `pyproject.toml` is metadata, not a validated wheel or appliance.
+Complete source authentication, user authorisation, secret handling, encrypted deployment storage, schema upgrades, disaster recovery and separate organisation deployment repositories before pilot exposure. Reuse existing case-management tooling where it fits; no separate case UI or active response is needed to validate the current integration.
 
-## Avoid repeating these mistakes
+## Remaining validation and owner decisions
 
-- Do not infer an entirely open runtime from an AGPL-labelled top-level repository: UTMStack's engine is non-public.
-- Do not treat Netdata Agent and dashboard licences as identical.
-- Do not use a moving `latest` image tag or assume an image-code rollback reverses database migrations; MISP 3.0 is a concrete case.
-- Do not count copied alert wrappers, equivalent timestamp spellings, null SIDs or matching display names as independent trustworthy evidence.
-- Do not promise a 16-GB VM can run every security package together.
-- Do not present a synthetic throughput observation as a production capacity estimate or a competitor win.
+- **Python 3.11:** declared minimum, not executed here. Python 3.12.16 passed the suite and an installed-package check.
+- **Packaging:** a local wheel/fresh virtual environment passed 19 checks using installed setuptools. Isolated build-dependency resolution, source distribution, clean OS, signing and reproducible-build claims remain untested. No wheel was published or committed.
+- **Report layout:** structure, escaping and anchors are tested. The bundled Chromium and the actual system browser binary were absent in the earlier session. Do not repeat those startup attempts unless availability changes; rendered layout still needs a browser-capable environment.
+- **GitHub CI:** manual-only workflow remains undispatched. Its 3.11/3.12 matrix is a useful future gate, but no hosted runtime/cost was requested for this checkpoint.
+- **Publication:** original-code licence and final public name remain open. No public release or upstream binary redistribution is authorised.
+- **Pilot:** source inventory, retention, resource capacity and change window remain deployment decisions. No production credentials or data are needed for the next offline engineering step.
+
+## Preserve established corrections
+
+Keep [the original platform research](research/PLATFORMS-2026-12-11.md) and [network review](research/NETWORK-2026-12-11.md) as dated evidence. UTMStack's public top-level licence does not expose its whole event engine; Netdata Agent/dashboard licences differ; MISP 3.0 requires migration-aware rollback; moving `latest` tags are not pins; full suites need separate sizing from a small Wazuh baseline. Verify changing facts when returning to those decisions.
+
+Keep source files and failed experiments traceable. Progress can continue independently within a session; these notes are the durable handoff, not a promise of unattended execution after the session ends.

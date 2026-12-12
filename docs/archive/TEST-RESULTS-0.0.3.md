@@ -18,13 +18,13 @@ Environment: Python **3.12.16**, Linux. Runtime code uses the standard library. 
 | Independent review additions | 12 tests included in the final 100; all passed |
 | Manual CI definition | YAML parsed and pins/permissions checked; workflow not dispatched |
 
-Exact commands/results: [test summary](validation/test-summary.json), [unit-test output](validation/unit-tests.txt), [project checks](validation/project-checks.txt), [end-to-end command record](validation/demo-2026-12-11.json). Example report: [offline-report.html](examples/offline-report.html). Historical baseline output: [0.0.2 record](archive/TEST-RESULTS-0.0.2.md).
+Exact commands/results: [test summary](../validation/test-summary.json), [unit-test output](../validation/unit-tests.txt), [project checks](../validation/project-checks.txt), [end-to-end command record](../validation/demo-2026-12-11.json). Example report: [offline-report.html](../examples/offline-report.html). Historical baseline output: [0.0.2 record](TEST-RESULTS-0.0.2.md).
 
 ## Why the added tests matter
 
 The suite exercises direct API callers as well as file readers, invalid/deep/duplicate-key JSON, strict time and identity handling, equivalent source timestamp spellings, Unicode ambiguity, duplicate alert wrappers, conflicts and source mappings. It also injects failures into SQLite writes, checks rollback, corrupts stored evidence/accounting, tests scope separation and late-arriving events, verifies backup recovery, and exercises CLI paths with socket creation prohibited. HTML tests parse the output structure so escaped attack strings cannot be mistaken for actual script nodes.
 
-The tests found defects during development. The fixes and their scope are documented in [core review](validation/CORE-REVIEW-2026-12-11.md) and [independent integration review](validation/INDEPENDENT-REVIEW-2026-12-11.md). This is an internal independent work-stream review, not external certification.
+The tests found defects during development. The fixes and their scope are documented in [core review](../validation/CORE-REVIEW-2026-12-11.md) and [independent integration review](../validation/INDEPENDENT-REVIEW-2026-12-11.md). This is an internal independent work-stream review, not external certification.
 
 ## Synthetic detection experiment
 
@@ -37,7 +37,7 @@ The corpus intentionally includes cases outside the example rule's capabilities.
 | True negative | 4 |
 | False negative | 4 |
 
-All 12 declared rule contracts matched. Precision on these cases is 0.50 and recall 0.333; **these are not real-world accuracy estimates**. Ordinary typing mistakes and a forwarded observation under three source namespaces can trigger the toy rule; stolen credentials succeeding immediately and unsuccessful password spraying can evade it. These are explicit work items, not hidden exclusions. See [benchmark design](../benchmarks/README.md) and [exact result](validation/benchmark-2026-12-11.json).
+All 12 declared rule contracts matched. Precision on these cases is 0.50 and recall 0.333; **these are not real-world accuracy estimates**. Ordinary typing mistakes and a forwarded observation under three source namespaces can trigger the toy rule; stolen credentials succeeding immediately and unsuccessful password spraying can evade it. These are explicit work items, not hidden exclusions. See [benchmark design](../../benchmarks/README.md) and [exact result](../validation/benchmark-2026-12-11.json).
 
 One fixed-seed run of 10,000 events through `analyse()` produced 2,500 expected findings in 0.478761 seconds wall time (0.478769 seconds process CPU time). Process-lifetime peak RSS was 25,427,968 bytes. Timing includes validation, normalization, sorting, deduplication, correlation and finding-ID generation. It excludes input construction, JSON parsing, SQLite, reporting and transport. A single shared-environment observation is not a sustained throughput guarantee, whole-system capacity estimate or comparison with another product.
 

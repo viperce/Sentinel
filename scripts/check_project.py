@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 
 from sentinel import __version__
 from sentinel.adapters import load_batch, load_config
+from sentinel.collection import load_batch as load_collection_batch, load_config as load_collection_config
 from sentinel.replay import load_events, strict_json_loads
 
 SHA1 = re.compile(r"[0-9a-f]{40}\Z")
@@ -104,6 +105,14 @@ def check_fixtures() -> None:
         require(not batch.rejections and bool(batch.events), f"fixture/config pairing failed: {fixture}")
         print(f"{fixture}: {len(batch.events)} unique events, "
               f"{batch.counts['duplicates']} duplicates, {batch.counts['skipped']} explicit skips.")
+    for name, configuration in (("wazuh", "wazuh"), ("forwarder", "forwarder"), ("health", "health"), ("rejected", "wazuh")):
+        config = load_collection_config(ROOT / "examples" / f"collection-{configuration}.json")
+        batch = load_collection_batch(ROOT / "fixtures/collection" / f"{name}.jsonl", config)
+        require(batch.counts["rejected"] == (1 if name == "rejected" else 0),
+                f"collection fixture rejection contract failed: {name}")
+        print(f"collection/{name}.jsonl: {batch.counts['unique']} original observations, "
+              f"{batch.counts['accepted']} parsed occurrences, {batch.counts['rejected']} rejected.")
+    load_collection_config(ROOT / "examples/collection-expected.json")
 
 
 def main() -> int:
