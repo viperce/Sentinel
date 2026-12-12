@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.5 — 2026-12-12
+
+- Retain append-only source configuration versions and lifecycle operation revisions. Add explicit configure, retire, reactivate and source-history inspection commands with expected-revision checks and reasons.
+- Preserve historical findings, original-stream bindings, failures and attempt receipts. Bind each import to the configuration/revision that applied at its committed sequence, even when clocks tie or regress.
+- Remove retired sources from active obligation counts while retaining their history. Reconfiguration/reactivation requires genuinely new original evidence; returning to an older policy or retrying old files cannot manufacture freshness or clear an unresolved failure.
+- Keep collection schema 1 readable with its frozen verifier. Add explicit, bounded copy migration to schema 2, exact historical row preservation, archived old state, unknown registration timestamps and staged no-replacement publication. The separate top-level v2 evidence format remains unchanged and is not a migration source.
+- Show historical configuration versions, operation audit and per-delivery version context in self-contained reports. Preserve previous evidence links and escape actor/reason text.
+- Add 94 focused and independent lifecycle/migration regressions for 331 total passing tests, a 19-check lifecycle/migration demonstration, compatibility evidence and reproducible package validation.
+- Record the next upstream compatibility gaps and capture matrix without claiming live Wazuh interoperability or complete telemetry coverage.
+
+This remains a private offline prototype. The unchanged example detector still has its documented false positive and miss; source lifecycle work does not establish production detection quality.
+
 ## 0.0.4 — 2026-12-12
 
 - Add an opt-in v3 observation envelope and collection ledger without changing the legacy v2 detector, reader or evidence interpretation.

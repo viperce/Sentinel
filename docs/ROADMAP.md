@@ -2,7 +2,7 @@
 
 ## Checkpoint — 12 December 2026
 
-M0 is complete for the recovered prototype and private repository. M0.5 has primary-source reviews, targeted source inspection and two bounded synthetic experiments; comparative live benchmarks remain unrun. Parts of M2/M3 now include Wazuh-shaped file mapping, configured original-observation provenance, durable failed-import accounting, source freshness, verified evidence reports and backup recovery. A local wheel/fresh-venv check also passed. M1 (real Wazuh lab), live integrations, VM appliance and production gates are not complete. Current execution order is in [NEXT-STEPS.md](NEXT-STEPS.md).
+M0 is complete for the recovered prototype and private repository. M0.5 has primary-source reviews, targeted source inspection and bounded synthetic experiments; comparative live benchmarks remain unrun. Parts of M2/M3 now include Wazuh-shaped file mapping, configured original-observation provenance, durable failed-import accounting, versioned source configuration, explicit retirement/reactivation, source freshness, verified evidence reports and backup recovery. The 0.0.5 collection format supports an explicit validated copy upgrade from collection schema 1 while retaining every earlier record. Local package verification is documented with its exact version in [TEST-RESULTS.md](TEST-RESULTS.md). M1 (real Wazuh lab), live integrations, VM appliance and production gates are not complete. Current execution order is in [NEXT-STEPS.md](NEXT-STEPS.md).
 
 
 ## M0 — Foundation

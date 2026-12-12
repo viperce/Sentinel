@@ -1,0 +1,75 @@
+{
+  "baseline_commit": "24a721d17d0174fe2afcb3d3b12605fe82f22496",
+  "date": "2026-12-12",
+  "implementation_checkpoint": "6ebca0e330d185e12d72cc26c0ca9c7b724b9c69",
+  "project_checks": {
+    "command": [
+      "python3",
+      "scripts/check_project.py"
+    ],
+    "exit_code": 0,
+    "output_file": "project-checks-lifecycle-0.0.5-2026-12-12.txt"
+  },
+  "runtime": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "system": "Linux"
+  },
+  "schema_version": 1,
+  "scope": "Local synthetic regression and development checks. No deployment, production connection, hosted CI or accuracy comparison.",
+  "source_sha256": {
+    "pyproject.toml": "96c2807d7f3ac919c88b26c8894e9847df9e5d1f5153a55b859eec87a0faa8ee",
+    "sentinel/__init__.py": "23afec9d6f2adf16aa26ddc46281781f008deb728bad6dcffd527fd303cf81b7",
+    "sentinel/__main__.py": "5215b7caadecde6e5d746b91e35b0ba0ca05c6d409c7cba9930c98fcf05b8ce8",
+    "sentinel/adapters.py": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79",
+    "sentinel/collection.py": "7ca3409193081519face8540943c23ec13019e5f51733e7f6ea9ae56f9608dcd",
+    "sentinel/collection_cli.py": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e",
+    "sentinel/collection_report.py": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361",
+    "sentinel/envelope.py": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912",
+    "sentinel/evidence.py": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec",
+    "sentinel/health.py": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9",
+    "sentinel/journal.py": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9",
+    "sentinel/journal_v1.py": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db",
+    "sentinel/lifecycle.py": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84",
+    "sentinel/migration.py": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc",
+    "sentinel/replay.py": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694",
+    "sentinel/report.py": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a",
+    "tests/collection_support.py": "6ddcfec6981b777eb014fd349074556f1d47b14cebe58f08246edd710832e455",
+    "tests/support.py": "a917af43aa581c6c6babdfcb03904325f90e1683b874741bbef8dc0b1938111f",
+    "tests/test_adapters.py": "f09704bc2f53614c353ac8d3531e468f4cf959e9c3b0595a57dd9241a1c2a0ea",
+    "tests/test_collection.py": "74bcd1437232c887b012f96f0c7d35e32267d8738dfa8325aef03c63d36e1a91",
+    "tests/test_collection_review.py": "512ce17ac724ec932c10fd9184bf4f1fe1a2295dc5ffd92345bae70b604d9142",
+    "tests/test_envelope.py": "a2ffec57abfff2a773ff254c8e7f7e46d4b90cc377fa05ac5e57749b018326b6",
+    "tests/test_evidence.py": "0634f42ece25da82a20e76e48312bbd408ff3fd17bb7d37818fc969207d6d66a",
+    "tests/test_health.py": "7de8a5375c2935664f6ce18b4e1f5edf5b142c46cafab671b58aa8608238a2f5",
+    "tests/test_independent_review.py": "7318698b805be3897a2db46882a1494bde47d1c82950f8c56f13c7e9c389efec",
+    "tests/test_journal.py": "0bf42795ba66a759ef84867185a1a3d4d85e78a80e121b498fc0eb0e909f3be6",
+    "tests/test_lifecycle.py": "101a7a5ceac47bb3fec4722eabb9b1e493084c037ca614a7bf63350c3884af3b",
+    "tests/test_lifecycle_integration.py": "796a14ca6b8bc19c05d725f66af45d1685b7115c2c6d6ab906ea57e585eb9044",
+    "tests/test_lifecycle_review.py": "c3bc5ae08d4736fe5441fb58a1649a50540787695c3d29376e848638c79d22cb",
+    "tests/test_migration.py": "2ddd07150c55d4907d9b3d877ab7ff8b5a361c0d9b80b6bce08e1dce2d376f3f",
+    "tests/test_replay.py": "baf0748758517559b70148f4d990faf06d6ae36a41e12f6ccc6d4fbc4315293e",
+    "tests/test_replay_security.py": "078d7f5797f4afc96b329d8a3528089375c460aaa7085726a59ab1d908a1538f"
+  },
+  "unit_tests": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "output_file": "unit-tests-lifecycle-0.0.5-2026-12-12.txt",
+    "reported_seconds": 2.209,
+    "skips": 0,
+    "tests": 331,
+    "wall_seconds": 2.353354
+  },
+  "version": "0.0.5"
+}

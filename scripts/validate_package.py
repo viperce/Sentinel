@@ -1,0 +1,418 @@
+"""Build and validate a local wheel without downloads or external services.
+
+Uses the already installed setuptools backend and pip. A disposable source copy,
+wheel, virtual environment and synthetic evidence are removed after the check.
+The JSON output must be a new file; it retains command results on failure too.
+This is an installed-package smoke check, not a clean-OS or deployment test.
+"""
+from __future__ import annotations
+
+import argparse
+from copy import deepcopy
+from datetime import date
+from email.parser import BytesParser
+import hashlib
+from importlib import metadata
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import time
+import tomllib
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CLOCK = "2026-12-12T08:04:00Z"
+AUDIT_GUARD = '''import sys
+def _sentinel_package_no_network(event, args):
+    if event.startswith("socket."):
+        raise RuntimeError("network prohibited by package validation")
+sys.addaudithook(_sentinel_package_no_network)
+'''
+HISTORY_FIELDS = ("events", "envelopes", "batches", "attempts", "findings", "evaluation_id")
+
+
+def fingerprint(data: bytes) -> dict:
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def validate(output: Path, *, validation_date: date | None = None) -> dict:
+    output = output.absolute()
+    # Reserve the requested new destination before running any build. Progress
+    # is written through this one handle, never by replacing an existing file.
+    with output.open("x", encoding="utf-8") as destination:
+        record = {"schema_version": 1, "validation_date": None if validation_date is None else validation_date.isoformat(), "status": "running",
+                  "completed": False,
+                  "scope": "offline wheel and isolated installed-package lifecycle validation",
+                  "evaluation_clock": CLOCK, "commands": [], "checks": {}, "failures": [],
+                  "environment": {"python": sys.version, "platform": platform.platform()},
+                  "limitations": ["Only the available host Python was exercised; Python 3.11 remains untested.",
+                                  "The virtual environment shares this host executable and standard library; no clean OS was tested.",
+                                  "Build dependencies were already installed; isolated dependency resolution and source distributions were not tested.",
+                                  "No package was published, signed or retained; reproducible-build identity is not asserted.",
+                                  "Synthetic local fixtures do not establish live collection coverage or detector accuracy.",
+                                  "Reports were generated and checked for expected audit sections; no browser rendering was performed.",
+                                  "Python socket audit hooks are validation instrumentation, not an operating-system security boundary.",
+                                  "The package exposes python -m sentinel; no console-script entry point is configured."]}
+        frozen = {}
+        temporary = None
+
+        def redact(value):
+            if isinstance(value, str):
+                if temporary is not None:
+                    value = value.replace(str(temporary), "<temporary-directory>")
+                return value.replace(str(ROOT), "<repository>")
+            if isinstance(value, list):
+                return [redact(item) for item in value]
+            if isinstance(value, dict):
+                return {key: redact(item) for key, item in value.items()}
+            return value
+
+        def save() -> None:
+            destination.seek(0)
+            json.dump(redact(record), destination, indent=2, sort_keys=True)
+            destination.write("\n")
+            destination.truncate()
+            destination.flush()
+
+        def check(name: str, passed: bool) -> None:
+            record["checks"][name] = bool(passed)
+            save()
+            if not passed:
+                raise ValueError("package acceptance check failed: " + name)
+
+        def command(label: str, argv: list[str], cwd: Path, *, expected: int = 0, runtime: bool = False) -> str:
+            # Keep credentials and inherited Python/pip configuration out of the
+            # child environment. -I must ignore the deliberately hostile path.
+            child_env = {key: os.environ[key] for key in ("PATH", "SYSTEMROOT", "WINDIR", "LD_LIBRARY_PATH",
+                         "DYLD_LIBRARY_PATH", "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL") if key in os.environ}
+            child_env.update({"PYTHONNOUSERSITE": "1", "PIP_CONFIG_FILE": os.devnull,
+                              "PIP_DISABLE_PIP_VERSION_CHECK": "1", "PIP_NO_INDEX": "1"})
+            if runtime:
+                child_env["PYTHONPATH"] = str(ROOT)
+            started = time.monotonic()
+            try:
+                result = subprocess.run(argv, cwd=cwd, env=child_env, text=True, capture_output=True,
+                                        timeout=60, check=False)
+            except subprocess.TimeoutExpired as exc:
+                def partial(value):
+                    return value.decode("utf-8", errors="replace") if isinstance(value, bytes) else value or ""
+                record["commands"].append({"label": label, "argv": argv, "cwd": str(cwd),
+                    "exit_code": None, "expected_exit_code": expected, "timed_out": True,
+                    "elapsed_seconds": round(time.monotonic() - started, 4),
+                    "stdout": partial(exc.stdout), "stderr": partial(exc.stderr),
+                    "checkout_on_ignored_pythonpath": runtime})
+                save()
+                raise RuntimeError("package command exceeded 60 seconds: " + label) from exc
+            record["commands"].append({"label": label, "argv": argv, "cwd": str(cwd),
+                "exit_code": result.returncode, "expected_exit_code": expected,
+                "elapsed_seconds": round(time.monotonic() - started, 4),
+                "stdout": result.stdout, "stderr": result.stderr,
+                "checkout_on_ignored_pythonpath": runtime})
+            save()
+            if result.returncode != expected:
+                raise ValueError("unexpected command exit code: " + label)
+            return result.stdout
+
+        try:
+            save()
+            for name in ("setuptools", "pip", "wheel"):
+                try:
+                    record["environment"][name] = metadata.version(name)
+                except metadata.PackageNotFoundError:
+                    record["environment"][name] = None
+            check("required_build_tools_are_already_installed", all(record["environment"][name] is not None
+                                                                    for name in ("setuptools", "pip")))
+            names = ["pyproject.toml", "README.md", *[str(path.relative_to(ROOT))
+                     for path in sorted((ROOT / "sentinel").rglob("*.py"))]]
+            frozen = {name: (ROOT / name).read_bytes() for name in names}
+            record["sources_at_build"] = {name: fingerprint(data) for name, data in frozen.items()}
+            record["validation_script"] = fingerprint(Path(__file__).read_bytes())
+            project = tomllib.loads(frozen["pyproject.toml"].decode("utf-8"))["project"]
+            record["project_version"] = project["version"]
+            check("project_has_no_declared_runtime_dependencies", project["dependencies"] == [])
+            previous_path = ROOT / "docs/validation/package-build-2026-12-12.json"
+            previous = json.loads(previous_path.read_text(encoding="utf-8"))
+            expected_legacy = previous["sources_at_build"]["sentinel/journal.py"]
+            record["frozen_v1_reference"] = {"record": str(previous_path.relative_to(ROOT)),
+                                            "record_sha256": fingerprint(previous_path.read_bytes())["sha256"],
+                                            "previous_module": "sentinel/journal.py", "fingerprint": expected_legacy}
+            check("frozen_v1_reader_matches_saved_0_0_4_source_bytes",
+                  fingerprint(frozen["sentinel/journal_v1.py"]) == expected_legacy)
+
+            with TemporaryDirectory(prefix="sentinel-package-") as directory:
+                temporary = Path(directory)
+                staged, work, environment = temporary / "source", temporary / "work", temporary / "venv"
+                staged.mkdir()
+                work.mkdir()
+                for name, data in frozen.items():
+                    path = staged / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                host_python = str(Path(sys.executable).resolve())
+                command("build local wheel with installed backend", [host_python, "-I", "-c", AUDIT_GUARD +
+                        "import setuptools.build_meta as backend; print(backend.build_wheel('dist'))"], staged)
+                wheels = sorted((staged / "dist").glob("*.whl"))
+                check("exactly_one_local_wheel_built", len(wheels) == 1)
+                wheel = wheels[0]
+                with ZipFile(wheel) as archive:
+                    members = archive.namelist()
+                    module_names = {name for name in frozen if name.startswith("sentinel/")}
+                    wheel_modules = {name for name in members if name.startswith("sentinel/")}
+                    check("wheel_contains_exact_frozen_package_modules", wheel_modules == module_names)
+                    check("wheel_module_bytes_match_frozen_source", all(archive.read(name) == frozen[name] for name in module_names))
+                    metadata_names = [name for name in members if name.endswith(".dist-info/METADATA")]
+                    check("wheel_contains_only_package_and_its_metadata", len(metadata_names) == 1 and
+                          all(name in module_names or name.startswith(metadata_names[0].rsplit("/", 1)[0] + "/") for name in members))
+                    wheel_metadata = BytesParser().parsebytes(archive.read(metadata_names[0]))
+                    check("wheel_metadata_has_expected_version_and_python_floor", wheel_metadata["Version"] == project["version"]
+                          and wheel_metadata["Requires-Python"] == project["requires-python"])
+                    check("wheel_has_no_runtime_dependency_requirements", not wheel_metadata.get_all("Requires-Dist", []))
+                    record["wheel"] = {"name": wheel.name, **fingerprint(wheel.read_bytes()), "members": members,
+                                       "metadata": {key: wheel_metadata.get_all(key, [])
+                                                    for key in ("Name", "Version", "Requires-Python", "Requires-Dist", "Classifier")}}
+
+                command("create fresh venv without pip or system packages", [host_python, "-I", "-c", AUDIT_GUARD +
+                        "import runpy,sys; sys.argv=['venv','--without-pip',sys.argv[1]]; runpy.run_module('venv',run_name='__main__')",
+                        str(environment)], work)
+                python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+                purelib = Path(command("locate isolated venv package directory", [str(python), "-I", "-c", AUDIT_GUARD +
+                               "import sysconfig; print(sysconfig.get_path('purelib'))"], work).strip())
+                check("venv_package_directory_is_inside_disposable_environment", purelib.is_relative_to(environment))
+                # pip --python may spawn its target interpreter. A temporary
+                # startup hook therefore guards those children too, and keeps
+                # the actual smoke commands in their ordinary -m form.
+                guard = purelib / "sitecustomize.py"
+                guard.write_text(AUDIT_GUARD, encoding="utf-8")
+                record["network_guard"] = {"mechanism": "Python audit hook rejecting socket.* events",
+                    "build_and_driver": "Explicit hook before backend, venv and pip imports",
+                    "venv_children": "Temporary sitecustomize.py audit hook, deleted with the venv",
+                    "socket_class_replacement": False, "startup_guard_sha256": fingerprint(guard.read_bytes())["sha256"]}
+                command("install local wheel only", [host_python, "-I", "-c", AUDIT_GUARD +
+                        "import runpy,sys; sys.argv=['pip',*sys.argv[1:]]; runpy.run_module('pip',run_name='__main__')",
+                        "--isolated", "--python", str(python), "install", "--no-index", "--no-deps", "--no-compile",
+                        "--no-cache-dir", "--disable-pip-version-check", str(wheel)], work)
+
+                def python_json(label: str, source: str, *args: str) -> dict:
+                    return json.loads(command(label, [str(python), "-I", "-c", source, *args], work, runtime=True))
+
+                inspection = python_json("inspect installed package and active offline guard", '''
+import hashlib, importlib.metadata as metadata, json, pathlib, socket, sys
+import sentinel
+package = pathlib.Path(sentinel.__file__).parent
+blocked = False
+try:
+    candidate = socket.socket()
+except RuntimeError as error:
+    blocked = str(error) == 'network prohibited by package validation'
+else:
+    candidate.close()
+print(json.dumps({'version':sentinel.__version__, 'module':str(pathlib.Path(sentinel.__file__).resolve()),
+ 'prefix':sys.prefix, 'isolated':sys.flags.isolated, 'sys_path':sys.path, 'socket_construction_blocked':blocked,
+ 'distributions':sorted((d.metadata['Name'],d.version) for d in metadata.distributions()),
+ 'modules':{'sentinel/'+str(p.relative_to(package)):{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+            for p in sorted(package.rglob('*.py'))}}))
+''')
+                record["installed_inspection"] = inspection
+                check("isolated_python_imports_from_fresh_venv_outside_checkout", inspection["isolated"] == 1
+                      and Path(inspection["module"]).is_relative_to(environment) and inspection["prefix"] == str(environment)
+                      and str(ROOT) not in inspection["sys_path"] and inspection["version"] == project["version"])
+                check("fresh_venv_contains_only_the_sentinel_distribution",
+                      inspection["distributions"] == [[project["name"], project["version"]]])
+                check("runtime_socket_audit_guard_is_active", inspection["socket_construction_blocked"])
+                check("installed_module_bytes_match_frozen_source", inspection["modules"] ==
+                      {name: fingerprint(frozen[name]) for name in module_names})
+                command("installed CLI help", [str(python), "-I", "-m", "sentinel", "--help"], work, runtime=True)
+
+                scope, source = "package-lab", "package-source"
+                raw_config = {"schema_version": 2, "adapter": "normalized-v2", "scope": scope, "source": source,
+                    "origin": {"namespace": "package-fixture", "generation": "fixture-generation-1"},
+                    "collection": {"stale_after_seconds": 900, "allowed_clock_skew_seconds": 30}}
+                rows = [{"scope": scope, "source": source, "event_id": f"package-{i+1}",
+                         "timestamp": f"2026-12-12T08:0{i}:00Z", "kind": "auth.success" if i == 3 else "auth.failure",
+                         "principal": "identity:synthetic-package-user", "asset": "asset:synthetic-package-host"}
+                        for i in range(4)]
+                record["synthetic_inputs"] = {"configuration": raw_config, "events": rows,
+                                              "malformed_jsonl": "{synthetic-invalid-json\n", "evaluation_clock": CLOCK}
+
+                def json_file(name: str, value) -> Path:
+                    path = work / name
+                    path.write_text(json.dumps(value, sort_keys=True) + "\n", encoding="utf-8")
+                    return path
+
+                config = json_file("source-v1.json", raw_config)
+                raw_v2 = deepcopy(raw_config)
+                raw_v2["collection"]["stale_after_seconds"] = 1200
+                config_v2 = json_file("source-v2.json", raw_v2)
+                input_path = work / "events.jsonl"
+                input_path.write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows), encoding="utf-8")
+                rejected = work / "rejected.jsonl"
+                rejected.write_text(record["synthetic_inputs"]["malformed_jsonl"], encoding="utf-8")
+                extra = {**rows[0], "event_id": "package-5", "timestamp": CLOCK}
+                new_input = json_file("new-event.jsonl", extra)
+                record["synthetic_inputs"]["new_event"] = extra
+                legacy_config = json_file("legacy-source.json", {"schema_version": 1,
+                                         **{key: raw_config[key] for key in ("adapter", "scope", "source")}})
+                database, backup = work / "collection.sqlite", work / "collection-backup.sqlite"
+
+                def cli(label: str, operation: str, *args, db: Path = database, expected: int = 0,
+                        collection: bool = True) -> dict:
+                    argv = [str(python), "-I", "-m", "sentinel", *(["collection"] if collection else []),
+                            operation, "--database", str(db), *map(str, args)]
+                    if collection and operation != "backup":
+                        argv.extend(["--at", CLOCK])
+                    output_text = command(label, argv, work, expected=expected, runtime=True)
+                    return json.loads(output_text) if output_text else {}
+
+                def view(db: Path) -> dict:
+                    return python_json("read installed verified collection snapshot", '''
+import json,sys
+from pathlib import Path
+from sentinel.journal import snapshot
+from sentinel.replay import parse_timestamp
+print(json.dumps(snapshot(Path(sys.argv[1]),sys.argv[2],now=parse_timestamp(sys.argv[3]))))
+''', str(db), scope, CLOCK)
+
+                registered = cli("register expected collection source", "register", "--config", config)
+                check("installed_registration_creates_revision_one", registered["source_added"])
+                imported = cli("import collection fixture", "import", "--config", config, "--input", input_path)
+                check("installed_collection_import_has_expected_evidence", imported["new_observations"] == 4 and imported["findings"] == 1)
+                cli("persist rejected collection attempt", "import", "--config", config, "--input", rejected, expected=2)
+                before = view(database)
+                cli("append source configuration version", "configure", "--config", config_v2, "--expected-revision", 1,
+                    "--reason", "Synthetic package policy revision")
+                configured = view(database)
+                check("installed_reconfiguration_preserves_history_and_unresolved_failure",
+                      all(before[field] == configured[field] for field in HISTORY_FIELDS)
+                      and configured["health"]["sources"][0]["unresolved_failure_sequence"] == 2)
+                retry = cli("same originals under new configuration", "import", "--config", config_v2, "--input", input_path)
+                check("installed_policy_retry_cannot_refresh_health", retry["is_retry"] and retry["new_observations"] == 0
+                      and retry["health"]["state"] != "current")
+                cli("retire configured source", "retire", "--scope", scope, "--source", source,
+                    "--expected-revision", 2, "--reason", "Synthetic package retirement")
+                retired_bytes = database.read_bytes()
+                cli("refuse import while retired", "import", "--config", config_v2, "--input", new_input, expected=2)
+                check("installed_retired_import_changes_no_database_bytes", database.read_bytes() == retired_bytes)
+                cli("reactivate configured source", "reactivate", "--scope", scope, "--source", source,
+                    "--expected-revision", 3, "--reason", "Synthetic package reactivation")
+                retry = cli("retry after reactivation", "import", "--config", config_v2, "--input", input_path)
+                check("installed_reactivation_retry_cannot_refresh_health", retry["is_retry"] and retry["health"]["state"] != "current")
+                recovered = cli("new original after reactivation", "import", "--config", config_v2, "--input", new_input)
+                check("installed_new_original_recovers_current_health", recovered["new_source_observations"] == 1
+                      and recovered["health"]["state"] == "current")
+                listing = cli("inspect installed source versions and revisions", "sources", "--scope", scope)
+                check("installed_sources_exposes_version_two_revision_four", listing["current_sources"][0]["configuration_version"] == 2
+                      and listing["current_sources"][0]["revision"] == 4 and len(listing["lifecycle_events"]) == 4)
+                cli("evaluate installed collection health", "status", "--scope", scope)
+                cli("verify installed collection ledger", "verify", "--scope", scope)
+                cli("write installed lifecycle report", "report", "--scope", scope, "--output", work / "lifecycle-report.html")
+                cli("export installed lifecycle ledger", "export", "--scope", scope, "--output", work / "lifecycle-export.json")
+                final = json.loads((work / "lifecycle-export.json").read_text(encoding="utf-8"))
+                check("installed_export_preserves_five_originals_failure_and_lifecycle_history",
+                      (len(final["events"]), len(final["attempts"]), len(final["findings"])) == (5, 5, 1)
+                      and final["attempts"][1] == before["attempts"][1]
+                      and final["health"]["sources"][0]["rejected_attempts"] == 1)
+                html = (work / "lifecycle-report.html").read_text(encoding="utf-8")
+                check("installed_report_contains_historical_configuration_and_failure_audit",
+                      all(value in html for value in ("Source lifecycle audit", "Source configuration history", "rejected_records")))
+                cli("back up installed lifecycle ledger", "backup", "--output", backup)
+                cli("verify restored installed lifecycle ledger", "verify", "--scope", scope, db=backup)
+                check("installed_backup_restores_exact_snapshot", view(backup) == final)
+
+                old_evidence = work / "legacy-evidence.sqlite"
+                legacy = cli("import compatible legacy v2 evidence", "import", "--config", legacy_config, "--input", input_path,
+                             db=old_evidence, collection=False)
+                cli("verify compatible legacy v2 evidence", "verify", "--scope", scope, db=old_evidence, collection=False)
+                cli("write compatible legacy report", "report", "--scope", scope, "--output", work / "legacy-report.html",
+                    db=old_evidence, collection=False)
+                cli("export compatible legacy evidence", "export", "--scope", scope, "--output", work / "legacy-export.json",
+                    db=old_evidence, collection=False)
+                cli("back up compatible legacy evidence", "backup", "--output", work / "legacy-backup.sqlite",
+                    db=old_evidence, collection=False)
+                legacy_verified = cli("verify restored compatible legacy evidence", "verify", "--scope", scope,
+                                      db=work / "legacy-backup.sqlite", collection=False)
+                check("installed_legacy_commands_remain_compatible", legacy["scope_events"] == 4
+                      and legacy_verified["events"] == 4 and legacy_verified["findings"] == 1)
+
+                v1, migrated = work / "collection-v1.sqlite", work / "upgraded-v2.sqlite"
+                python_json("manufacture synthetic v1 fixture using installed frozen writer", '''
+import json,sys
+from pathlib import Path
+from sentinel import journal_v1
+from sentinel.collection import load_config
+from sentinel.replay import parse_timestamp
+database,configuration,input_file,rejected_file=map(Path,sys.argv[1:5])
+now=parse_timestamp(sys.argv[5]); config=load_config(configuration)
+journal_v1.collect(database,config,input_file,now=now)
+result=journal_v1.collect(database,config,rejected_file,now=now)
+print(json.dumps({'status':result['status'],'sequence':result['sequence']}))
+''', str(v1), str(config), str(input_path), str(rejected), CLOCK)
+                v1_bytes, v1_view = v1.read_bytes(), view(v1)
+                legacy_listing = cli("inspect schema1 collection without invented lifecycle", "sources", "--scope", scope, db=v1)
+                check("installed_schema1_reader_preserves_legacy_compatibility", not legacy_listing["lifecycle_supported"]
+                      and legacy_listing["configuration_versions"] == [])
+                cli("copy upgrade installed schema1 collection", "upgrade", "--output", migrated, db=v1)
+                upgraded = view(migrated)
+                check("installed_upgrade_preserves_source_bytes_and_historical_records", v1.read_bytes() == v1_bytes
+                      and all(v1_view[field] == upgraded[field] for field in HISTORY_FIELDS))
+                check("installed_upgrade_keeps_unknown_original_registration_time", upgraded["database_schema_version"] == 2
+                      and upgraded["lifecycle_events"][0]["recorded_at"] is None
+                      and upgraded["lifecycle_events"][0]["provenance"] == "migration")
+                cli("write installed migrated report", "report", "--scope", scope, "--output", work / "upgraded-report.html", db=migrated)
+                cli("retire installed migrated source", "retire", "--scope", scope, "--source", source,
+                    "--expected-revision", 1, "--reason", "Synthetic migrated-source retirement", db=migrated)
+                check("installed_migrated_source_supports_lifecycle", view(migrated)["health"]["sources"][0]["state"] == "retired"
+                      and v1.read_bytes() == v1_bytes)
+                record["smoke_results"] = {"collection_evaluation_id": final["evaluation_id"],
+                    "collection_state_sha256": final["state_sha256"], "collection_counts": {
+                        "original_observations": len(final["events"]), "delivery_records": len(final["envelopes"]),
+                        "findings": len(final["findings"]), "attempts": len(final["attempts"])},
+                    "copy_upgrade_source_sha256": fingerprint(v1_bytes)["sha256"],
+                    "copy_upgrade_state_sha256": upgraded["state_sha256"],
+                    "temporary_reports": {name: fingerprint((work / name).read_bytes())
+                                          for name in ("lifecycle-report.html", "legacy-report.html", "upgraded-report.html")}}
+            record["completed"] = True
+        except Exception as exc:
+            record["failures"].append({"type": type(exc).__name__, "message": str(exc)})
+        finally:
+            if frozen:
+                try:
+                    record["checks"]["source_files_unchanged_at_end"] = all((ROOT / name).is_file()
+                        and (ROOT / name).read_bytes() == data for name, data in frozen.items())
+                except OSError as exc:
+                    record["checks"]["source_files_unchanged_at_end"] = False
+                    record["failures"].append({"type": type(exc).__name__, "message": "Could not compare source files after validation."})
+            if temporary is not None:
+                record["checks"]["temporary_wheel_environment_and_evidence_removed"] = not temporary.exists()
+            if not record["completed"] and not record["failures"]:
+                record["failures"].append({"type": "IncompleteValidation",
+                    "message": "Validation ended before every installed-package check completed."})
+            record["status"] = "passed" if record["completed"] and record["checks"] and all(record["checks"].values()) and not record["failures"] else "failed"
+            save()
+        return record
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path, help="New JSON output file; parent directory must exist")
+    parser.add_argument("--date", type=date.fromisoformat,
+                        help="Explicit YYYY-MM-DD validation date; omitted dates remain unspecified in the record")
+    args = parser.parse_args()
+    try:
+        result = validate(args.output, validation_date=args.date)
+    except (OSError, ValueError, metadata.PackageNotFoundError) as exc:
+        print(f"Package validation could not start: {type(exc).__name__}. Use a new output path and existing local build tools.",
+              file=sys.stderr)
+        return 2
+    print(json.dumps({"status": result["status"], "checks_passed": sum(result["checks"].values()),
+                      "checks_recorded": len(result["checks"]), "commands": len(result["commands"]),
+                      "failures": result["failures"]}, indent=2))
+    return 0 if result["status"] == "passed" else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

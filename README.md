@@ -2,7 +2,7 @@
 
 **Version 0.0.5 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
 
-The source-lifecycle implementation checkpoint passes 324 regression tests. Final demonstration, packaging evidence and handoff documentation for 0.0.5 are being completed; earlier 0.0.4 validation records remain dated historical evidence.
+The 0.0.5 lifecycle checkpoint passes **331 regression tests** and a **19-check synthetic demonstration**. Exact executed results, package validation and remaining limitations are recorded in [TEST-RESULTS.md](docs/TEST-RESULTS.md); earlier validation records remain dated historical evidence.
 
 The current deliverable is a working **offline integration laboratory**, with bounded file import, explicitly configured original-event provenance, durable collection-failure accounting, deterministic example detections, transactional SQLite evidence, local HTML reports, and backup verification. A complete SIEM, production collector, deployable VM, and operational integrations remain future milestones.
 
@@ -14,6 +14,7 @@ The current deliverable is a working **offline integration laboratory**, with bo
 - [Network and investigation tools review](docs/research/NETWORK-2026-12-11.md)
 - [Offline contract and limits](docs/OFFLINE-LAB.md)
 - [Versioned collection and provenance contract](docs/COLLECTION-LAB.md)
+- [Source lifecycle, compatibility and copy-upgrade guide](docs/SOURCE-LIFECYCLE.md)
 - [Wazuh isolated-lab runbook](docs/lab/WAZUH-LAB.md) and [acceptance gates](docs/lab/ACCEPTANCE.md)
 - [Development boundaries](AGENTS.md)
 
@@ -31,12 +32,26 @@ The current deliverable is a working **offline integration laboratory**, with bo
 | Example rules | Repeated failed authentication followed by success; reported backup/device health events |
 | Evidence | Canonical records, source-line SHA-256 fingerprints, batch accounting, deterministic finding IDs and rule version |
 | Storage | Atomic import, conflict rejection, idempotent retry, bounded recomputation on late input, consistency checks |
-| Presentation | Self-contained HTML with escaped values, evidence links and explicit unknown live coverage |
+| Presentation | Self-contained HTML with escaped values, evidence links, configuration/audit history and explicit unknown live coverage |
 | Recovery | SQLite backup and verification of a restored copy |
 | Compatibility | Collection schema 1 remains readable; explicit copy upgrade creates schema 2 without replacing the original |
 | Validation | Standard-library tests, independent adversarial review and synthetic benchmark tooling |
 
 Wazuh, LibreNMS, Suricata and other engines have **not** been installed or tested against live telemetry in this environment. Input fixtures are synthetic. This prototype is not yet OCSF-compatible and does not execute Sigma rules. Its example rules do not establish compromise or production detection accuracy.
+
+## Run the source lifecycle demonstration
+
+Requires Python 3.11+ with SQLite and standard-library runtime dependencies. Python 3.12.16 is the executed validation environment.
+
+```bash
+python3 scripts/check_project.py
+python3 -m unittest discover -s tests -v
+python3 scripts/demo_lifecycle.py --directory local-data/lifecycle-demo
+```
+
+Choose a new output directory, then open `local-data/lifecycle-demo/lifecycle-report.html` locally. The demonstration exercises versioned configuration, failure and retry history, retirement, blocked retired imports, reactivation, explicit log-generation changes, verified backup and an earlier collection-format upgrade. It passes **19 acceptance checks through 23 CLI commands**. Final synthetic totals: **7 original observations, 13 deliveries, 1 review finding and 7 import attempts**, with one current collector and one separately retained retired source. A rejected attempt remains in history after successful recovery. All freshness claims use an explicit fixed laboratory clock.
+
+See the [saved lifecycle report](docs/examples/lifecycle-report.html), [upgraded earlier-format report](docs/examples/upgraded-collection-report.html), [complete experiment record](docs/validation/lifecycle-demo-0.0.5-2026-12-12.json), and [operator commands and rollback boundaries](docs/SOURCE-LIFECYCLE.md). HTML is self-contained; GitHub's file view shows its source, so download the raw file to open the report in a browser.
 
 ## Run the new collection demonstration
 
@@ -52,7 +67,7 @@ The output directory must be new. Open `local-data/collection-demo/collection-re
 
 Expected synthetic result: **6 original observations, 11 delivery records, 3 review findings and 5 import attempts**. One attempt is rejected; a subsequent retry cannot clear that failure. At the fixed demonstration clock, one source is degraded, two have current file evidence and one registered source remains unknown. Live coverage remains unknown for every source.
 
-This new path uses `python3 -m sentinel collection ...` and a separately identified database format. The original commands below still read older evidence. There is no automatic migration, combined cross-store analysis, inferred log generation or live collection. See [collection commands and limits](docs/COLLECTION-LAB.md), the [example report](docs/examples/collection-report.html), and [the provenance experiment](docs/validation/provenance-2026-12-12.json).
+This path uses `python3 -m sentinel collection ...` and a separately identified database format. The original commands below still read older evidence. There is no automatic migration, combined cross-store analysis, inferred log generation or live collection. Explicit `collection upgrade` copies a **collection schema-1** ledger into a new schema-2 file; it does not convert the separate original **v2 evidence database**. See [collection commands and limits](docs/COLLECTION-LAB.md), the [earlier 0.0.4 example report](docs/examples/collection-report.html), and [the provenance experiment](docs/validation/provenance-2026-12-12.json).
 
 ## Run the compatible v2 demonstration
 
@@ -91,7 +106,7 @@ Our original work should improve evidence handling, identity mapping, collection
 
 ## Operating limits
 
-This is a bounded, single-operator file-analysis tool: at most 10,000 input lines, 64 KiB per adapter record and 16 MiB per file. The new collection ledger allows 10,000 original observations, 50,000 delivery envelopes, 1,000 sources, 1,000 attempts and 1,000 committed batches per scope. Rejection details retain at most 20 safe line/code samples per attempt. Bounds fail closed without deleting history. The earlier v2 store retains its documented limits, and the original replay reader retains its smaller 16-KiB line limit. There is no listener, live poller, background scheduler, agent rollout or response action.
+This is a bounded, single-operator file-analysis tool: at most 10,000 input lines, 64 KiB per adapter record and 16 MiB per file. The collection ledger allows 10,000 original observations, 50,000 delivery envelopes, 1,000 sources, 1,000 attempts and 1,000 committed batches per scope. It retains up to 100 configuration versions per source, 4,096 versions and 4,096 lifecycle operations per scope. Rejection details retain at most 20 safe line/code samples per attempt. The explicit copy upgrade is bounded to 100 scopes and 512 MiB with a ten-second backup progress deadline. Bounds fail closed without deleting history. The earlier v2 store retains its documented limits, and the original replay reader retains its smaller 16-KiB line limit. There is no listener, live poller, background scheduler, agent rollout or response action.
 
 Namespace separation is not authentication or multi-tenant access control. Database hashes and consistency checks detect certain accidental or incomplete alterations; an attacker who controls the database can rewrite both content and hashes. Keep original source files separately if original payload preservation is required. Source-line fingerprints alone cannot reconstruct them.
 

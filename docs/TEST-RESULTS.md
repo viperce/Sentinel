@@ -1,109 +1,130 @@
-# Validation record — 0.0.4, 12 December 2026
+# Test results — 0.0.5 source lifecycle
 
-## Executed results
+## Latest executed validation
 
-Environment: **Python 3.12.16, Linux**, standard-library runtime dependencies. Inputs and identities are synthetic. Implementation checkpoint: `db34537e1aa7c8e652bd1cbbcb246e82b0ceed01`. Validation/handoff files follow it in Git history. No production source, endpoint or upstream service was connected.
+Date: **12 December 2026**. Runtime: **Python 3.12.16, SQLite 3.53.1, Linux x86_64**. All executable inputs were synthetic/local. No production source, upstream appliance, hosted CI or paid resource was used.
 
-| Check | Observed outcome |
+| Check | Observed result |
 |---|---|
-| Baseline resumed from 0.0.3 | 100 tests passed before modification |
-| Final complete regression suite | **237 tests passed; zero failures, errors or skips** |
-| Legacy compatibility | Original v2 reader, detectors and evidence commands still pass all earlier tests |
-| New provenance/envelope tests | 25 passed |
-| New collection adapter tests | 30 passed |
-| Pure collection-health tests | 32 passed |
-| Collection ledger integration tests | 31 passed |
-| Independent adversarial integration tests | 19 passed |
-| Project metadata/candidate/fixture checks | Passed, including new collection configurations and intentional rejection fixture |
-| Synthetic provenance comparison | Six declared scenario contracts and a separate native-ID conflict probe passed |
-| Scripted collection demonstration | Nine acceptance checks passed |
-| Consistent backup and recovery | Restored collection snapshot matched the original exactly at the same supplied clock |
-| Package build/install experiment | 19 checks passed in a fresh virtual environment outside the checkout |
-| GitHub implementation checkpoint | 85 saved file blob hashes matched the local implementation tree |
+| Current-head baseline | 237 tests passed before edits; project checks passed |
+| Complete final regression suite | **331 passed**, zero failures/errors/skips; **2.209 seconds** reported by unittest |
+| New pure lifecycle tests | 32 passed |
+| New CLI/report/lifecycle acceptance tests | 25 passed |
+| Independent copy-migration tests | 30 passed |
+| Independent lifecycle-integrity regressions | 7 passed |
+| Development metadata and fixture checks | Passed; version 0.0.5, no external runtime dependencies |
+| Lifecycle/migration demonstration | **19 acceptance checks passed**, 23 CLI commands, eight captured stages |
+| Previous collection demonstration on 0.0.5 | **Nine checks passed**; prior evaluation ID unchanged |
+| Installed 0.0.5 wheel in a fresh virtual environment | **32 checks passed across 40 recorded commands** |
+| Operator guide walkthrough | 31 CLI commands across eight preparation/workflow blocks; all exit codes matched expectations |
+| Backup recovery | Restored lifecycle snapshot exactly matched the original at the same supplied clock |
+| First private implementation checkpoint | `6ebca0e330d185e12d72cc26c0ca9c7b724b9c69`; all 95 remote file blobs matched the local index |
 
-The 137 new tests are included in the total 237; they are not an additional count. The latest regression run took 0.660402 seconds in this environment. That is test execution time, not monitoring throughput or a deployment capacity measurement.
+The 94 new tests are included in the total 331. The four new groups total 94; they are not extra tests to add to 331. The final run's measured subprocess wall time was 2.353354 seconds. These durations are regression-test timings, not throughput, resource sizing or security efficacy measurements.
 
-Exact evidence: [test summary and source hashes](validation/test-summary-2026-12-12.json), [full unit-test output](validation/unit-tests-2026-12-12.txt), [project checks](validation/project-checks-2026-12-12.txt), [independent review](validation/DESIGN-REVIEW-2026-12-12.md), and [package-build record](validation/PACKAGE-BUILD-2026-12-12.md). The earlier results remain in [the 0.0.3 archive](archive/TEST-RESULTS-0.0.3.md) and [the 0.0.2 archive](archive/TEST-RESULTS-0.0.2.md).
-
-## What changed and what was exercised
-
-The new envelope separates configured original-observation identity from collector delivery. Tests cover copies forwarded through different collectors/agent IDs, independent streams with coincident IDs/times, explicit log generations, record-number reuse, source-time equivalence and the retained seventh fractional digit. Copies must agree on original semantic content. A configuration field in raw input cannot select a trusted origin. Normalized-v2 input identities remain unverified; Wazuh account/asset mappings are configured, not authenticated.
-
-The collection ledger persists complete attempts while admitting evidence atomically. Tests exercise first-import rejection, mixed good/bad batches, missing and oversized inputs, safe limited rejection summaries, conflicts with existing observations, late-event finding retraction, scope isolation, file permissions, unknown scopes and legacy database refusal. Identical retries add receipts but no evidence. Repackaged bytes do not refresh an already observed source. A new forwarding source can establish its own freshness without adding another global observation.
-
-The health evaluator uses an injected clock. It distinguishes old original events from a newly imported file, retains unknown sources, shows stale data and active errors, and prevents an older successful retry from hiding a later failed attempt. Empty/skipped-only batches cannot establish supported evidence. Boundary times, future event watermarks, receipt clock rollback, recovery history and explicit-only heartbeat semantics are covered. Coverage remains unknown in every state.
-
-SQLite failure injection interrupts envelope and receipt writes and verifies rollback, including newly registered sources. Corruption checks delete or change evidence, receipts, retry counters and hashes; later reads and imports refuse inconsistent state. Capacity tests reduce event/batch/envelope/receipt bounds and prove the tool refuses additional work without pruning history or rewriting the existing database. Hashes are consistency checks, not protection against a database owner who rewrites all related state.
-
-All seven collection CLI commands were exercised with socket creation forbidden. HTML tests parse structure, reject active injected elements and verify evidence links. Existing output/symlink destinations are refused. Extra raw payloads and rejected identity fragments are absent from persisted/exported content. Browser rendering was not available, so these checks do not validate visual layout.
-
-## Defects found during this work
-
-1. **Configuration fingerprint reuse through the direct Python API.** A changed principal map could initially retain an old fingerprint and pass the source registration check. Immutable canonical configuration is now reparsed and compared with the actual configuration before reading input or writing evidence. The independent regression passes.
-2. **Malformed adapter type escaping the CLI.** List-valued adapter metadata initially raised an unhandled `TypeError`. Explicit type checks and safe CLI error handling now return exit code 2 for malformed types. No source payload is echoed.
-3. **Capacity exhaustion mislabeled as a content conflict.** The initial journal treated every projection error as an event conflict. It now checks event, envelope and batch limits before projection and refuses a full ledger without altering history. The corresponding quota cases pass. Direct batch validation also checks tuple length/accounting before walking its contents.
-
-This is a focused internal independent work-stream review, not an external audit or production certification. Full review evidence and the primary sources used for field semantics are in [the design/review record](validation/DESIGN-REVIEW-2026-12-12.md).
-
-## Reproducible collection demonstration
-
-Command:
+Exact commands:
 
 ```bash
-python3 scripts/demo_collection.py --directory local-data/NEW-DIRECTORY
+python3 scripts/check_project.py
+python3 -m unittest discover -s tests -v
+python3 scripts/demo_lifecycle.py --directory local-data/lifecycle-demo-integration-01
+python3 scripts/demo_collection.py --directory local-data/collection-demo-0.0.5-compatibility
 ```
 
-It uses a fixed **12 December 2026, 08:10 UTC** evaluation clock. Source times, import times and the chosen evaluation time are explicitly separate. It creates a new directory and cannot overwrite an earlier run.
+Each demonstration requires a new directory for another run. Existing outputs are intentionally refused.
 
-| Output | Observed result |
+Evidence: [final test summary/source hashes](validation/test-summary-lifecycle-0.0.5-2026-12-12.json), [complete test output](validation/unit-tests-lifecycle-0.0.5-2026-12-12.txt), [project checks](validation/project-checks-lifecycle-0.0.5-2026-12-12.txt), [lifecycle demonstration](validation/lifecycle-demo-0.0.5-2026-12-12.json), [compatibility demonstration](validation/collection-demo-0.0.5-compatibility-2026-12-12.json), [independent integrity review](validation/LIFECYCLE-INDEPENDENT-REVIEW-2026-12-12.md), and [migration design/review](validation/LIFECYCLE-DESIGN-REVIEW-2026-12-12.md).
+
+Earlier results remain dated evidence in [the 0.0.4 archive](archive/TEST-RESULTS-0.0.4.md), [0.0.3 archive](archive/TEST-RESULTS-0.0.3.md) and [0.0.2 archive](archive/TEST-RESULTS-0.0.2.md). They are not relabelled as current executions.
+
+## Lifecycle behavior exercised
+
+Each configuration is immutable within its version. Configuration versions and lifecycle operation revisions advance separately. Tests cover registration, explicit policy/mapping/generation revision, retirement, reactivation, expected-revision conflicts, invalid metadata and bounds. Current configuration cannot silently replace earlier source bindings; an identical current configuration cannot manufacture another version. Registering an already retired source does not reactivate it. A retired import or configuration change is refused without changing the database bytes or recording a misleading parser failure.
+
+Attempt barriers bind each receipt to the revision that applied when it was committed. Tied or regressed timestamps cannot reassign an earlier receipt. Returning from policy A to B to A creates version 3 while retaining the source's original-observation retry memory. Existing batches remain bound to their first successful version even when later retries use the same fingerprint. A new source in another scope remains independent.
+
+Retirement removes a future collection obligation from active totals and leaves the source explicitly retired. It retains every prior attempt, failed/rejected receipt, original binding, event and finding. Reactivation/reconfiguration does not constitute a successful import: current freshness awaits genuinely new original evidence in the current period. An older-file retry or empty/unsupported import cannot clear an unresolved failure. Supported new evidence can recover the source while leaving the failed receipt and lifetime counters in history.
+
+`historical_health` is recalculated from all retained receipts using the current expectation and evaluation clock. It is not a frozen past report. Exact earlier policies and contexts remain available for inspection. Coverage stays unknown in all active/retired states.
+
+## Migration and compatibility evidence
+
+The frozen `sentinel/journal_v1.py` is byte-identical to `sentinel/journal.py` at starting commit `24a721d17d0174fe2afcb3d3b12605fe82f22496`:
+
+```text
+SHA-256 109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db
+```
+
+Collection schema 1 stays readable and can be backed up, but ordinary current CLI writes require explicit copy upgrade. The separate original top-level v2 evidence format is refused as a migration source. Its existing commands still work and its detector/adapter version constants are unchanged.
+
+The 30 independent migration tests check multiple scopes, successful/rejected/failed/retry receipts, unobserved registered sources, original event/finding/evaluation equality, and exact original column/document/hash strings. A quiescent source file stayed byte-for-byte unchanged. A WAL-specific test kept committed evidence outside the main file and verified that SQLite backup included it. Original registration times, which schema 1 never recorded, remain null with explicit migration provenance.
+
+Refusal cases include incorrect database identity/version, corrupt hashes in another scope, missing receipts, orphan scopes, unexpected triggers/tables/indexes, empty old ledgers, existing/symlink destinations and the migration bounds. A destination created by a competing publisher was preserved. Injected failure after upgrade, altered old documents and a second verification failure after staging commit left no published partial destination. Unsupported hard-link publication failed safely. Private output mode 0600 was observed on this POSIX host.
+
+Migration is bounded to 100 scopes and 512 MiB, with a ten-second progress deadline for the backup stage. This is not a ten-second deadline for all semantic verification. The implementation reports directory-sync and staging-cleanup failures without deleting a completed published result. Actual power-loss durability, Windows permissions/publication, hostile filesystem-owner races and stress at every upper bound remain untested.
+
+## Independent review, failed experiments and corrections
+
+### Incomplete integration run
+
+An early cross-suite run during parallel implementation had **294 tests, two failures and 25 errors** in 1.130 seconds. Most errors reflected lifecycle/migration store methods that had not yet been added. One concrete regression came from report code assuming that historical batch JSON contained a `scope` field. The old batch JSON shape was preserved; report scope now comes from explicit batch context. All 19 pre-existing adversarial/report/CLI tests passed after that correction.
+
+### Historical configuration normalization
+
+The first schema-2 reader normalized historical configuration origin lists before comparing their stored canonical representation. An independent probe duplicated an origin binding, recalculated only the row hash and observed that the snapshot was accepted with the same state fingerprint. This was a consistency defect in historical representation, not a demonstrated change in detection output.
+
+The reader now requires the decoded stored summary to equal its validated canonical form. Regression tests reject duplicate and reordered origins, including older configuration versions. Additional review tests tamper with attempt/batch bindings across A-to-B-to-A, move retirement barriers, change operation metadata and inject failures after partial lifecycle writes. Both lifecycle insertion and state-update failures roll back the complete transaction, preserving bytes and history. The seven independent review tests passed in 0.128 seconds; the integrated review run then passed 331 tests in 2.150 seconds. The later final captured run is the 2.209-second result above.
+
+### Current upstream compatibility limitation
+
+The next offline investigation checked pinned Wazuh source and official Microsoft examples, then ran synthetic source-time probes. Seven fractional digits were accepted; an equivalent nine-digit zero-padded spelling was rejected; nonzero finer-than-100-ns precision was also rejected. The parser was not changed during this lifecycle milestone. The source evidence, exact experiment and proposed bounded correction are in [the Wazuh collection-contract note](research/WAZUH-COLLECTION-CONTRACT-2026-12-12.md). Its ten capture/restart/reset/restore cases remain proposed and unexecuted. Source review is not live interoperability testing.
+
+## Reproducible lifecycle demonstration
+
+The demonstration uses **12 December 2026, 08:20 UTC** as its final evaluation clock, independently of file modification time and the current wall clock. It saves eight snapshots showing failure, reconfiguration, retry, recovery, retirement, reactivation, another recovery and final source state.
+
+| Final main-ledger output | Observed result |
 |---|---|
-| Original observations | 6 |
-| Retained delivery envelopes | 11 |
-| Example findings for review | 3 |
-| Import attempts | 5: four imported outcomes including one retry, one rejection |
-| Forwarder contribution | Four retained deliveries and four first observations for that collector, zero additional global observations |
-| Rejected batch | One valid parsed record and one rejected record; neither enters evidence |
-| Primary source after subsequent older-file retry | Degraded; rejection remains visible |
-| Source state totals | Two current, one degraded, one unknown; live coverage unknown |
-| Restored SQLite copy | Exact verified snapshot equality at the same clock |
+| Original observations | 7 |
+| Delivery records | 13 |
+| Findings for review | 1 |
+| Attempts | 7, including a rejected attempt and retries |
+| Current obligations | One current collector |
+| Retired inventory | One retained source, excluded from active state totals |
+| Configuration/lifecycle history | Three versions for the main source, with separate retirement/reactivation revisions |
+| Failure preservation | Earlier rejected attempt remains visible after genuine new-data recovery |
+| Native-ID reuse | Earlier and explicitly configured new generation both retained |
+| Backup | Exactly equal verified lifecycle snapshot |
+| Schema-1 copy upgrade | Original source unchanged; historical evidence/failures preserved; registration time stays unknown |
 
-Evaluation fingerprint: `463f124aa5995f1d12962c8ab42cc16555b095f4275b26e184c377186b381856`.
+Evaluation ID:
 
-Collection-state fingerprint: `4ce7f362d68f756cceecec90dc4c2d76fe17d698929a9333ca72ebaf95359223`.
+```text
+42465639a685cd55bdeda128e721dd949a47b80f96753a6c1672a4c9c3751df7
+```
 
-The [complete command record](validation/collection-demo-2026-12-12.json) includes exit codes, outputs, nine acceptance checks and artifact hashes. [The saved HTML example](examples/collection-report.html) contains only synthetic evidence. Database and temporary output files are ignored by Git.
+Lifecycle-state SHA-256:
 
-## Detection experiment: a narrow, measured improvement
+```text
+8a72125b61ea3af3954b4ca7e96a2ab834fe5d91ff81674d7ef59ace0436d997
+```
 
-The same unchanged authentication rule is evaluated on collector copies and on the new original-observation projection. The corpus stipulates underlying events and incident intent before observing outputs.
+The generated [main report](examples/lifecycle-report.html) and [upgraded report](examples/upgraded-collection-report.html) retain valid local finding/evidence anchors and contain no scripts or active event handlers. Both had four valid local finding links in structural checks. The main HTML file is 19,912 bytes. Their source fingerprints were checked against current runtime files before the artifacts were saved. Browser layout was not rendered in this environment.
 
-| Deliberately selected synthetic scenario | Legacy findings | Provenance findings |
-|---|---:|---:|
-| One failure forwarded by three collectors, then success | 1 | 0 |
-| Three distinct failures, then success | 1 | 1 |
-| Independent original streams with coincident record IDs | 1 | 1 |
-| Explicit generation reset and reused native IDs | 1 | 1 |
-| Legitimate repeated typing mistakes | 1 | 1 |
-| Stolen password succeeds immediately | 0 | 0 |
+The previous collection demonstration still produces six originals, eleven deliveries, three findings and five attempts. Its evaluation ID is unchanged from 0.0.4 (`463f124aa5995f1d12962c8ab42cc16555b095f4275b26e184c377186b381856`); the new state fingerprint changes because schema 2 adds lifecycle/context history (`6a9b678793a334ab462a89522c8ebb474ffc9003056fc31d95d47c9ab193724c`). This is the intended distinction between detection interpretation and complete store state.
 
-All six declared contracts matched. A separate incorrectly unchanged-generation probe rejected conflicting observations. The forwarded-copy false positive is removed only when original provenance is explicitly configured correctly. The legitimate typing-mistake false positive and stolen-password miss remain. These selected cases are not production accuracy estimates, realistic incident frequencies or a comparison with an incumbent product.
+## Package build and installed-command validation
 
-Evidence: [declared corpus](../benchmarks/provenance-scenarios.json), [comparison script](../scripts/benchmark_provenance.py), [one executed result](validation/provenance-2026-12-12.json). The earlier 12-scenario baseline and single analysis-only timing observation remain archived; no new throughput or VM-sizing claim is made.
+The 0.0.5 installed-package experiment passed **32 checks across 40 recorded commands**, with no unexpected failures. Its [human-readable record](validation/PACKAGE-LIFECYCLE-2026-12-12.md), [exact machine-readable manifest](validation/package-lifecycle-2026-12-12.json) and [reproducible harness](../scripts/validate_package.py) are retained. It used already installed setuptools 84.2.1, wheel 0.48.0 and pip 26.2.2, a fresh virtual environment and `--no-index --no-deps` installation. Runtime commands used `python -I` outside the checkout. Audit hooks blocked socket operations, and an explicit probe confirmed the guard was active.
 
-## Packaging evidence and limits
+The final wheel was `sentinel_lab_prototype-0.0.5-py3-none-any.whl`, **71,580 bytes**, SHA-256 `2d559f43d634b4f606487c1c73b66e00d97eadb185a9a0be9fb6a138c2d5f4b9`. All 15 wheel and installed module files matched frozen source bytes; the environment contained only the Sentinel distribution and no external runtime requirements. Every collection lifecycle/inspection command, original top-level legacy workflow, report/export/backup and explicit schema-1 upgrade was exercised. Temporary wheel, environment and synthetic data were removed after verification; no package was published.
 
-The final 0.0.4 wheel was built using already installed setuptools 84.2.1 and wheel 0.48.0, then installed with pip 26.2.2 using `--no-index --no-deps` into a fresh virtual environment. Installed commands ran with `-I` outside the checkout, with a check that the checkout was absent from the import path. Both new and legacy CLI flows succeeded. The wheel contained the intended Python modules and no declared runtime dependencies.
+A preliminary harness run passed 31 checks, then the harness added explicit build-tool availability and more complete timeout/failure recording. A subsequent review found that an interruption could otherwise leave a partially executed run labelled passed; an explicit completion gate now requires the whole experiment and cleanup to finish. A deliberate interruption probe recorded failed/incomplete status with zero commands, and the corrected full 32-check run has `completed: true` and an empty unexpected-failure list. Exact earlier successful hashes and the interruption reproduction are retained in the package note. Its two exit-code-2 import checks were intentional: malformed input and a retired source. No 0.0.5 build/install experiment failed. The earlier 0.0.4 socket-class monkeypatch failure was not repeated; the new harness retains the actual socket class and uses audit hooks. ZIP metadata can change wheel hashes between builds, so this is not a reproducible-build claim.
 
-Final tested wheel SHA-256: `ae63bcf7e3baa5efb281a57a2dfa68a36d763d1f9893b60e3fa0570924f620da`; 48,754 bytes. The temporary wheel and environment were deleted; textual source/artifact hashes, exact commands, installed smoke results and limits remain in [the package evidence](validation/package-build-2026-12-12.json).
+## Remaining limits
 
-The first build harness broke SSL import by replacing the socket class; it was corrected to use an audit hook. A successful earlier wheel was superseded after the journal quota fix. Both are recorded rather than hidden. This was local backend/build verification, not build dependency resolution, a source distribution, a clean OS, signing, publication or a reproducible-build guarantee.
+No upstream engine, live Windows endpoint, actual collector restart/reset, real transport loss, deployment authentication or throughput/retention benchmark was executed. The unchanged example detector retains its documented benign typing-mistake false positive and stolen-password first-success miss. No broader accuracy or product-superiority claim is made.
 
-## Still unexecuted
+Python 3.11 is the declared minimum but only Python 3.12.16 ran here. Windows execution, clean-OS installation, source-distribution/build-dependency resolution, browser visual layout, hosted CI, package signing and public publication remain untested or unauthorised. Existing browser-runtime failures were documented previously and were not repeated without a capability change.
 
-- Real Wazuh, LibreNMS, Zabbix, Suricata, OpenSearch or full-suite deployment and interoperability. Docker/hypervisor capability was unavailable.
-- Live Windows exported-data validation, genuine delivery losses, realistic false-positive/missed-detection rates, transport latency or retention sizing.
-- Python 3.11, clean-host deployment and GitHub-hosted CI. The manual workflow was not dispatched.
-- Browser visual layout. Earlier attempts could not find usable bundled/system Chromium binaries; no duplicate startup attempts were made here.
-- Supported schema migration, source retirement/configuration lifecycle, source authentication, multi-user access control, deployed encryption or immutable custody.
-
-Passing these checks establishes the bounded offline contract described in [COLLECTION-LAB.md](COLLECTION-LAB.md). It does not make Sentinel a deployable security appliance.
+All database hashes and actor labels are local consistency/assertion mechanisms, not authentication, external signatures or immutable custody. The [source lifecycle contract](SOURCE-LIFECYCLE.md) and [next steps](NEXT-STEPS.md) describe the remaining engineering/deployment work. Passing synthetic tests does not make Sentinel a production-ready monitoring appliance.

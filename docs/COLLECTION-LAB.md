@@ -1,4 +1,4 @@
-# Collection and provenance contract — 0.0.4
+# Collection and provenance contract — 0.0.5
 
 ## Purpose and compatibility
 
@@ -6,7 +6,7 @@ The collection lab adds two capabilities to the earlier offline prototype: expli
 
 Use the `collection` command group and a **new database filename** for this format. The earlier top-level `import`, `verify`, `report`, `export` and `backup` commands retain their 0.0.3 contract, source configuration schema 1 and evidence store. The new path uses source configuration schema 2 and envelope schema 3. Its SQLite format has a distinct application identifier; sharing a schema-version number with the old database does not make the formats interchangeable.
 
-There is no automatic migration or combined view. A collection command refuses a legacy evidence database. Keep existing evidence and use its original commands to verify it. If the original input files are available, they can be imported into a separate collection ledger after supplying the new origin configuration. This creates a new evaluation; it does not convert the historical store in place.
+There is no automatic migration or combined view. New collection databases use schema 2. Earlier **collection schema 1** databases remain readable and can be explicitly upgraded into a new file using `collection upgrade`; the original is preserved. The separate top-level **v2 evidence database** is not a collection schema-1 database and cannot use that upgrade. Keep that evidence and use its original commands to verify it. If the original input files are available, they can be imported into a separate collection ledger after supplying the new origin configuration. This creates a new evaluation; it does not convert the historical store in place. See [source lifecycle and migration](SOURCE-LIFECYCLE.md) for the exact compatibility table and commands.
 
 Implementation: [collection adapter](../sentinel/collection.py), [envelope contract](../sentinel/envelope.py), [journal](../sentinel/journal.py), [health evaluator](../sentinel/health.py), [CLI](../sentinel/collection_cli.py). The unchanged path is documented in [OFFLINE-LAB.md](OFFLINE-LAB.md).
 
@@ -15,7 +15,7 @@ Implementation: [collection adapter](../sentinel/collection.py), [envelope contr
 | Identity | Meaning in this implementation |
 |---|---|
 | `scope` | A configured organisation/site namespace. It separates evidence, not authenticated users. |
-| `source` | One immutable configured collector identity. Two forwarding collectors have different source identities even when they observe the same original stream. |
+| `source` | One stable collector identity with an append-only configuration history. Two forwarding collectors have different source identities even when they observe the same original stream. |
 | Original observation | The exact tuple `(scope, origin.namespace, origin.generation, native_id)`. Copies with this tuple count once after their original content agrees. |
 
 An origin namespace must identify one original endpoint/log stream. Giving unrelated streams the same namespace asserts that their native IDs refer to the same underlying records. Sentinel cannot authenticate that assertion. It does not infer identity from matching messages, account display names, timestamps or asset labels.
@@ -36,7 +36,7 @@ The normalized-v2 adapter has one top-level `origin` for the source. Its input s
 
 Example configurations are [collection-wazuh.json](../examples/collection-wazuh.json), [collection-forwarder.json](../examples/collection-forwarder.json), [collection-health.json](../examples/collection-health.json) and [collection-expected.json](../examples/collection-expected.json). They contain fictional identities and no live credentials.
 
-Once registered, a source's configuration fingerprint is immutable in that ledger. A policy, mapping or generation change requires an explicit **new source identity** and configuration. For example, a new configured generation after a log reset also needs a new `source` value. Existing source registrations remain visible; this version has no source update, retirement or automatic history-removal command. These are explicit future lifecycle requirements.
+Each registered configuration version is immutable. A policy, mapping or generation change uses the explicit `collection configure` operation and an expected current source revision. It creates a new configuration version under the same source identity; every earlier version remains. Explicit `retire` and `reactivate` operations also require the expected revision and a reason. Retirement ends the future collection expectation while retaining historical findings, failures and evidence. Reactivation and reconfiguration require genuinely new original evidence before establishing current-period freshness; importing an already known file or returning from policy A to B to A cannot reset retry memory. There is no automatic history removal.
 
 The complete canonical configuration is revalidated in memory before use. The ledger stores a fingerprint and a reduced summary of origins and collection expectations. It does not store the original account-name lookup table, manager configuration or full raw source configuration.
 
@@ -48,6 +48,7 @@ The complete canonical configuration is revalidated in memory before use. The le
 | `submicrosecond_tick` | The seventh ASCII fractional digit from supported Windows times, retained separately as a value from 0 to 9. It participates in conflict checks. |
 | Envelope `received_at` | Upstream Wazuh wrapper `timestamp`, when supplied. A numeric offset such as `+0200` is normalized before validation. Missing receipt time remains null. |
 | Attempt `recorded_at` | The local journal clock when import was attempted. It is separate from the upstream wrapper time and is the receipt time used by collection health. |
+| Lifecycle `recorded_at` | The supplied local operation time; unknown earlier registration times remain null after migration. Persisted sequence/attempt barriers establish revision order even when clocks tie or regress. |
 | Health `evaluated_at` | The clock used to calculate freshness for a status/report/export/verify operation. Reading a view does not write a new import attempt. |
 
 The original timestamp profile accepts up to seven ASCII fractional digits through the Wazuh adapter; the core timestamp and upstream receipt profiles accept up to six. Nine-digit fractional timestamps are outside this implemented profile and are rejected. This is a narrow Wazuh-shaped JSON profile, not general Windows XML timestamp compatibility. Correlation still operates at microsecond precision: the retained seventh digit does not establish before/after ordering inside a tied microsecond.
@@ -129,8 +130,11 @@ Collection health is evaluated separately from security findings and from covera
 | `stale` | Supported event evidence or its successful import is older than the configured threshold. |
 | `degraded` | Evidence is current, but an active failure, empty/unsupported effective import or clock issue needs review. |
 | `current` | Supported evidence and successful import time meet the configured freshness expectations without an active issue at this evaluation time. This is not a verdict that the network is healthy or safe. |
+| `retired` | The source no longer contributes a future obligation to active totals. Its retained state, configuration versions, failure history and findings remain visible. |
 
 Unknown and stale take precedence over degraded; every active issue remains listed. A retry cannot refresh evidence, clear a previous failed import or enlarge the non-retry parser-rate denominator. New input with old original events cannot disguise stale event evidence merely by being imported now.
+
+Schema 2 computes current freshness from attempts under the current configuration and after the latest activation boundary. An unresolved earlier failure remains visible until a supported, non-retry successful import recovers it. Lifetime counters and all earlier receipts remain available. `historical_health` reevaluates the complete retained receipt history using the **current** expectation and evaluation clock; it is not a frozen past health report. Exact earlier policy summaries remain in `configuration_versions`.
 
 Clock checks compare journal sequence order, supplied event times and the evaluation clock. They expose excessive clock rollback, future-dated receipts/events and an original event ahead of its journal receipt. Historical anomaly counts remain visible when later valid new data resolves an active issue. The upstream wrapper receipt time is retained as lineage; this version does not independently score upstream transport delay from that field.
 
@@ -142,7 +146,7 @@ The pure health evaluator has explicit heartbeat semantics for future callers, t
 
 Every view checks the retained evidence, configured origins, exact canonical document hashes, foreign references, batch accounting, ordered receipts, retry/new-observation counters and current state fingerprints. It recomputes original observations and findings. Unknown scopes fail; they do not produce an empty healthy report. Reads use a consistent SQLite transaction.
 
-The evaluation ID covers scope, projection version, unchanged rule version and canonical observation/finding sets. The collection-state fingerprint additionally covers source inventory, batches, envelopes and attempt history. A retry can change the state fingerprint while leaving the evaluation ID unchanged. A different evaluation clock changes the displayed health without changing stored evidence.
+The evaluation ID covers scope, projection version, unchanged rule version and canonical observation/finding sets. The collection-state fingerprint additionally covers source inventory, batches, envelopes, attempt history, configuration versions, lifecycle operations, historical receipt/batch contexts and migration metadata. A retry or administrative operation can change the state fingerprint while leaving the evaluation ID unchanged. A different evaluation clock changes the displayed health without changing stored evidence.
 
 Backup uses SQLite's consistent backup API and checks basic SQLite integrity. Run `collection verify` against the copy to check the semantic evidence contract as well; a backup operation alone is not that verification. Keep original source files separately when they are required for later raw-byte checks. Hashes cannot reconstruct omitted payloads.
 
@@ -156,9 +160,13 @@ Backup uses SQLite's consistent backup API and checks basic SQLite integrity. Ru
 | Registered sources per scope | 1,000 |
 | Successful batches per scope | 1,000 |
 | Attempt receipts per scope, including retries/failures | 1,000 |
+| Configuration versions per source | 100 |
+| Configuration versions across one scope | 4,096 |
+| Lifecycle operations across one scope | 4,096 |
 | Detailed rejection samples per attempt | 20; total and omitted count remain available |
+| Explicit schema-1 copy migration | 100 scopes, 512 MiB; 10-second backup progress deadline |
 
-These limits are development bounds, not production sizing. Existing legacy limits remain unchanged. Neither store has automatic retention, compaction, source retirement or a supported schema-migration command.
+These limits are development bounds, not production sizing. Existing legacy limits remain unchanged. Collection schema 2 supports explicit source retirement and a narrowly defined schema-1 copy upgrade. Neither store has automatic retention or compaction; the separate top-level v2 evidence format has no supported migration into this ledger.
 
 Canonical principals, assets, origins and timestamps can still be sensitive even though complete raw payloads and account lookup tables are omitted. SQLite is plaintext. Namespace checks are not user authorisation, and local fingerprints detect inconsistent alteration rather than a malicious database owner who rewrites content and hashes together. There is no signed provenance or immutable forensic custody claim.
 
