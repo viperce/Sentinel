@@ -218,7 +218,7 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(batch.counts["accepted"], 1)
         self.assertNotIn("private-test-value", json.dumps(envelope_to_record(batch.envelopes[0])))
 
-    def test_nine_digit_and_nonascii_fraction_are_explicitly_outside_profile(self):
+    def test_nonzero_finer_and_nonascii_fraction_are_explicitly_outside_profile(self):
         for stamp in ("2026-01-01T08:00:00.000000001Z", "2026-01-01T08:00:00.000000٠Z"):
             with self.subTest(stamp=stamp):
                 batch = self.collect([windows_record(timestamp=stamp)])

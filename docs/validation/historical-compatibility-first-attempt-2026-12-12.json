@@ -1,0 +1,245 @@
+{
+  "baseline_commit": "fac2928ed9e4c1b55daa936e586a3c856124a48d",
+  "baseline_sources": {
+    "sentinel/__init__.py": {
+      "bytes": 92,
+      "sha256": "23afec9d6f2adf16aa26ddc46281781f008deb728bad6dcffd527fd303cf81b7"
+    },
+    "sentinel/__main__.py": {
+      "bytes": 3600,
+      "sha256": "5215b7caadecde6e5d746b91e35b0ba0ca05c6d409c7cba9930c98fcf05b8ce8"
+    },
+    "sentinel/adapters.py": {
+      "bytes": 11431,
+      "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+    },
+    "sentinel/collection.py": {
+      "bytes": 16421,
+      "sha256": "7ca3409193081519face8540943c23ec13019e5f51733e7f6ea9ae56f9608dcd"
+    },
+    "sentinel/collection_cli.py": {
+      "bytes": 6023,
+      "sha256": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e"
+    },
+    "sentinel/collection_report.py": {
+      "bytes": 19671,
+      "sha256": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361"
+    },
+    "sentinel/envelope.py": {
+      "bytes": 11793,
+      "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+    },
+    "sentinel/evidence.py": {
+      "bytes": 18634,
+      "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+    },
+    "sentinel/health.py": {
+      "bytes": 16765,
+      "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+    },
+    "sentinel/journal.py": {
+      "bytes": 40302,
+      "sha256": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9"
+    },
+    "sentinel/journal_v1.py": {
+      "bytes": 24659,
+      "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+    },
+    "sentinel/lifecycle.py": {
+      "bytes": 23105,
+      "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+    },
+    "sentinel/migration.py": {
+      "bytes": 13225,
+      "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+    },
+    "sentinel/replay.py": {
+      "bytes": 13125,
+      "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+    },
+    "sentinel/report.py": {
+      "bytes": 7607,
+      "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "REPOSITORY/scripts/check_historical_compatibility.py",
+        "--worker",
+        "reference",
+        "TEMP/reference",
+        "TEMP/data",
+        "TEMP/reference.json"
+      ],
+      "exit_code": 1,
+      "mode": "reference",
+      "seconds": 0.386873,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "completed": false,
+  "current_sources": {
+    "sentinel/__init__.py": {
+      "bytes": 92,
+      "sha256": "76cf57ec8819701bdaaf2737f5411e0a647cfa67dfa3dc4eccd86326e6a98e1e"
+    },
+    "sentinel/__main__.py": {
+      "bytes": 3600,
+      "sha256": "5215b7caadecde6e5d746b91e35b0ba0ca05c6d409c7cba9930c98fcf05b8ce8"
+    },
+    "sentinel/adapters.py": {
+      "bytes": 11431,
+      "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+    },
+    "sentinel/collection.py": {
+      "bytes": 17609,
+      "sha256": "cf1583f5c751260e87fa42407e88aa3b47b4026d3310073e9847f9cab5fa74b9"
+    },
+    "sentinel/collection_cli.py": {
+      "bytes": 6023,
+      "sha256": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e"
+    },
+    "sentinel/collection_report.py": {
+      "bytes": 19671,
+      "sha256": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361"
+    },
+    "sentinel/envelope.py": {
+      "bytes": 11793,
+      "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+    },
+    "sentinel/evidence.py": {
+      "bytes": 18634,
+      "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+    },
+    "sentinel/health.py": {
+      "bytes": 16765,
+      "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+    },
+    "sentinel/journal.py": {
+      "bytes": 40302,
+      "sha256": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9"
+    },
+    "sentinel/journal_v1.py": {
+      "bytes": 24659,
+      "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+    },
+    "sentinel/lifecycle.py": {
+      "bytes": 23105,
+      "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+    },
+    "sentinel/migration.py": {
+      "bytes": 13225,
+      "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+    },
+    "sentinel/replay.py": {
+      "bytes": 13125,
+      "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+    },
+    "sentinel/report.py": {
+      "bytes": 7607,
+      "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    }
+  },
+  "date": "2026-12-12",
+  "environment": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "system": "Linux"
+  },
+  "evaluation_clock": "2026-12-12T08:20:00+00:00",
+  "failures": [
+    {
+      "message": "reference compatibility worker failed",
+      "type": "ValueError"
+    }
+  ],
+  "harness": {
+    "bytes": 25206,
+    "sha256": "ccc2c28e7fcf13787e3f99164704460776868cb1b3272fa428cdca590e3c2921"
+  },
+  "limitations": [
+    "Synthetic bounded fixtures only; no live source or complete coverage is established.",
+    "The pinned Git commit must already exist locally; no network fetch is attempted.",
+    "Only this host Python/SQLite/OS combination was exercised.",
+    "Byte preservation is measured on quiescent local files, not hostile or concurrent writers.",
+    "Frozen journal_v1 is used as a supported reader; old-format fixture writes use only the pinned baseline package.",
+    "The baseline legacy writer's clock is replaced only in its disposable process for deterministic fixture timestamps."
+  ],
+  "reference": {
+    "checks": {
+      "baseline_attempts_include_success_retry_rejection_and_missing_input": true,
+      "baseline_collection_rejects_both_padded_spellings": true,
+      "baseline_has_three_configuration_versions_and_retired_history": true,
+      "baseline_legacy_adapter_rejects_both_padded_spellings": true
+    },
+    "completed": false,
+    "failures": [
+      {
+        "message": "Object of type mappingproxy is not JSON serializable",
+        "type": "TypeError"
+      }
+    ],
+    "loaded_modules": {
+      "sentinel/__init__.py": {
+        "bytes": 92,
+        "sha256": "23afec9d6f2adf16aa26ddc46281781f008deb728bad6dcffd527fd303cf81b7"
+      },
+      "sentinel/adapters.py": {
+        "bytes": 11431,
+        "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+      },
+      "sentinel/collection.py": {
+        "bytes": 16421,
+        "sha256": "7ca3409193081519face8540943c23ec13019e5f51733e7f6ea9ae56f9608dcd"
+      },
+      "sentinel/envelope.py": {
+        "bytes": 11793,
+        "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+      },
+      "sentinel/evidence.py": {
+        "bytes": 18634,
+        "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+      },
+      "sentinel/health.py": {
+        "bytes": 16765,
+        "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+      },
+      "sentinel/journal.py": {
+        "bytes": 40302,
+        "sha256": "6d504c2ac880d179d7cd964ffe07aa1a27d2c7015c4a92bee4b57e871cdb4ee9"
+      },
+      "sentinel/journal_v1.py": {
+        "bytes": 24659,
+        "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+      },
+      "sentinel/lifecycle.py": {
+        "bytes": 23105,
+        "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+      },
+      "sentinel/migration.py": {
+        "bytes": 13225,
+        "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+      },
+      "sentinel/replay.py": {
+        "bytes": 13125,
+        "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+      }
+    },
+    "mode": "reference",
+    "network_audit_guard_installed": true,
+    "package_version": "0.0.5",
+    "status": "failed"
+  },
+  "schema_version": 1,
+  "status": "failed",
+  "unchanged_legacy_contract_modules": {
+    "sentinel/adapters.py": true,
+    "sentinel/journal_v1.py": true,
+    "sentinel/replay.py": true
+  }
+}

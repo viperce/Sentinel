@@ -11,6 +11,7 @@ from .adapters import load_batch, load_config
 from .evidence import backup, ingest, snapshot
 from .report import render, write_new
 from .collection_cli import configure as configure_collection, run as run_collection
+from .capture_cli import configure as configure_capture, run as run_capture
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -35,10 +36,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--database", required=True, type=Path)
     p.add_argument("--output", required=True, type=Path)
     configure_collection(commands)
+    configure_capture(commands)
     args = parser.parse_args(argv)
     try:
         if args.command == "collection":
             return run_collection(args)
+        elif args.command == "capture":
+            return run_capture(args)
         elif args.command == "import":
             batch = load_batch(args.input, load_config(args.config))
             if batch.rejections:

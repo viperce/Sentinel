@@ -1,0 +1,94 @@
+{
+  "case_id": "C3",
+  "description": "Synthetic restart measurements with one delayed original, a duplicate and an unmeasured archive segment; no real restart was executed",
+  "execution": "synthetic",
+  "origins": [
+    {
+      "generation": "fixture-generation-1",
+      "namespace": "synthetic-endpoint.security",
+      "reason": "Explicit fictional stream; no real endpoint lineage or reset is inferred",
+      "reviewed_by": "synthetic-fixture-author"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "synthetic-capture-lab",
+  "segments": [
+    "before",
+    "during",
+    "after"
+  ],
+  "stages": {
+    "alerts": {
+      "artifact": {
+        "bytes": 1381,
+        "id": "C3_alerts",
+        "records": 3,
+        "sha256": "afbf3f22f06bdf90c2f4a63020a24b9ee5820f1c71d882f35deb9181de6e3c0c"
+      },
+      "captured_at": "2026-12-12T08:20:00Z",
+      "reason": null,
+      "segments": {
+        "after": "present",
+        "before": "present",
+        "during": "present"
+      },
+      "selection": "filtered",
+      "source": "synthetic-alerts"
+    },
+    "archive": {
+      "artifact": {
+        "bytes": 1384,
+        "id": "C3_archive",
+        "records": 3,
+        "sha256": "53ee467f2b432cebab42a8f1d50377a62e44121819b2f21c2aaf8d25933e7d63"
+      },
+      "captured_at": "2026-12-12T08:20:00Z",
+      "reason": "Synthetic archive measurement for the during segment is unavailable",
+      "segments": {
+        "after": "present",
+        "before": "present",
+        "during": "missing"
+      },
+      "selection": "bounded_sample",
+      "source": "synthetic-archive"
+    },
+    "native": {
+      "artifact": {
+        "bytes": 1328,
+        "id": "C3_native",
+        "records": 3,
+        "sha256": "49a2cf6a414e04d6ce1263b2b9f753a4c809fde1f35fb80629665d32061c875e"
+      },
+      "captured_at": "2026-12-12T08:20:00Z",
+      "reason": null,
+      "segments": {
+        "after": "present",
+        "before": "present",
+        "during": "present"
+      },
+      "selection": "bounded_sample",
+      "source": "synthetic-native"
+    },
+    "sentinel": {
+      "artifact": {
+        "bytes": 1921,
+        "id": "C3_sentinel",
+        "records": 4,
+        "sha256": "d91727b4d8b7c0e9b870fff2a8649082602e6008a5df1bd580e92d2019637994"
+      },
+      "captured_at": "2026-12-12T08:20:00Z",
+      "reason": null,
+      "segments": {
+        "after": "present",
+        "before": "present",
+        "during": "present"
+      },
+      "selection": "bounded_sample",
+      "source": "synthetic-sentinel"
+    }
+  },
+  "window": {
+    "end": "2026-12-12T08:10:00Z",
+    "start": "2026-12-12T08:00:00Z"
+  }
+}

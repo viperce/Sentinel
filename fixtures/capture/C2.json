@@ -1,0 +1,84 @@
+{
+  "case_id": "C2",
+  "description": "Synthetic normalized expectation for equivalent padded source timestamps; raw spellings are tested separately by the collection adapter suite",
+  "execution": "synthetic",
+  "origins": [
+    {
+      "generation": "fixture-generation-1",
+      "namespace": "synthetic-endpoint.security",
+      "reason": "Explicit fictional stream; no real endpoint lineage or reset is inferred",
+      "reviewed_by": "synthetic-fixture-author"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "synthetic-capture-lab",
+  "segments": [
+    "whole"
+  ],
+  "stages": {
+    "alerts": {
+      "artifact": {
+        "bytes": 1401,
+        "id": "C2_alerts",
+        "records": 3,
+        "sha256": "d4585accfaa4fe8a52827368396e7b3eb26223b279c3354c695ff5f2cf8fe970"
+      },
+      "captured_at": "2026-12-12T08:20:00Z",
+      "reason": null,
+      "segments": {
+        "whole": "present"
+      },
+      "selection": "filtered",
+      "source": "synthetic-alerts"
+    },
+    "archive": {
+      "artifact": {
+        "bytes": 468,
+        "id": "C2_archive",
+        "records": 1,
+        "sha256": "a40d28b376b1b99371819ee620fcc7808f3a38e08c2153404a7bcfee74efc8c0"
+      },
+      "captured_at": "2026-12-12T08:20:00Z",
+      "reason": null,
+      "segments": {
+        "whole": "present"
+      },
+      "selection": "bounded_sample",
+      "source": "synthetic-archive"
+    },
+    "native": {
+      "artifact": {
+        "bytes": 449,
+        "id": "C2_native",
+        "records": 1,
+        "sha256": "5facc1279035f6767722206a5dc66d33292a83c6692ab5111fbb063479c1103b"
+      },
+      "captured_at": "2026-12-12T08:20:00Z",
+      "reason": null,
+      "segments": {
+        "whole": "present"
+      },
+      "selection": "bounded_sample",
+      "source": "synthetic-native"
+    },
+    "sentinel": {
+      "artifact": {
+        "bytes": 487,
+        "id": "C2_sentinel",
+        "records": 1,
+        "sha256": "7fe77237a5417e3939aa9a8bcb73d9baaa7e16c8d9139eb38aab7b2efec7c3d0"
+      },
+      "captured_at": "2026-12-12T08:20:00Z",
+      "reason": null,
+      "segments": {
+        "whole": "present"
+      },
+      "selection": "bounded_sample",
+      "source": "synthetic-sentinel"
+    }
+  },
+  "window": {
+    "end": "2026-12-12T08:10:00Z",
+    "start": "2026-12-12T08:00:00Z"
+  }
+}

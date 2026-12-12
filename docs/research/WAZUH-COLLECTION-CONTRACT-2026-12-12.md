@@ -55,7 +55,9 @@ The pinned decoder excludes some empty, `-`, and `(NULL)` event-data values.
 Therefore missing JSON keys must be checked against native XML before
 attributing their absence to transport loss. [Decoder][decoder]
 
-### Precision: verified incompatibility, proposed correction
+### Precision: original incompatibility and completed offline correction
+
+**0.0.6 implementation update, 12 December 2026:** the collection-only correction is complete, with 23 independent timestamp regressions and a pinned earlier-code historical-ledger comparison. Equivalent eight/nine-digit zero padding now preserves the seventh tick and existing identities. The legacy adapter remains limited to seven digits; unsupported finer precision still fails closed. The original probe below is retained as evidence of the earlier gap, not as the current result. See [the compatibility decision](../TIMESTAMP-COMPATIBILITY.md) and [executed results](../TEST-RESULTS.md).
 
 Microsoft's event API identifies time as FILETIME and the record number as
 UInt64; FILETIME uses 100 ns units. This describes representation, not measured
@@ -97,13 +99,13 @@ Observed results, exit status 0:
 2026-12-12T08:00:00.073081501Z 0 1
 ```
 
-This is a safe rejection, not silent time corruption. Proposed next change:
+This was a safe rejection, not silent time corruption. The original proposed change was:
 accept bounded eight/nine-digit spellings only when every digit after the
 seventh is zero; normalize those zeros without losing the seventh tick. Keep
 existing identities for already supported inputs, keep nonzero finer precision
 rejected, and test semantic equality, offsets, invalid dates, conflicts and
 retry accounting. Do not broaden the core event timestamp schema merely to
-accommodate a source spelling. This research task did not modify the parser.
+accommodate a source spelling. The original research task did not modify the parser; the subsequent 0.0.6 change implements this bounded behavior without changing the legacy adapter or stored identity constants.
 
 ## 3. Bookmarks and reset boundaries
 
@@ -167,6 +169,8 @@ alone to compare detection quality or label network coverage complete.
 
 ## 5. Proposed capture / restart / reset / restore fixtures
 
+**0.0.6 offline preparation update:** [strict manifests and a normalized measurement assessor](../CAPTURE-FIXTURES.md) now exercise C1–C3 using synthetic artifacts. C4–C10 validate as unexecuted plans. The [capture demonstration](../validation/capture-demo-0.0.6-2026-12-12.json) passes 12 checks across 11 CLI commands; it preserves unknown coverage and missing-phase comparisons. It does not parse native exports, run the upstream cases below or prove that normalized measurements derive from real captured events.
+
 **None of these lab experiments has been run.** Use one disposable Windows
 endpoint and the isolated manager described in the lab runbook, after its
 existing deployment gates are satisfied. Use a fixed short window, a bounded
@@ -178,7 +182,7 @@ presence/hash and diagnostic logs. Record absence as an observed result.
 | Fixture | Controlled case and capture evidence | Expected comparison and unresolved questions |
 | --- | --- | --- |
 | C1 — normal capture | A benign success, several deliberate failures, then success; native XML plus available alerts/archives | Check exact record ID, original time, computer/channel, target identity and type. Compare counts by original identity; actual export compatibility remains unverified. |
-| C2 — time spellings | Retain naturally emitted fractional widths; add separately labelled synthetic 6/7/8/9-digit variants | Equivalent zero-padded values should preserve identities after the proposed parser correction. Genuine finer precision must remain explicit and unsupported. Do not replace original capture text. |
+| C2 — time spellings | Retain naturally emitted fractional widths; add separately labelled synthetic 6/7/8/9-digit variants | The 0.0.6 collection correction preserves equivalent zero-padded identities in synthetic tests; naturally emitted capture text still needs actual lab validation. Genuine finer precision remains unsupported. Do not replace original capture text. |
 | C3 — ordinary agent restart | Keep the Windows log intact; generate labelled before/during/after actions. Run separately with future-only and bookmark recovery configurations | Compare received original sets, duplicates and gaps; retain effective setting and bookmark state. These are two different contracts, not interchangeable restart results. |
 | C4 — absent or unusable bookmark | On a disposable clone, preserve the original bookmark, then test missing and invalid copies separately | Capture collector diagnostics and the first received native ID. Determine which retained records are absent; never report a new subscription as a full backfill. |
 | C5 — manager interruption | Keep the agent running while the isolated manager is unavailable, then restore connectivity | Measure delivery lag, retries and any missing originals against endpoint evidence. Separate transport/queue behavior from the collector's bookmark position; no capacity guarantee is established here. |
@@ -196,12 +200,8 @@ restored; restoring only the manager cannot establish endpoint stream continuity
 
 ## 6. Ordered next work
 
-1. Implement the bounded zero-padding timestamp correction and independently
-   test old-ID compatibility, seventh-tick preservation and strict rejection of
-   unsupported precision. Record the adapter/collection-version decision.
-2. Define a small fixture manifest for the matrix: case ID, reviewed lineage,
-   input hashes, selected audit/query scope, expected accounting and explicit
-   unknowns. Do not add a live connector or automatic generation inference.
+1. Completed in 0.0.6: bounded zero-padding support, independent old-ID/tick/rejection tests and historical-ledger comparison. Preserve [the explicit compatibility decision](../TIMESTAMP-COMPATIBILITY.md); future changes must not silently broaden legacy verification.
+2. Completed as synthetic preparation: strict bounded manifests, reviewed lineage, input hashes, selection/phase labels, duplicate/conflict accounting and unknown outcomes. Next, bind normalized Sentinel-stage measurements to verified ledger evidence; current fixtures are assertions rather than an implemented raw-to-measurement provenance chain. Keep raw conversion and absent metadata explicit, without a live connector or automatic generation inference.
 3. Complete the existing provenance/runtime gates before any isolated VM run.
    Start with C1–C3; use their actual records to validate archive/alert export
    shapes and adjust the remaining matrix. The later reset/restore cases need

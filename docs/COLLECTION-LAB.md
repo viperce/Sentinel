@@ -1,4 +1,4 @@
-# Collection and provenance contract — 0.0.5
+# Collection and provenance contract — 0.0.6
 
 ## Purpose and compatibility
 
@@ -51,7 +51,9 @@ The complete canonical configuration is revalidated in memory before use. The le
 | Lifecycle `recorded_at` | The supplied local operation time; unknown earlier registration times remain null after migration. Persisted sequence/attempt barriers establish revision order even when clocks tie or regress. |
 | Health `evaluated_at` | The clock used to calculate freshness for a status/report/export/verify operation. Reading a view does not write a new import attempt. |
 
-The original timestamp profile accepts up to seven ASCII fractional digits through the Wazuh adapter; the core timestamp and upstream receipt profiles accept up to six. Nine-digit fractional timestamps are outside this implemented profile and are rejected. This is a narrow Wazuh-shaped JSON profile, not general Windows XML timestamp compatibility. Correlation still operates at microsecond precision: the retained seventh digit does not establish before/after ordering inside a tied microsecond.
+The collection Wazuh profile accepts zero through seven ASCII fractional digits, and equivalent eight/nine-digit spellings only when every digit after the seventh is zero. It removes those padding zeros from a detached parser view, preserves the seventh digit, and retains raw-file/line hashes over the original bytes. Nonzero finer precision, more than nine fractional digits, invalid dates and malformed/non-ASCII spellings are refused. The legacy top-level Wazuh adapter remains limited to seven digits; the core event, normalized-v2 and upstream receipt profiles remain limited to six. See [the explicit compatibility decision](TIMESTAMP-COMPATIBILITY.md) and [executed historical comparison](validation/HISTORICAL-COMPATIBILITY-2026-12-12.md).
+
+This remains a narrow Wazuh-shaped JSON profile, not general Windows XML timestamp compatibility. Correlation still operates at microsecond precision: the retained seventh digit participates in original-content conflict checks but does not establish detector ordering inside a tied microsecond. Re-reading an old ledger does not reparse its raw input or rewrite a previously rejected attempt. Newly importing the same formerly unsupported file records a new attempt under the current acceptance behavior.
 
 Upstream event type, rule IDs and optional logon type remain visible in each envelope. Missing optional values stay unknown. The parser does not substitute subject-account fields for the target account or turn a null SID into an identity. Wazuh envelopes state `completeness: partial`; normalized fixtures state `unknown`. These metadata values do not establish full collection coverage or add a production logon-type tuning rule.
 

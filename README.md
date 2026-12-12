@@ -2,7 +2,7 @@
 
 **Version 0.0.6 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
 
-The 0.0.6 timestamp compatibility checkpoint accepts equivalent eight/nine-digit zero-padded Windows source times in the collection path, preserving existing identities and the separate legacy adapter profile. Its 23 focused regressions pass. Historical-ledger comparison, capture fixtures and final validation are in progress; the 0.0.5 [test report](docs/TEST-RESULTS.md) remains dated historical evidence until the final results replace it. See [the compatibility decision](docs/TIMESTAMP-COMPATIBILITY.md) and [progress](docs/PROGRESS.md).
+Version 0.0.6 accepts equivalent eight/nine-digit zero-padded Windows source times in the collection path, preserving existing identities and the separate legacy adapter profile. It also adds bounded synthetic capture comparisons for the planned Wazuh laboratory. The current suite passes **401 tests**; a separately executed 0.0.5 reference confirms historical ledger compatibility. See the [test report](docs/TEST-RESULTS.md), [timestamp decision](docs/TIMESTAMP-COMPATIBILITY.md), [capture guide](docs/CAPTURE-FIXTURES.md) and [progress](docs/PROGRESS.md).
 
 The current deliverable is a working **offline integration laboratory**, with bounded file import, explicitly configured original-event provenance, durable collection-failure accounting, deterministic example detections, transactional SQLite evidence, local HTML reports, and backup verification. A complete SIEM, production collector, deployable VM, and operational integrations remain future milestones.
 
@@ -15,6 +15,8 @@ The current deliverable is a working **offline integration laboratory**, with bo
 - [Offline contract and limits](docs/OFFLINE-LAB.md)
 - [Versioned collection and provenance contract](docs/COLLECTION-LAB.md)
 - [Source lifecycle, compatibility and copy-upgrade guide](docs/SOURCE-LIFECYCLE.md)
+- [Windows source timestamp compatibility](docs/TIMESTAMP-COMPATIBILITY.md)
+- [Synthetic capture/restart fixture comparisons](docs/CAPTURE-FIXTURES.md)
 - [Wazuh isolated-lab runbook](docs/lab/WAZUH-LAB.md) and [acceptance gates](docs/lab/ACCEPTANCE.md)
 - [Development boundaries](AGENTS.md)
 
@@ -25,6 +27,7 @@ The current deliverable is a working **offline integration laboratory**, with bo
 | Input | Local JSONL files; original normalized v2 fixtures, or a narrow Wazuh Windows export adapter |
 | Identity | Configured organisation/site namespace, source instance, agent/computer binding and explicit account mapping |
 | Wazuh mapping | Windows Security 4624/4625 observations; source event time, stable record identity and duplicate wrapper suppression |
+| Source time | Collection accepts equivalent 8/9-digit zero padding; retains the seventh tick and refuses unsupported finer precision |
 | Original observations | v3 envelopes retain deliveries separately; explicitly shared original stream/generation/native IDs deduplicate across collectors |
 | Collection health | Configured source inventory, unknown/stale/degraded/current states, separate original-event and import freshness, injected clock |
 | Source lifecycle | Versioned configurations, explicit retirement/reactivation, revision checks and preserved historical evidence/failures |
@@ -35,9 +38,23 @@ The current deliverable is a working **offline integration laboratory**, with bo
 | Presentation | Self-contained HTML with escaped values, evidence links, configuration/audit history and explicit unknown live coverage |
 | Recovery | SQLite backup and verification of a restored copy |
 | Compatibility | Collection schema 1 remains readable; explicit copy upgrade creates schema 2 without replacing the original |
+| Capture fixtures | Explicit native/archive/alert/Sentinel sample comparison; missing phases and real coverage stay unknown |
 | Validation | Standard-library tests, independent adversarial review and synthetic benchmark tooling |
 
 Wazuh, LibreNMS, Suricata and other engines have **not** been installed or tested against live telemetry in this environment. Input fixtures are synthetic. This prototype is not yet OCSF-compatible and does not execute Sigma rules. Its example rules do not establish compromise or production detection accuracy.
+
+## Run the capture-fixture demonstration
+
+Requires Python 3.11+ and standard-library runtime dependencies. Choose a new output directory:
+
+```bash
+python3 scripts/demo_capture.py --directory local-data/capture-demo
+python3 -m sentinel capture assess --manifest fixtures/capture/C3.json --artifacts fixtures/capture/artifacts
+```
+
+The demonstration passes **12 acceptance checks through 11 CLI commands**. C1 compares four originals across four stages; C2 preserves a 100 ns original despite duplicate measurements; C3 matches delayed observations across restart phases while leaving its missing archive phase unknown. C4–C10 are explicitly unexecuted plans. All results retain `coverage: unknown` and `real_capture_executed: false`.
+
+These files contain normalized synthetic measurements, not raw Windows/Wazuh captures. They establish comparison behavior, not a measured loss rate or a successful restart/reset/restore. Original stream generations remain explicit operator assertions. See [the schema and limits](docs/CAPTURE-FIXTURES.md) and [the saved demonstration](docs/validation/capture-demo-0.0.6-2026-12-12.json).
 
 ## Run the source lifecycle demonstration
 
@@ -49,11 +66,11 @@ python3 -m unittest discover -s tests -v
 python3 scripts/demo_lifecycle.py --directory local-data/lifecycle-demo
 ```
 
-Choose a new output directory, then open `local-data/lifecycle-demo/lifecycle-report.html` locally. The demonstration exercises versioned configuration, failure and retry history, retirement, blocked retired imports, reactivation, explicit log-generation changes, verified backup and an earlier collection-format upgrade. It passes **19 acceptance checks through 23 CLI commands**. Final synthetic totals: **7 original observations, 13 deliveries, 1 review finding and 7 import attempts**, with one current collector and one separately retained retired source. A rejected attempt remains in history after successful recovery. All freshness claims use an explicit fixed laboratory clock.
+Choose a new output directory, then open `local-data/lifecycle-demo/lifecycle-report.html` locally. The demonstration exercises versioned configuration, failure and retry history, retirement, blocked retired imports, reactivation, explicit log-generation changes, verified backup and an earlier collection-format upgrade. Its saved **0.0.5** run passed **19 acceptance checks through 23 CLI commands**. Final synthetic totals: **7 original observations, 13 deliveries, 1 review finding and 7 import attempts**, with one current collector and one separately retained retired source. A rejected attempt remains in history after successful recovery. All freshness claims use an explicit fixed laboratory clock. Current regression and installed-package checks exercise the preserved lifecycle behavior; older demonstration files retain their original version labels.
 
 See the [saved lifecycle report](docs/examples/lifecycle-report.html), [upgraded earlier-format report](docs/examples/upgraded-collection-report.html), [complete experiment record](docs/validation/lifecycle-demo-0.0.5-2026-12-12.json), and [operator commands and rollback boundaries](docs/SOURCE-LIFECYCLE.md). HTML is self-contained; GitHub's file view shows its source, so download the raw file to open the report in a browser.
 
-## Run the new collection demonstration
+## Run the collection demonstration
 
 Requires Python 3.11+ with SQLite; runtime dependencies are all in the standard library. From the repository root:
 
@@ -107,6 +124,8 @@ Our original work should improve evidence handling, identity mapping, collection
 ## Operating limits
 
 This is a bounded, single-operator file-analysis tool: at most 10,000 input lines, 64 KiB per adapter record and 16 MiB per file. The collection ledger allows 10,000 original observations, 50,000 delivery envelopes, 1,000 sources, 1,000 attempts and 1,000 committed batches per scope. It retains up to 100 configuration versions per source, 4,096 versions and 4,096 lifecycle operations per scope. Rejection details retain at most 20 safe line/code samples per attempt. The explicit copy upgrade is bounded to 100 scopes and 512 MiB with a ten-second backup progress deadline. Bounds fail closed without deleting history. The earlier v2 store retains its documented limits, and the original replay reader retains its smaller 16-KiB line limit. There is no listener, live poller, background scheduler, agent rollout or response action.
+
+Capture assessment has separate limits: a 64-KiB manifest, four declared stage artifacts of at most 1 MiB/1,000 records each, a combined 4 MiB/4,000 records, and a maximum one-day sample window. It reads only declared regular files and refuses existing output destinations. Operator-selected parent directories remain trusted. No raw-export conversion or capture provenance authentication is implemented.
 
 Namespace separation is not authentication or multi-tenant access control. Database hashes and consistency checks detect certain accidental or incomplete alterations; an attacker who controls the database can rewrite both content and hashes. Keep original source files separately if original payload preservation is required. Source-line fingerprints alone cannot reconstruct them.
 

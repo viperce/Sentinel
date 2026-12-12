@@ -17,6 +17,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -47,7 +48,7 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
     with output.open("x", encoding="utf-8") as destination:
         record = {"schema_version": 1, "validation_date": None if validation_date is None else validation_date.isoformat(), "status": "running",
                   "completed": False,
-                  "scope": "offline wheel and isolated installed-package lifecycle validation",
+                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp and capture validation",
                   "evaluation_clock": CLOCK, "commands": [], "checks": {}, "failures": [],
                   "environment": {"python": sys.version, "platform": platform.platform()},
                   "limitations": ["Only the available host Python was exercised; Python 3.11 remains untested.",
@@ -59,6 +60,7 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
                                   "Python socket audit hooks are validation instrumentation, not an operating-system security boundary.",
                                   "The package exposes python -m sentinel; no console-script entry point is configured."]}
         frozen = {}
+        frozen_fixtures = {}
         temporary = None
 
         def redact(value):
@@ -132,6 +134,20 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
             frozen = {name: (ROOT / name).read_bytes() for name in names}
             record["sources_at_build"] = {name: fingerprint(data) for name, data in frozen.items()}
             record["validation_script"] = fingerprint(Path(__file__).read_bytes())
+            for case in ("C1", "C3", "C4"):
+                name = f"fixtures/capture/{case}.json"
+                data = (ROOT / name).read_bytes()
+                frozen_fixtures[name] = data
+                manifest = json.loads(data)
+                for stage in manifest["stages"].values():
+                    artifact = stage["artifact"]
+                    if artifact is None:
+                        continue
+                    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", artifact["id"]):
+                        raise ValueError("capture packaging fixture has an unsafe artifact identifier")
+                    artifact_name = "fixtures/capture/artifacts/" + artifact["id"] + ".jsonl"
+                    frozen_fixtures[artifact_name] = (ROOT / artifact_name).read_bytes()
+            record["capture_fixtures_at_validation"] = {name: fingerprint(data) for name, data in frozen_fixtures.items()}
             project = tomllib.loads(frozen["pyproject.toml"].decode("utf-8"))["project"]
             record["project_version"] = project["version"]
             check("project_has_no_declared_runtime_dependencies", project["dependencies"] == [])
@@ -153,6 +169,13 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
                     path = staged / name
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(data)
+                for name, data in frozen_fixtures.items():
+                    path = work / Path(name).relative_to("fixtures")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                check("capture_fixtures_are_copied_exactly_outside_checkout", not work.resolve().is_relative_to(ROOT) and all(
+                    (work / Path(name).relative_to("fixtures")).read_bytes() == data
+                    for name, data in frozen_fixtures.items()))
                 host_python = str(Path(sys.executable).resolve())
                 command("build local wheel with installed backend", [host_python, "-I", "-c", AUDIT_GUARD +
                         "import setuptools.build_meta as backend; print(backend.build_wheel('dist'))"], staged)
@@ -375,6 +398,119 @@ print(json.dumps({'status':result['status'],'sequence':result['sequence']}))
                     "copy_upgrade_state_sha256": upgraded["state_sha256"],
                     "temporary_reports": {name: fingerprint((work / name).read_bytes())
                                           for name in ("lifecycle-report.html", "legacy-report.html", "upgraded-report.html")}}
+
+                # Exercise the new source spelling through the installed CLI.
+                # Its legacy comparison remains the unchanged adapter contract.
+                time_scope, time_source = "package-time-lab", "package-time-source"
+                time_configuration = {"schema_version": 2, "adapter": "wazuh-windows", "scope": time_scope,
+                    "source": time_source, "manager": "synthetic-time-manager",
+                    "agents": {"001": {"computer": "TIME-LAB.example.invalid", "asset": "asset:time-lab",
+                        "origin": {"namespace": "time-lab.security", "generation": "synthetic-generation-1"}}},
+                    "principals": {"LAB\\Example": "principal:synthetic-time-user"},
+                    "collection": {"stale_after_seconds": 900, "allowed_clock_skew_seconds": 30}}
+                time_legacy_configuration = deepcopy(time_configuration)
+                time_legacy_configuration["schema_version"] = 1
+                del time_legacy_configuration["collection"]
+                del time_legacy_configuration["agents"]["001"]["origin"]
+                time_rows = []
+                for fraction in ("1234567", "12345670", "123456700"):
+                    time_rows.append({"id": "synthetic-time-wrapper-" + fraction,
+                        "timestamp": "2026-12-12T08:00:01+0000", "manager": {"name": "synthetic-time-manager"},
+                        "agent": {"id": "001"}, "rule": {"id": "synthetic-time-rule", "level": 5},
+                        "data": {"win": {"system": {"providerName": "Microsoft-Windows-Security-Auditing",
+                            "channel": "Security", "computer": "TIME-LAB.example.invalid", "eventID": "4624",
+                            "eventRecordID": "501", "systemTime": "2026-12-12T08:00:00." + fraction + "Z"},
+                            "eventdata": {"targetDomainName": "LAB", "targetUserName": "Example", "logonType": "3"}}}})
+                time_config = json_file("time-collection-config.json", time_configuration)
+                time_legacy_config = json_file("time-legacy-config.json", time_legacy_configuration)
+                time_lines = [(json.dumps(row, sort_keys=True) + "\n").encode("utf-8") for row in time_rows]
+                time_input, seven_input, padded_input = work / "time-spellings.jsonl", work / "time-seven.jsonl", work / "time-padded.jsonl"
+                time_input.write_bytes(b"".join(time_lines))
+                seven_input.write_bytes(time_lines[0])
+                padded_input.write_bytes(b"".join(time_lines[1:]))
+                time_database, time_legacy_database = work / "time-collection.sqlite", work / "time-legacy.sqlite"
+                time_import = cli("import installed seven eight and nine digit source spellings", "import",
+                                  "--config", time_config, "--input", time_input, db=time_database)
+                check("installed_collection_accepts_equivalent_padded_source_times", time_import["status"] == "imported"
+                      and time_import["counts"]["accepted"] == 3 and time_import["counts"]["unique"] == 1
+                      and time_import["counts"]["timestamp_precision_reductions"] == 3 and time_import["new_observations"] == 1)
+                cli("import installed legacy seven digit reference", "import", "--config", time_legacy_config,
+                    "--input", seven_input, db=time_legacy_database, collection=False)
+                time_views = python_json("compare installed timestamp identities and raw evidence", '''
+import json,sys
+from pathlib import Path
+from sentinel import evidence,journal
+from sentinel.replay import parse_timestamp
+print(json.dumps({'collection':journal.snapshot(Path(sys.argv[1]),sys.argv[3],now=parse_timestamp(sys.argv[4])),
+                  'legacy':evidence.snapshot(Path(sys.argv[2]),sys.argv[3])}))
+''', str(time_database), str(time_legacy_database), time_scope, CLOCK)
+                deliveries = time_views["collection"]["envelopes"]
+                legacy_event = time_views["legacy"]["events"][0]
+                check("installed_padded_aliases_preserve_legacy_identity_and_seventh_tick", len(deliveries) == 3
+                      and all(row["event"]["event_id"] == legacy_event["event_id"]
+                              and row["event"]["timestamp"] == legacy_event["timestamp"]
+                              and row["submicrosecond_tick"] == 7 and row["origin"]["native_id"] == "501"
+                              for row in deliveries))
+                check("installed_padded_aliases_keep_exact_original_line_and_input_hashes", all(
+                    row["raw_reference"]["input_sha256"] == fingerprint(time_input.read_bytes())["sha256"]
+                    and row["raw_reference"]["raw_sha256"] == fingerprint(time_lines[row["raw_reference"]["line"] - 1])["sha256"]
+                    for row in deliveries) and {row["raw_reference"]["line"] for row in deliveries} == {1, 2, 3})
+                before_legacy_refusal = time_legacy_database.read_bytes()
+                legacy_time_rejection = cli("reject installed legacy padded source spellings", "import",
+                    "--config", time_legacy_config, "--input", padded_input, db=time_legacy_database,
+                    collection=False, expected=2)
+                check("installed_legacy_padded_rejection_preserves_its_existing_evidence", legacy_time_rejection["status"] == "rejected"
+                      and legacy_time_rejection["counts"]["rejected"] == 2
+                      and time_legacy_database.read_bytes() == before_legacy_refusal)
+                record["timestamp_smoke"] = {"configuration": time_configuration, "rows": time_rows,
+                    "input": fingerprint(time_input.read_bytes()), "line_fingerprints": [fingerprint(line) for line in time_lines],
+                    "legacy_reference_event": legacy_event, "collection_result": time_import,
+                    "legacy_rejection": legacy_time_rejection, "verified_envelopes": deliveries}
+
+                capture_directory = work / "capture"
+                def capture(label: str, manifest: Path, *, output_path: Path | None = None, expected: int = 0) -> dict:
+                    args = [str(python), "-I", "-m", "sentinel", "capture", "assess", "--manifest", str(manifest),
+                            "--artifacts", str(capture_directory / "artifacts")]
+                    if output_path is not None:
+                        args.extend(["--output", str(output_path)])
+                    value = command(label, args, work, expected=expected, runtime=True)
+                    return json.loads(value) if value else {}
+
+                capture_output = work / "capture-assessment.json"
+                c1 = capture("assess installed C1 synthetic capture fixture", capture_directory / "C1.json", output_path=capture_output)
+                check("installed_capture_c1_matches_samples_without_claiming_coverage", c1["status"] == "synthetic_assessment"
+                      and c1["coverage"] == "unknown" and c1["real_capture_executed"] is False
+                      and c1["lineage_assurance"] == "operator_asserted" and c1["stages"]["archive"]["duplicate_measurements"] == 1
+                      and len(c1["comparisons"]) == 4
+                      and all(row["status"] == "compared" and row["matched"]["count"] == 4
+                              and row["reference_only"]["count"] == row["downstream_only"]["count"] == row["content_conflicts"]["count"] == 0
+                              for row in c1["comparisons"]))
+                check("installed_capture_written_assessment_matches_stdout", json.loads(capture_output.read_text(encoding="utf-8")) == c1)
+                c3 = capture("assess installed C3 missing restart segment", capture_directory / "C3.json")
+                gap = next(row for row in c3["comparisons"] if row["segment"] == "during"
+                           and row["reference"] == "native" and row["downstream"] == "archive")
+                check("installed_capture_c3_missing_segment_stays_unknown_not_loss", c3["coverage"] == "unknown"
+                      and c3["real_capture_executed"] is False and gap["status"] == "unknown"
+                      and all(gap[field] is None for field in ("matched", "reference_only", "downstream_only", "content_conflicts"))
+                      and all(row["causal_classification"] == "unknown" for row in c3["comparisons"]))
+                c4 = capture("inspect installed C4 unexecuted bookmark plan", capture_directory / "C4.json")
+                check("installed_capture_c4_remains_an_unexecuted_plan", c4["status"] == "not_executed"
+                      and c4["coverage"] == "unknown" and c4["real_capture_executed"] is False
+                      and set(c4["stages"]) == {"native", "archive", "alerts", "sentinel"} and len(c4["comparisons"]) == 16
+                      and all(stage["records"] is None and stage["unique_originals"] is None for stage in c4["stages"].values())
+                      and all(row["status"] == "unknown" for row in c4["comparisons"]))
+                saved_assessment = capture_output.read_bytes()
+                capture("refuse installed capture output overwrite", capture_directory / "C1.json", output_path=capture_output, expected=2)
+                check("installed_capture_existing_output_is_preserved", capture_output.read_bytes() == saved_assessment)
+                bad_manifest = json.loads((capture_directory / "C1.json").read_text(encoding="utf-8"))
+                bad_manifest["stages"]["native"]["artifact"]["sha256"] = "0" * 64
+                bad_manifest_path = json_file("bad-capture-manifest.json", bad_manifest)
+                bad_output = work / "bad-capture-output.json"
+                capture("refuse installed capture fingerprint mismatch", bad_manifest_path, output_path=bad_output, expected=2)
+                check("installed_capture_fingerprint_mismatch_creates_no_assessment", not bad_output.exists())
+                record["capture_smoke"] = {"C1": c1, "C3": c3, "C4": c4,
+                    "assessment_file": fingerprint(saved_assessment),
+                    "negative_manifest": {"base_case": "C1", "changed_field": "stages.native.artifact.sha256", "replacement": "0" * 64}}
             record["completed"] = True
         except Exception as exc:
             record["failures"].append({"type": type(exc).__name__, "message": str(exc)})
@@ -388,6 +524,13 @@ print(json.dumps({'status':result['status'],'sequence':result['sequence']}))
                     record["failures"].append({"type": type(exc).__name__, "message": "Could not compare source files after validation."})
             if temporary is not None:
                 record["checks"]["temporary_wheel_environment_and_evidence_removed"] = not temporary.exists()
+            if frozen_fixtures:
+                try:
+                    record["checks"]["capture_fixture_files_unchanged_at_end"] = all((ROOT / name).is_file()
+                        and (ROOT / name).read_bytes() == data for name, data in frozen_fixtures.items())
+                except OSError:
+                    record["checks"]["capture_fixture_files_unchanged_at_end"] = False
+                    record["failures"].append({"type": "FixtureComparisonError", "message": "Could not compare capture fixtures after validation."})
             if not record["completed"] and not record["failures"]:
                 record["failures"].append({"type": "IncompleteValidation",
                     "message": "Validation ended before every installed-package check completed."})

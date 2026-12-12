@@ -21,6 +21,12 @@ Canonical identities/timestamps and even rejected-file hashes may be sensitive. 
 
 This single-operator tool has no authentication service, multi-user permissions, deployment encryption or live retention policy. Do not expose it as a web service. Hashes detect inconsistent alterations; they are not forensic signatures or protection against an owner who rewrites a database and its hashes. A backup needs semantic verification before it is treated as a recovered evidence set.
 
+## Offline capture assessment boundaries
+
+Capture assessment validates a strict bounded manifest and only its declared normalized JSONL artifacts. It checks exact hashes, byte/record counts, allowed identifiers, scope/source/origin bindings and semantic conflicts. The CLI refuses symlink/non-regular leaf inputs and existing outputs; on this tested Linux host a FIFO is refused without blocking. Caller-selected parent directories remain trusted, and this does not establish hostile filesystem-owner race resistance or Windows behavior.
+
+The manifest's lineage review, selection scope, timestamps and phase labels are operator assertions. A matching hash cannot prove that a normalized measurement came from a native event or verified ledger. Missing stages/phases retain null counts and unknown comparisons. Even fully matching samples report unknown real coverage; set differences are not automatically classified as transport loss. There is no live collection, reset inference, source-file discovery or automatic generation assignment. Raw export conversion and signed provenance remain unimplemented. See [the complete contract](CAPTURE-FIXTURES.md).
+
 ## Source lifecycle and upgrade boundaries
 
 Configuration versions and lifecycle revisions are retained independently. Expected-revision checks prevent a stale operation from replacing a newer choice; they are concurrency checks, not permissions. Actor labels and reasons are unverified local assertions and must not contain secrets. Retirement never deletes earlier findings, failed attempts or source bindings, and reactivation never counts as a successful import.

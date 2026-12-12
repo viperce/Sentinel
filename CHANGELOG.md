@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.0.6 — 2026-12-12
+
+- Accept equivalent eight/nine-digit zero-padded Windows source times in collection imports. Preserve old event identities, the seventh fractional tick and exact raw file/line hashes; keep unsupported finer precision refused.
+- Keep the legacy adapter, core/receipt timestamp profiles, identity constants and evidence schemas unchanged. Compare all three historical ledger formats against an independently executed pinned 0.0.5 reference, preserving earlier rejection/failure history, views, backups and copy upgrades.
+- Add strict bounded capture manifests, pure normalized measurement comparisons, a declared-file-only CLI and a reproducible demonstration. Exercise normal capture, duplicate/tick and delayed restart samples synthetically; keep C4–C10 as unexecuted plans.
+- Preserve unknown coverage, missing-phase counts and operator-reviewed generation boundaries. Report set differences without inferring loss, and compare delayed deliveries across complete phase sets.
+- Add 70 focused and independent regressions for 401 total passing tests. Retain exact historical compatibility, capture review, demonstration and installed-package records, including the unsuccessful first historical harness attempt.
+
+This remains a private offline prototype. Capture fixtures do not parse raw EVTX/XML or establish live Wazuh compatibility, and no reset/restore experiment or production monitoring was performed.
+
 ## 0.0.5 — 2026-12-12
 
 - Retain append-only source configuration versions and lifecycle operation revisions. Add explicit configure, retire, reactivate and source-history inspection commands with expected-revision checks and reasons.

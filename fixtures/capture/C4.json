@@ -1,0 +1,74 @@
+{
+  "case_id": "C4",
+  "description": "Unexecuted plan: Missing or unusable bookmark",
+  "execution": "not_executed",
+  "origins": [
+    {
+      "generation": "fixture-generation-1",
+      "namespace": "synthetic-endpoint.security",
+      "reason": "Explicit fictional stream; no real endpoint lineage or reset is inferred",
+      "reviewed_by": "synthetic-fixture-author"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "synthetic-capture-lab",
+  "segments": [
+    "before",
+    "during",
+    "after"
+  ],
+  "stages": {
+    "alerts": {
+      "artifact": null,
+      "captured_at": null,
+      "reason": "Planned case has not been captured or executed in a real laboratory",
+      "segments": {
+        "after": "not_collected",
+        "before": "not_collected",
+        "during": "not_collected"
+      },
+      "selection": "filtered",
+      "source": "synthetic-alerts"
+    },
+    "archive": {
+      "artifact": null,
+      "captured_at": null,
+      "reason": "Planned case has not been captured or executed in a real laboratory",
+      "segments": {
+        "after": "not_collected",
+        "before": "not_collected",
+        "during": "not_collected"
+      },
+      "selection": "unknown",
+      "source": "synthetic-archive"
+    },
+    "native": {
+      "artifact": null,
+      "captured_at": null,
+      "reason": "Planned case has not been captured or executed in a real laboratory",
+      "segments": {
+        "after": "not_collected",
+        "before": "not_collected",
+        "during": "not_collected"
+      },
+      "selection": "unknown",
+      "source": "synthetic-native"
+    },
+    "sentinel": {
+      "artifact": null,
+      "captured_at": null,
+      "reason": "Planned case has not been captured or executed in a real laboratory",
+      "segments": {
+        "after": "not_collected",
+        "before": "not_collected",
+        "during": "not_collected"
+      },
+      "selection": "unknown",
+      "source": "synthetic-sentinel"
+    }
+  },
+  "window": {
+    "end": "2026-12-12T08:10:00Z",
+    "start": "2026-12-12T08:00:00Z"
+  }
+}
