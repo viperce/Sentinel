@@ -16,7 +16,7 @@ REQUEST_SCHEMA = "sentinel.execution-observation.request"
 OPERATION = "sentinel.librenms.assess_recording"
 OBSERVER_PROFILE = "sentinel-same-process-source-files-v1"
 SOURCE_PROFILE = "sentinel-python-source-observation-0.0.11-v1"
-TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\\Z")
+TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 REQUEST_KEYS = frozenset({
     "schema", "schema_version", "execution", "provenance",
     "execution_id", "operation", "observer_profile", "source_profile",
