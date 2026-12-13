@@ -400,3 +400,12 @@ the preceding commit, avoiding a recursive self-verification claim. That
 following head is independently rechecked before final handoff. No project work
 remained unsaved at the verified checkpoint, and no production connection,
 public release, hosted CI or cost was introduced.
+
+
+## 2026-12-13 — 0.0.10 baseline and separate observation contract
+
+Read the current private GitHub head `20832c2f5ebb1e9fa7b111aac1877670b80e12e9` and all required continuation/design documents. Direct Git transport lacked credentials; the connected GitHub API supplied all 298 exact blobs. Every blob, mode, complete root tree and reconstructed commit matched GitHub (original author/committer offsets +0200). No existing working changes were present or discarded.
+
+An isolated archive of that exact head passed project checks and **692 tests in 35.693 seconds**, with all 298 inputs unchanged. The full baseline record is `docs/validation/execution-observation-baseline-0.0.10-2026-12-13.json`. The exact 0.0.5 oracle is being recovered independently for historical preservation; no replacement oracle is authorized.
+
+Selected a separate strict execution-observation request/result and a 27-file source layout for 0.0.11. The first implementation is an API that creates no files; current CLI/file writers and old descriptor profiles remain unchanged. `docs/EXECUTION-OBSERVATION.md` records the request/result, stage boundaries, safe failures, declared/measured distinctions, candidate measured limits and exclusions before implementation validation. Parallel work covers the source/registry observer, adversarial contract tests and installed/historical preservation. O01–O12 are still in progress at this checkpoint; no recorder success or production capability is claimed.
