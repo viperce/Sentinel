@@ -1,79 +1,147 @@
 # Next steps — read before continuing
 
-## In-progress 0.0.10 checkpoint — 13 December 2026
-
-The requested 0.0.9 baseline was verified (635 tests). The optional execution-
-provenance descriptor and read-only LibreNMS inspector are now implemented under
-[the frozen format](EXECUTION-PROVENANCE.md), with 16 positive and 41 corrected
-adversarial tests, a measured 128-MiB admission limit, 90 installed-package gates
-and historical preservation checks. The full regression passed 692 tests; final handoff notes are
-being assembled. Read the latest PROGRESS/test records before reusing the older
-0.0.9 handoff below; it is retained only until this session's final prompt is set.
-No production or owner action is needed. Pending work: save and verify private checkpoints, complete the next offline capture/failure
-execution design, and replace this in-progress notice with the final 0.0.10
-continuation notes.
-
 ## Current verified development state
 
-Version **0.0.9**, developed on **13 December 2026**. The current private GitHub head is the authority; inspect it before continuing and preserve user/local changes. Independent research, local implementation, synthetic tests and incremental private checkpoints are authorised. Production access, live collection, public release and costs require approval.
+Version **0.0.10**, developed on **13 December 2026**. Current private GitHub main
+is authoritative. Independent offline research, implementation, synthetic tests
+and private checkpoints remain authorised. Production access, live collection,
+public release and costs require approval. Preserve local/user changes.
 
-The clean starting 0.0.8 head was `af5f1b3a5d4af518ef807d6bc3bd4fd2bfa049da`; its unchanged baseline passed **570 tests in 28.538 seconds**. The frozen 0.0.9 integrated suite passes **635 tests in 28.972 seconds**, zero failures/errors/skips; all 70 captured inputs stayed unchanged. Installed validation passes **77 checks through 82 commands**, preserving all 64 prior gates. The unchanged historical harness passes **four pinned-reference and 28 current checks**. Exact evidence and limits are in [TEST-RESULTS.md](TEST-RESULTS.md).
+The starting 0.0.9 head was `b11caf93e39337e87c26bbb655063c04e9e03592`.
+Its unchanged baseline passed **635 tests in 28.494 seconds**. The frozen 0.0.10
+suite passes **692 tests in 34.762 seconds**, zero failures/errors/skips, with
+all **89 captured inputs unchanged**. Installed validation passes **90 gates
+through 104 commands**, retaining all 77 earlier gates/82 command labels.
+Pinned historical validation passes **four reference and 28 current checks**.
+Exact records, first failures and limits are in [TEST-RESULTS.md](TEST-RESULTS.md).
 
-Implementation checkpoint `39f2c921eff196e90e2e156e8c871b96ce93c978`, tree `2e91b1c18793d29a535f771df8d9fb69e3ee987b`, was saved with a non-forced expected-head update and read back; all 247 remote blobs matched the staged snapshot. Later checkpoints retain completed package/research/documentation and remote-verification records. Use the latest branch head, not an earlier remembered commit. The completed validation checkpoint `3a5f06ff3155abaf15c2d6860d78ef01bd7880ff` was independently read back: all 254 remote files matched actual local bytes/modes, private visibility and a clean tree were confirmed, and the continuation prompt matched exactly. A subsequent documentation-only commit adds the [receipt](validation/remote-checkpoint-0.0.9-2026-12-13.json); it verifies the referenced checkpoint rather than itself.
+Implementation checkpoint `7ab331cea765c92c2e6d4782fc4e1af1dede2773`, tree
+`1ff183c1f73409a6bb8043c0b2b617cd4e7df752`, was read back after a non-forced
+expected-head update: all 289 blobs matched the staged snapshot. The separate
+next-task research checkpoint `dfe034e3c2ae7e2aac6ebf4bc38b0543c72bb270`, tree
+`cde967e15cdb76ebe4ed14cf4a94f1e34ac9f7c0`, was also read back, with all 291 blobs
+matching. Later checkpoints save final handoff/source/remote verification notes.
+Use the latest head, not an earlier remembered checkpoint.
 
-The [LibreNMS recording contract](LIBRENMS-RECORDINGS.md) is now implemented, with three [executable fixture sets](../fixtures/librenms/README.md) and 65 new tests. Strict manifests preserve exact source-body references, source-scoped native identities, explicit generation/configuration/lifecycle context and complete unsuccessful/retry/replay receipts. Distinct device ISO and naive-explicit-UTC fault timestamps remain separate from Wazuh profiles. Poll freshness does not follow capture/ping freshness; missing/partial/failed/filtered data never implies recovery or retirement. No incident or authentication-ledger mutation occurs. All 19 pre-existing behavioral modules remain byte-identical to 0.0.8; only version metadata and CLI dispatch changed and two modules were added.
+The [optional execution-provenance format](EXECUTION-PROVENANCE.md) is implemented
+for one synthetic LibreNMS assessment. An absent or explicit unknown descriptor
+retains an unknown build. A declared complete supported module inventory remains
+a declaration, even if supplied file bytes match. Default artifact binding does
+not verify observation meaning; explicit current reassessment reproduces the
+complete canonical result. Both preserve exact input references and all original
+history. Current executed code and historical ingestion builds remain unknown;
+source authentication, synthetic-origin verification, execution attestation and
+ledger reverification remain false. All 21 pre-existing behavioral modules are
+byte-identical to 0.0.9. Old identities, timestamps, ledger/prefix and bridge
+contracts remain intact.
 
-The next documented provenance gap has a [reviewed compatibility design](research/PARSER-BUILD-PROVENANCE-2026-12-13.md) and ten **unexecuted** P01–P10 cases. No provenance format/validator/recorder is implemented yet. No owner action or production credentials are needed for this next offline task.
+The new 128-MiB raw/canonical assessment limits are independently measured
+admission bounds. The largest actual stress call processed a 64,763,485-byte
+pretty artifact / 61,116,553-byte canonical result with 4,000 observations and
+full failed/retry/replay context. This is neither a global maximum proof nor a
+process-memory guarantee. Oversize evidence refuses without truncation.
 
 ## Resume procedure
 
-1. Read AGENTS, current README, PROGRESS, this file and TEST-RESULTS at the current head. Check branch and working tree before editing; preserve all existing changes.
-2. Run `python3 scripts/check_project.py` and `python3 -m unittest discover -s tests -v`. Expect 635 passing tests unless a newer documented head changes the count. Check saved source hashes before applying a dated result to changed code.
-3. Read the complete [parser-build provenance design](research/PARSER-BUILD-PROVENANCE-2026-12-13.md), [LibreNMS recording schema](LIBRENMS-RECORDINGS.md), [timestamp profiles](TIMESTAMP-COMPATIBILITY.md), [source lifecycle](SOURCE-LIFECYCLE.md), [migration-prefix contract](MIGRATION-PREFIX.md) and [ledger bridge](LEDGER-CAPTURE.md). Preserve each format's exact meaning and unknown-state boundaries.
-4. Use focused independent tests and capture exact first failures/repairs. Installed-package validation must run outside the checkout on frozen runtime/README/metadata/fixture bytes. Existing build tools are available; no download, publication or hosted CI is needed.
-5. The historical harness needs pinned 0.0.5 commit `fac2928ed9e4c1b55daa936e586a3c856124a48d` locally. The separate prefix experiment needs pinned 0.0.7 commit `24235ae86616bdb3581f8b138ead3c5b236e06b0`. Neither fetches history. Rerun relevant experiments when changed code or an identified risk justifies them; do not relabel old runs as new.
-6. Save incremental focused checkpoints and final notes, verify the remote head/files/privacy, report unsaved work and include the exact current next Pro-mode prompt.
+1. Read AGENTS, README, PROGRESS, this file and TEST-RESULTS at current main.
+   Verify the remote branch and working tree before editing; preserve changes.
+2. Run `python3 scripts/check_project.py` and
+   `python3 -m unittest discover -s tests -v`. Expect 692 passing tests unless a
+   newer documented head changes the baseline. Compare recorded source hashes
+   before applying an earlier result to changed code.
+3. Read the full [next observation design](research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md)
+   and [current descriptor contract](EXECUTION-PROVENANCE.md). Retain the separate
+   [LibreNMS recording](LIBRENMS-RECORDINGS.md), [timestamp](TIMESTAMP-COMPATIBILITY.md),
+   [source lifecycle](SOURCE-LIFECYCLE.md), [migration-prefix](MIGRATION-PREFIX.md)
+   and [ledger bridge](LEDGER-CAPTURE.md) boundaries.
+4. Capture exact first failures and repairs. Freeze runtime/README/metadata and
+   fixtures before installed-package checks. Existing local build tools suffice;
+   no download or hosted CI is needed.
+5. The historical harness requires pinned 0.0.5 commit
+   `fac2928ed9e4c1b55daa936e586a3c856124a48d` already in local Git. The separate
+   older prefix timing experiment uses 0.0.7
+   `24235ae86616bdb3581f8b138ead3c5b236e06b0`. Do not silently replace an unavailable
+   oracle or relabel source review as execution.
 
-## 1. Next bounded offline increment: execution-provenance descriptor
+## 1. Next priority: explicit source-file observation around one assessment
 
-Implement a **separate optional, strict versioned artifact and read-only validator** for one LibreNMS assessment subject. Start by freezing the schema with synthetic fixtures. Existing adapter/rule/profile/database versions define interpretation and identity; a build fingerprint must not replace them or participate in old hashes. Historical ingestion builds remain unknown where they were not recorded. A later inspector can record a claim about the inspection without backfilling the original parser build.
+The [reviewed design](research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md) is
+**design only**, with twelve **unexecuted O01-O12 cases**. Its 15 static
+source/link/plan checks do not implement or validate a recorder.
 
-Distinguish five claims explicitly: a declared module/build inventory, matching artifact bytes, current-build reassessment, original producer/ingestion attribution, and source authentication. Neither an inventory nor a wheel hash proves which code executed or authenticates upstream input. The first validator consumes supplied descriptors; automatic in-process observation and runtime attestation remain later gates. Never import or execute a module path from untrusted metadata.
+Freeze a separate strict versioned observation request/result for one explicitly
+requested synthetic LibreNMS assessment call. Keep the 0.0.10 declaration format
+and its 23/25-module profiles unchanged. A new recorder layout must be selected
+explicitly; package labels and clocks cannot infer one. Preserve the unchanged
+public assessor and every existing assessment/identity/receipt format.
 
-Use one typed LibreNMS assessment subject. Preserve exact assessment-byte hashes separately from canonical-result comparison and original manifest/body hashes. Optional reassessment must invoke the existing bounded public API on the original manifest and exact declared bodies; arbitrary assessment JSON or an embedded `verified` flag is insufficient. Canonical equality must distinguish Boolean/integer/float aliases. A matching reassessment says current code produced the same result; it does not prove the declared historical producer build.
+Observe only supported source-file origins of the current package and existing
+module objects, with bounded before/after inventories and an independently
+bounded registry view. Do not import missing modules, call loaders/getters or
+use another checkout to fill missing evidence. Distinguish complete shipped
+source files from the loaded subset; neither proves which code objects executed.
+Require explicit changed/unavailable outcomes rather than retries that conceal
+instability. Document endpoint-only observation and monkey-patching limits.
 
-Retain complete unsuccessful attempts, replays, retry-root first-success knowledge, configuration/lifecycle documents, raw references, unknown coverage and no incident actions. Digest-only validation and reassessment require separate explicit result fields. Old data without provenance remains valid under its existing contract; provided contradictory metadata must be refused rather than silently ignored or downgraded to successful unknown.
+Preserve the difference between a completed assessment containing failed
+requests, an assessor exception, and refusal before invocation. Where no
+assessment exists, keep its reference null; preserve exact admitted inputs and
+unavailable fields without inventing receipt outcomes or complete hashes of
+partially read evidence. Refuse contradictory real-data declarations. Measure
+and freeze new record/registry bounds; no truncation is allowed.
 
-Freeze safe bounded module inventory identifiers, exact type/duplicate/path handling, descriptor size and optional supplied-module bounds. Measure a supported worst-case assessment before fixing a separate assessment-artifact bound: output can exceed raw-body size because observations repeat context. Reject all overflow without truncation. Inputs are read-only; optional output must use a new path. No multi-file atomic-publication claim is permitted without its own design and tests.
+Implement O01-O12 plus independent origin/change/failure tests and installed
+package preservation. Keep durable attribution, ledger/bridge subjects,
+transactional publication, crash recovery, signatures and runtime attestation
+outside that first recorder increment. No owner credentials or production access
+are needed to start this offline work.
 
-Implement the design's planned **P01–P10** cases: unknown legacy build, different inventories with unchanged identities, exact subject binding for all three LibreNMS fixtures, arbitrary/digest-inconsistent JSON refusal, formatting and scalar-alias distinctions, current-versus-historical attribution, inventory conflicts, bounds/unsafe paths/secret checks, old migration/prefix/backup preservation, and refusal of unsupported ledger/bridge subjects or false attestation claims. Legacy references in preservation tests do not introduce a new ledger-subject API.
+## 2. Retained integrity and operational backlog
 
-Keep durable ledger metadata, SQLite/filesystem transaction linkage, ingestion-time build capture, failed-execution subjects without assessments, automatic loaded-module inspection, new bridge members, signatures and runtime attestation outside the first increment. They need explicit compatibility/publication decisions after a useful bounded validator is established.
+LibreNMS remains a local infrastructure assessment, separate from authentication
+ledgers and incident reconciliation. Missing, filtered, partial or failed data
+cannot resolve incidents, retire a source or establish recovery. Population,
+transition and missing-stage coverage remain unknown. Explicit generations and
+sequence/lifecycle context cannot be inferred from native IDs or clocks.
 
-## 2. Retained integrity and integration backlog
+A coherently rewritten collection of artifacts and hashes can pass local
+consistency. Current reassessment is not evidence of an asserted old producer.
+The optional output writer refuses existing files but can leave an incomplete
+new file after an I/O failure. It does not provide a multi-file transaction.
+New durable ingestion or publication needs its own reviewed design.
 
-The current LibreNMS result is a pure/local assessment, not a durable infrastructure store or incident reconciler. A separately saved assessment JSON is not reverified by parsing it. Optional assessment output uses the existing exclusive-file writer; a mid-write I/O failure can leave an incomplete new file. Full raw bodies remain external input files, unchanged. Any durable infrastructure lifecycle/ingestion design must preserve failed/rejected/retry history and explicit source/generation context without forcing devices/faults into authentication-event classes.
+The old prefix verification algorithm is unchanged. Earlier 0.0.8 timing data
+keeps its original label; repeat it only for a concrete changed-algorithm or
+performance risk. Global migration metadata validation does not imply every
+scope's semantic prefix was checked.
 
-The migration-prefix implementation remains unchanged. Its previous warm local timing observations remain labelled 0.0.8; they do not establish production sizing. Keep exact-state verification for supported histories and optimize only against a concrete measured problem. Global migration metadata checks do not imply every scope's semantic prefix was rechecked.
+## 3. Live upstream lab remains gated
 
-Signed custody, authenticated upstream provenance, a strict arbitrary ledger-JSON verification format and complete independent coverage remain unimplemented. A coherently rewritten collection of data and hashes can pass local consistency checks. New optional provenance must preserve these limits.
+The [Wazuh source contract](research/WAZUH-COLLECTION-CONTRACT-2026-12-12.md) and
+[isolated lab runbook](lab/WAZUH-LAB.md) retain capture/restart/reset/restore work.
+Synthetic C1-C3 comparisons and restored SQLite evidence do not execute those
+upstream scenarios; C4-C10 remain unexecuted plans. Real LibreNMS installation,
+permission, poller and date-serialization behavior is also unvalidated.
 
-## 3. Real upstream lab remains gated
+Refresh upstream releases/advisories and immutable deployment artifacts when
+isolated lab capacity becomes actionable. Earlier Docker/Podman/QEMU probes did
+not establish a usable appliance runtime. Request only concrete isolated lab
+capacity/access when needed; production credentials are unnecessary now.
 
-The [Wazuh source contract](research/WAZUH-COLLECTION-CONTRACT-2026-12-12.md) and [isolated-lab runbook](lab/WAZUH-LAB.md) retain actual capture/restart/reset/restore work. Synthetic C1–C3 comparisons, restored SQLite evidence and the verified bridge do not execute those real scenarios; C4–C10 remain unexecuted plans. Missing stages, parser selection and unknown coverage must remain visible. No generation is inferred from restored IDs or clocks.
+The toy detector retains its documented false positive and missed case. No
+superiority or production detection-quality claim is supported. Service queues,
+authentication/permissions, retention, encryption and operational recovery remain
+future work. Python 3.11, Windows, clean-OS installation, network filesystems,
+hostile outer-parent races and power-loss durability remain unverified. Browser
+visual rendering remains pending. Hosted CI stays manual-only and undispatched.
 
-A real LibreNMS installation/permission/poller/date-serialization experiment is also unexecuted. Pinned source-informed fixtures establish the local profile, not live interoperability. Refresh upstream releases/advisories and immutable deployment artifacts when isolated capacity becomes actionable. Existing Docker/Podman/QEMU checks did not provide a usable appliance runtime. Ask only for concrete isolated-lab capacity/access when that gate is active; production credentials are unnecessary now.
-
-## 4. Operational and owner decisions
-
-The unchanged toy detector retains its documented false positive and missed case. Compare equivalent bounded evidence with upstream tooling before any accuracy or superiority claim. OCSF/Sigma conformance, durable service queues/backpressure, deployment authentication, permissions, encryption, retention and operational recovery remain future gates.
-
-Python 3.11, Windows, clean-OS installation, network filesystems, hostile-parent races and power-loss durability remain unverified. Browser visual rendering remains pending; earlier binary limitations were not repeatedly probed. Hosted CI stays manual-only and undispatched. Package checks used existing tools without download; no source distribution, signing or reproducible-build identity is established.
-
-Original-code licence, public name, pilot scope, retention, capacity and change window remain owner decisions before deployment/public release. Keep secrets and site-specific configuration outside Git. No unattended work after this session is implied.
+Licence, public name, pilot scope, retention, capacity and deployment window are
+owner decisions before release/deployment. No unattended work after a session
+is implied. No action is currently required from the owner beyond choosing when
+to start the next session.
 
 ## Next Pro-mode prompt — current handoff
 
 Copy this exact prompt into the next development session:
 
-> Hal, continue Sentinel development independently from https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md and docs/TEST-RESULTS.md at the current GitHub head, verify the 0.0.9 baseline and preserve existing changes. Prioritise the bounded offline execution-provenance work in docs/research/PARSER-BUILD-PROVENANCE-2026-12-13.md: freeze and implement a strict versioned optional descriptor and read-only local validator for one LibreNMS assessment subject, with explicit declared or unknown build evidence. Preserve exact manifest/body/assessment references, complete failure/retry/replay and configuration/lifecycle context, existing identities and unknown coverage. Keep artifact digest binding, current-build reassessment, declared producer build, historical ingestion attribution and source authentication distinct. Do not trust arbitrary assessment JSON as verified, infer missing historical builds from current versions or timestamps, import or execute descriptor-named code, or add provenance fields to existing identity hashes, receipts, ledger schemas or fixed bridge inventories. Require safe exact bounded module inventories and a measured explicit assessment-size bound; reject overflow without truncation and distinguish Boolean/integer/float aliases in canonical comparisons. Implement the planned P01-P10 synthetic cases while keeping ledger/bridge subject integration, automatic same-process build capture, durable ingestion attribution and runtime attestation outside the first increment. Preserve LibreNMS recording behavior, legacy timestamp profiles, historical-ledger and migration-prefix compatibility, and verified ledger-to-capture behavior. Investigate, implement, experiment and test independently, including relevant preservation and installed-package checks; then advance the next documented offline task if practical. Save incremental checkpoints, exact results, failed experiments, decisions, limitations and updated continuation notes to private GitHub. Do not connect production systems, publish the repository or incur costs without approval. At the end, verify the remote checkpoint, report any unsaved work and give me the exact next Pro-mode prompt.
+> Hal, continue Sentinel development independently from https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md and docs/TEST-RESULTS.md at the current GitHub head, verify the 0.0.10 baseline and preserve existing changes. Prioritise the bounded offline same-process source-file observation work in docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md: freeze a separate strict versioned execution-observation request/result around one call to the unchanged LibreNMS assessment API. Observe the explicitly supported shipped source files and already-loaded module relationships before and after that invocation, without importing descriptor-selected code, invoking untrusted getters or loader methods, or substituting another checkout. Keep declared producer builds, observed on-disk bytes, current invocation outcomes, historical ingestion attribution and runtime attestation distinct. Preserve completed assessments with all failed/rejected/retry/replay and configuration/lifecycle context; distinguish assessor failure from a valid all-failed recording and pre-admission refusal. Retain detected source/registry changes and unavailable evidence without retrying to manufacture stability, inventing whole-file hashes or truncating evidence. Require explicit synthetic provenance, safe exact bounded inventories, measured record bounds and type-sensitive canonical comparisons. Implement the planned O01-O12 synthetic cases while keeping the existing 0.0.10 descriptor and its fixed profiles unchanged. Do not infer historical builds or generations, change existing identities/receipts/ledger schemas/fixed bridge inventories, or claim source authentication or executed-code attestation. Keep durable ingestion attribution, ledger/bridge subject integration and transactional publication outside this increment. Preserve LibreNMS recording behavior, legacy timestamp profiles, historical-ledger and migration-prefix compatibility, and verified ledger-to-capture behavior. Investigate, implement, experiment and test independently, including relevant preservation and installed-package checks; then advance the next documented offline task if practical. Save incremental checkpoints, exact results, failed experiments, decisions, limitations and updated continuation notes to private GitHub. Do not connect production systems, publish the repository or incur costs without approval. At the end, verify the remote checkpoint, report any unsaved work and give me the exact next Pro-mode prompt.

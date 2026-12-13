@@ -1,0 +1,48 @@
+{
+  "action": "Stopped and reported source/evidence mismatch to root before changing any source. First failure retained; resolution pending.",
+  "argv": [
+    "python3",
+    "/workspace/scratch/44a6a7fafff6/provenance-session-0.0.10/audit_sources.py"
+  ],
+  "audit_script": {
+    "bytes": 18952,
+    "sha256": "6f74794d97f3b7e855aea5144a8ece9b25dd9f35026ddd05d469e7f683ce7000"
+  },
+  "completed": false,
+  "cwd": "/workspace/scratch/44a6a7fafff6/Priory-Sentinel",
+  "elapsed_seconds": null,
+  "evidence_record": {
+    "bytes": 14308,
+    "path": "docs/validation/ASSESSMENT-BOUNDS-2026-12-13.json",
+    "sha256": "b44544ddcb662052e48d0c50eeff9374ab2b2453c65982fd7006d97abd6066ff"
+  },
+  "exit_code": 1,
+  "final_audit_published": false,
+  "mismatch": {
+    "current_fingerprint": {
+      "bytes": 12523,
+      "sha256": "192b9a83347d650649593318844c4e51e291506e4aeee45777aaa949d55fc2f3"
+    },
+    "path": "scripts/benchmark_provenance.py",
+    "recorded_sha256": "91fc012b67dfd96d42b8aa6980c79d43d3a656aff40f730fa2df61921a45d2e8"
+  },
+  "recorded_at_utc": "2026-12-13T10:03:04.573975+00:00",
+  "resolution": {
+    "actual_executed_harness": {
+      "bytes": 15569,
+      "path": "scripts/check_assessment_bounds.py",
+      "sha256": "91fc012b67dfd96d42b8aa6980c79d43d3a656aff40f730fa2df61921a45d2e8"
+    },
+    "classification": "audit_harness_path_mapping_error_not_source_drift",
+    "explanation": "The first audit mapped the bounds record script_sha256 to the unrelated existing benchmark_provenance.py. The executed command documented in ASSESSMENT-BOUNDS-2026-12-13.md uses check_assessment_bounds.py --validate-provenance; its exact current bytes match the saved bounds digest. The audit mapping was corrected; no runtime, source, test or evidence expectation was changed.",
+    "recorded_at_utc": "2026-12-13T10:03:25.938582+00:00",
+    "source_drift": false,
+    "wrong_path_observation_preserved": true
+  },
+  "schema": "sentinel.validation.final-source-audit-failure",
+  "schema_version": 1,
+  "session_date": "2026-12-13",
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/44a6a7fafff6/provenance-session-0.0.10/audit_sources.py\", line 156, in <module>\n    audit_map('bounds_script_and_runtime', bounds_files, expected=5)\n  File \"/workspace/scratch/44a6a7fafff6/provenance-session-0.0.10/audit_sources.py\", line 58, in audit_map\n    check(name + '_all_current_bytes_match', not mismatches, {'mismatches': mismatches})\n  File \"/workspace/scratch/44a6a7fafff6/provenance-session-0.0.10/audit_sources.py\", line 43, in check\n    raise AssertionError(json.dumps(item, sort_keys=True))\nAssertionError: {\"check\": \"bounds_script_and_runtime_all_current_bytes_match\", \"detail\": {\"mismatches\": [{\"actual\": {\"bytes\": 12523, \"sha256\": \"192b9a83347d650649593318844c4e51e291506e4aeee45777aaa949d55fc2f3\"}, \"expected\": {\"bytes\": 12523, \"sha256\": \"91fc012b67dfd96d42b8aa6980c79d43d3a656aff40f730fa2df61921a45d2e8\"}, \"path\": \"scripts/benchmark_provenance.py\"}]}, \"passed\": false}\n",
+  "stdout": "",
+  "timing_limit": "The first audit invocation did not instrument subprocess elapsed time; no duration is reconstructed."
+}

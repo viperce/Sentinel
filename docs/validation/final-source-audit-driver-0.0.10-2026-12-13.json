@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "/workspace/scratch/44a6a7fafff6/provenance-session-0.0.10/audit_sources.py"
+  ],
+  "cwd": "/workspace/scratch/44a6a7fafff6/Priory-Sentinel",
+  "started_at_utc": "2026-12-13T10:03:30.045125+00:00",
+  "finished_at_utc": "2026-12-13T10:03:30.137834+00:00",
+  "elapsed_seconds": 0.09265700200012361,
+  "exit_code": 0,
+  "stdout": "{\n  \"record\": \"docs/validation/final-source-audit-0.0.10-2026-12-13.json\",\n  \"fingerprint\": {\n    \"bytes\": 85072,\n    \"sha256\": \"a7baa88a791b8819e2576d67574d0e0212219548a0b85a4ad2554b9e57ba650d\"\n  },\n  \"checks\": 246,\n  \"frozen_files\": 100,\n  \"evidence_records\": 14,\n  \"passed\": true\n}\n",
+  "stderr": "",
+  "audit_script": {
+    "bytes": 19815,
+    "sha256": "15159325aa2b1ca347a80ed0803990af630087445b3bb0bc137fa1a39493076f"
+  }
+}

@@ -1,0 +1,2544 @@
+{
+  "audit_harness_first_failure": {
+    "correction": {
+      "actual_executed_harness": {
+        "bytes": 15569,
+        "path": "scripts/check_assessment_bounds.py",
+        "sha256": "91fc012b67dfd96d42b8aa6980c79d43d3a656aff40f730fa2df61921a45d2e8"
+      },
+      "classification": "audit_harness_path_mapping_error_not_source_drift",
+      "explanation": "The first audit mapped the bounds record script_sha256 to the unrelated existing benchmark_provenance.py. The executed command documented in ASSESSMENT-BOUNDS-2026-12-13.md uses check_assessment_bounds.py --validate-provenance; its exact current bytes match the saved bounds digest. The audit mapping was corrected; no runtime, source, test or evidence expectation was changed.",
+      "recorded_at_utc": "2026-12-13T10:03:25.938582+00:00",
+      "source_drift": false,
+      "wrong_path_observation_preserved": true
+    },
+    "record": "docs/validation/final-source-audit-first-0.0.10-2026-12-13.json",
+    "runtime_or_evidence_expectations_relaxed": false,
+    "wrong_path": {
+      "current_fingerprint": {
+        "bytes": 12523,
+        "sha256": "192b9a83347d650649593318844c4e51e291506e4aeee45777aaa949d55fc2f3"
+      },
+      "path": "scripts/benchmark_provenance.py",
+      "recorded_sha256": "91fc012b67dfd96d42b8aa6980c79d43d3a656aff40f730fa2df61921a45d2e8"
+    }
+  },
+  "checks": [
+    {
+      "check": "baseline_head_and_clean_read",
+      "passed": true
+    },
+    {
+      "check": "integrated_before_after_equal",
+      "passed": true
+    },
+    {
+      "check": "integrated_inputs_count",
+      "detail": {
+        "expected": 89,
+        "observed": 89
+      },
+      "passed": true
+    },
+    {
+      "check": "integrated_inputs_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "integrated_project_and_692_tests_pass",
+      "passed": true
+    },
+    {
+      "check": "project_saved_output_matches_complete_record",
+      "passed": true
+    },
+    {
+      "check": "unittest_saved_output_matches_complete_record",
+      "passed": true
+    },
+    {
+      "check": "package_completed_90_gates_104_commands",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_count",
+      "detail": {
+        "expected": 27,
+        "observed": 27
+      },
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_README.md",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/__main__.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/adapters.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/bridge.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/bridge_contract.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/bundle.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/bundle_verify.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/capture.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/capture_cli.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/collection.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/collection_cli.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/collection_report.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/envelope.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/evidence.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/execution_provenance.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/execution_provenance_cli.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/health.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/journal.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/journal_v1.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/librenms.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/librenms_cli.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/lifecycle.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/migration.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/replay.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_overlap_sentinel/report.py",
+      "passed": true
+    },
+    {
+      "check": "package_build_inputs_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "package_capture_fixtures_count",
+      "detail": {
+        "expected": 11,
+        "observed": 11
+      },
+      "passed": true
+    },
+    {
+      "check": "package_capture_fixtures_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_count",
+      "detail": {
+        "expected": 13,
+        "observed": 13
+      },
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/attempts/devices.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/attempts/empty.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/attempts/error.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/attempts/faults.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/attempts/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/complete/devices.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/complete/faults.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/complete/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/history/devices-before.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/history/devices-renamed.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/history/faults-before.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/history/faults-later.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_overlap_fixtures/librenms/history/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "package_librenms_fixtures_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "package_harness_count",
+      "detail": {
+        "expected": 1,
+        "observed": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "package_harness_overlap_scripts/validate_package.py",
+      "passed": true
+    },
+    {
+      "check": "package_harness_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "package_preserves_all_previous_77_gates",
+      "passed": true
+    },
+    {
+      "check": "package_preserves_previous_82_command_labels",
+      "passed": true
+    },
+    {
+      "check": "historical_four_reference_28_current_checks",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_count",
+      "detail": {
+        "expected": 15,
+        "observed": 15
+      },
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/__main__.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/adapters.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/collection.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/collection_cli.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/collection_report.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/envelope.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/evidence.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/health.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/journal.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/journal_v1.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/lifecycle.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/migration.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/replay.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_overlap_sentinel/report.py",
+      "passed": true
+    },
+    {
+      "check": "historical_staged_inputs_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_count",
+      "detail": {
+        "expected": 11,
+        "observed": 11
+      },
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/adapters.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/collection.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/envelope.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/evidence.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/health.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/journal.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/journal_v1.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/lifecycle.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/migration.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_overlap_sentinel/replay.py",
+      "passed": true
+    },
+    {
+      "check": "historical_loaded_modules_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "historical_harness_count",
+      "detail": {
+        "expected": 1,
+        "observed": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "historical_harness_overlap_scripts/check_historical_compatibility.py",
+      "passed": true
+    },
+    {
+      "check": "historical_harness_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "historical_harness_unchanged_from_baseline",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_45_inputs_and_41_tests_pass",
+      "passed": true
+    },
+    {
+      "check": "guide_has_exact_single_status_replacement",
+      "passed": true
+    },
+    {
+      "check": "guide_status_only_exception_reproduces_historical_bytes",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_count",
+      "detail": {
+        "expected": 44,
+        "observed": 44
+      },
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/attempts/devices.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/attempts/empty.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/attempts/error.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/attempts/faults.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/attempts/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/complete/devices.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/complete/faults.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/complete/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/history/devices-before.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/history/devices-renamed.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/history/faults-before.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/history/faults-later.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_fixtures/librenms/history/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/__main__.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/adapters.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/bridge.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/bridge_contract.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/bundle.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/bundle_verify.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/capture.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/capture_cli.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/collection.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/collection_cli.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/collection_report.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/envelope.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/evidence.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/execution_provenance.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/execution_provenance_cli.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/health.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/journal.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/journal_v1.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/librenms.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/librenms_cli.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/lifecycle.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/migration.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/replay.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_sentinel/report.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_tests/bridge_support.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_tests/collection_support.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_tests/librenms_support.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_tests/prefix_support.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_tests/support.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_overlap_tests/test_execution_provenance_adversarial.py",
+      "passed": true
+    },
+    {
+      "check": "corrected_adversarial_current_runtime_test_fixture_inputs_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "scenario_first_16_tests_pass",
+      "passed": true
+    },
+    {
+      "check": "scenario_file_inventory_unique",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_count",
+      "detail": {
+        "expected": 15,
+        "observed": 15
+      },
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_sentinel/execution_provenance.py",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_sentinel/librenms.py",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_tests/provenance_support.py",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_tests/test_execution_provenance_scenarios.py",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/CASES.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/attempts.assessment.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/attempts.unknown.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/complete.assessment.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/complete.compact.assessment.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/complete.compact.unknown.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/complete.declared-a.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/complete.declared-b.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/complete.unknown.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/history.assessment.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_overlap_fixtures/execution-provenance/history.unknown.json",
+      "passed": true
+    },
+    {
+      "check": "scenario_post_run_observed_files_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "bounds_script_and_runtime_count",
+      "detail": {
+        "expected": 5,
+        "observed": 5
+      },
+      "passed": true
+    },
+    {
+      "check": "bounds_script_and_runtime_overlap_sentinel/librenms.py",
+      "passed": true
+    },
+    {
+      "check": "bounds_script_and_runtime_overlap_sentinel/librenms_cli.py",
+      "passed": true
+    },
+    {
+      "check": "bounds_script_and_runtime_overlap_sentinel/replay.py",
+      "passed": true
+    },
+    {
+      "check": "bounds_script_and_runtime_overlap_scripts/check_assessment_bounds.py",
+      "passed": true
+    },
+    {
+      "check": "bounds_script_and_runtime_overlap_sentinel/execution_provenance.py",
+      "passed": true
+    },
+    {
+      "check": "bounds_script_and_runtime_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "bounds_four_measured_cases_and_four_refusals",
+      "passed": true
+    },
+    {
+      "check": "bounds_final_reassessment_uses_unpatched_runtime_and_exact_recorded_digests",
+      "passed": true
+    },
+    {
+      "check": "bounds_claims_remain_unknown_and_unattested",
+      "passed": true
+    },
+    {
+      "check": "new_design_saved_15_static_checks_pass",
+      "passed": true
+    },
+    {
+      "check": "new_design_document_bytes_match_static_record",
+      "passed": true
+    },
+    {
+      "check": "new_design_source_pins_count",
+      "detail": {
+        "expected": 6,
+        "observed": 6
+      },
+      "passed": true
+    },
+    {
+      "check": "new_design_source_pins_overlap_sentinel/execution_provenance.py",
+      "passed": true
+    },
+    {
+      "check": "new_design_source_pins_overlap_sentinel/execution_provenance_cli.py",
+      "passed": true
+    },
+    {
+      "check": "new_design_source_pins_overlap_sentinel/librenms.py",
+      "passed": true
+    },
+    {
+      "check": "new_design_source_pins_overlap_sentinel/librenms_cli.py",
+      "passed": true
+    },
+    {
+      "check": "new_design_source_pins_overlap_sentinel/capture_cli.py",
+      "passed": true
+    },
+    {
+      "check": "new_design_source_pins_overlap_sentinel/report.py",
+      "passed": true
+    },
+    {
+      "check": "new_design_source_pins_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "design_saved_actual_equals_expected_sentinel/execution_provenance.py",
+      "passed": true
+    },
+    {
+      "check": "design_saved_actual_equals_expected_sentinel/execution_provenance_cli.py",
+      "passed": true
+    },
+    {
+      "check": "design_saved_actual_equals_expected_sentinel/librenms.py",
+      "passed": true
+    },
+    {
+      "check": "design_saved_actual_equals_expected_sentinel/librenms_cli.py",
+      "passed": true
+    },
+    {
+      "check": "design_saved_actual_equals_expected_sentinel/capture_cli.py",
+      "passed": true
+    },
+    {
+      "check": "design_saved_actual_equals_expected_sentinel/report.py",
+      "passed": true
+    },
+    {
+      "check": "design_local_link_../EXECUTION-PROVENANCE.md",
+      "passed": true
+    },
+    {
+      "check": "design_local_link_../../sentinel/execution_provenance.py",
+      "passed": true
+    },
+    {
+      "check": "design_local_link_../../sentinel/execution_provenance_cli.py",
+      "passed": true
+    },
+    {
+      "check": "design_local_link_../../sentinel/librenms.py",
+      "passed": true
+    },
+    {
+      "check": "design_local_link_../../sentinel/librenms_cli.py",
+      "passed": true
+    },
+    {
+      "check": "design_local_link_../../sentinel/capture_cli.py",
+      "passed": true
+    },
+    {
+      "check": "design_local_link_../../sentinel/report.py",
+      "passed": true
+    },
+    {
+      "check": "design_12_planned_cases_remain_explicit",
+      "passed": true
+    },
+    {
+      "check": "design_observer_remains_unimplemented",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_count",
+      "detail": {
+        "expected": 21,
+        "observed": 21
+      },
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/adapters.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/bridge.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/bridge_contract.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/bundle.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/bundle_verify.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/capture.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/capture_cli.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/collection.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/collection_cli.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/collection_report.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/envelope.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/evidence.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/health.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/journal.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/journal_v1.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/librenms.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/librenms_cli.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/lifecycle.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/migration.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/replay.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_overlap_sentinel/report.py",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_behavioral_modules_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_count",
+      "detail": {
+        "expected": 13,
+        "observed": 13
+      },
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/attempts/devices.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/attempts/empty.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/attempts/error.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/attempts/faults.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/attempts/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/complete/devices.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/complete/faults.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/complete/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/history/devices-before.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/history/devices-renamed.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/history/faults-before.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/history/faults-later.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_overlap_fixtures/librenms/history/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_0_0_9_librenms_executable_fixtures_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "unchanged_original_librenms_draft_count",
+      "detail": {
+        "expected": 1,
+        "observed": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "unchanged_original_librenms_draft_overlap_fixtures/librenms/PLAN-DRAFT.json",
+      "passed": true
+    },
+    {
+      "check": "unchanged_original_librenms_draft_all_current_bytes_match",
+      "detail": {
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "check": "original_proposal_has_one_added_status_banner",
+      "passed": true
+    },
+    {
+      "check": "original_proposal_banner_position_and_meaning",
+      "passed": true
+    },
+    {
+      "check": "original_proposal_body_byte_exact_after_removing_banner",
+      "passed": true
+    },
+    {
+      "check": "execution-provenance-adversarial-first-2026-12-13.json_retains_failed_execution",
+      "passed": true
+    },
+    {
+      "check": "execution-provenance-malformed-first-2026-12-13.json_retains_failed_execution",
+      "passed": true
+    },
+    {
+      "check": "first_audit_failure_is_preserved_with_exact_path_correction",
+      "passed": true
+    },
+    {
+      "check": "combined_current_frozen_inventory_matches_after_audit",
+      "passed": true
+    },
+    {
+      "check": "evidence_records_unchanged_during_audit",
+      "passed": true
+    }
+  ],
+  "document_only_exceptions": [
+    {
+      "classification": "document_status_only_after_focused_run",
+      "current_reference": {
+        "bytes": 13646,
+        "sha256": "43f797f2dc872c65ace3d6e35d10f6dcfce096f2bdc702ed1696c70f7865c8eb"
+      },
+      "historical_reference": {
+        "bytes": 13651,
+        "sha256": "aa41397ebf10f0d93f597a523a7c3e27a07b7a41ec1b6612ada6b697eff66539"
+      },
+      "method": "Reverse this single exact two-line opening replacement and require the complete historical byte length and SHA-256.",
+      "new_exact_text": "Implemented in Sentinel 0.0.10, 13 December 2026. Executed validation\nresults are recorded in",
+      "old_exact_text": "Implementation candidate for Sentinel 0.0.10, 13 December 2026. Final validation\nresults belong in",
+      "path": "docs/EXECUTION-PROVENANCE.md",
+      "runtime_drift": false,
+      "schema_and_remaining_body_unchanged": true
+    },
+    {
+      "baseline_commit": "b11caf93e39337e87c26bbb655063c04e9e03592",
+      "current_reference": {
+        "bytes": 31510,
+        "sha256": "b81c47f19959e88bd90de73325173ecfcbc5f345e243d919dc2e18863ea59fdb"
+      },
+      "historical_reference": {
+        "bytes": 31091,
+        "sha256": "f6044570f3751e4fd3ac254bc2ff115ae12b9f56065153f981c6d26f20c3c578"
+      },
+      "inserted_exact_banner": "\n**Historical design status:** The separate descriptor/local validator proposed\nhere is implemented in 0.0.10; see [the frozen format](../EXECUTION-PROVENANCE.md),\n[executed validation](../TEST-RESULTS.md) and [next observation design](SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md).\nThe original proposal and its then-unexecuted P01\u2013P10 table below are retained\nas written. They are not the current execution record.\n",
+      "path": "docs/research/PARSER-BUILD-PROVENANCE-2026-12-13.md",
+      "remaining_original_document_byte_identical": true
+    }
+  ],
+  "frozen_file_evidence_membership": {
+    "README.md": [
+      "integrated_inputs",
+      "package_build_inputs"
+    ],
+    "fixtures/capture/C1.json": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/C3.json": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/C4.json": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/artifacts/C1_alerts.jsonl": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/artifacts/C1_archive.jsonl": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/artifacts/C1_native.jsonl": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/artifacts/C1_sentinel.jsonl": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/artifacts/C3_alerts.jsonl": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/artifacts/C3_archive.jsonl": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/artifacts/C3_native.jsonl": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/capture/artifacts/C3_sentinel.jsonl": [
+      "package_capture_fixtures"
+    ],
+    "fixtures/execution-provenance/CASES.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/attempts.assessment.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/attempts.unknown.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/complete.assessment.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/complete.compact.assessment.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/complete.compact.unknown.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/complete.declared-a.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/complete.declared-b.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/complete.unknown.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/history.assessment.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/execution-provenance/history.unknown.json": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "fixtures/librenms/PLAN-DRAFT.json": [
+      "integrated_inputs",
+      "unchanged_original_librenms_draft"
+    ],
+    "fixtures/librenms/attempts/devices.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/attempts/empty.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/attempts/error.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/attempts/faults.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/attempts/manifest.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/complete/devices.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/complete/faults.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/complete/manifest.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/history/devices-before.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/history/devices-renamed.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/history/faults-before.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/history/faults-later.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "fixtures/librenms/history/manifest.json": [
+      "integrated_inputs",
+      "package_librenms_fixtures",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_librenms_executable_fixtures"
+    ],
+    "pyproject.toml": [
+      "integrated_inputs",
+      "package_build_inputs"
+    ],
+    "scripts/check_assessment_bounds.py": [
+      "integrated_inputs",
+      "bounds_script_and_runtime"
+    ],
+    "scripts/check_historical_compatibility.py": [
+      "integrated_inputs",
+      "historical_harness"
+    ],
+    "scripts/check_project.py": [
+      "integrated_inputs"
+    ],
+    "scripts/validate_package.py": [
+      "integrated_inputs",
+      "package_harness"
+    ],
+    "sentinel/__init__.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs"
+    ],
+    "sentinel/__main__.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs"
+    ],
+    "sentinel/adapters.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/bridge.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/bridge_contract.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/bundle.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/bundle_verify.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/capture.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/capture_cli.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "new_design_source_pins",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/collection.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/collection_cli.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/collection_report.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/envelope.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/evidence.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/execution_provenance.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "scenario_post_run_observed_files",
+      "bounds_script_and_runtime",
+      "new_design_source_pins"
+    ],
+    "sentinel/execution_provenance_cli.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "new_design_source_pins"
+    ],
+    "sentinel/health.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/journal.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/journal_v1.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/librenms.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "scenario_post_run_observed_files",
+      "bounds_script_and_runtime",
+      "new_design_source_pins",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/librenms_cli.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "bounds_script_and_runtime",
+      "new_design_source_pins",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/lifecycle.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/migration.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/replay.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "historical_loaded_modules",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "bounds_script_and_runtime",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "sentinel/report.py": [
+      "integrated_inputs",
+      "package_build_inputs",
+      "historical_staged_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs",
+      "new_design_source_pins",
+      "unchanged_0_0_9_behavioral_modules"
+    ],
+    "tests/bridge_support.py": [
+      "integrated_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs"
+    ],
+    "tests/collection_support.py": [
+      "integrated_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs"
+    ],
+    "tests/librenms_support.py": [
+      "integrated_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs"
+    ],
+    "tests/prefix_support.py": [
+      "integrated_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs"
+    ],
+    "tests/provenance_support.py": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "tests/support.py": [
+      "integrated_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs"
+    ],
+    "tests/test_adapters.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_bridge.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_bridge_contract.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_bridge_review.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_bundle.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_bundle_verify.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_capture.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_capture_review.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_collection.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_collection_review.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_envelope.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_evidence.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_execution_provenance_adversarial.py": [
+      "integrated_inputs",
+      "corrected_adversarial_current_runtime_test_fixture_inputs"
+    ],
+    "tests/test_execution_provenance_scenarios.py": [
+      "integrated_inputs",
+      "scenario_post_run_observed_files"
+    ],
+    "tests/test_health.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_independent_review.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_journal.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_librenms_adversarial.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_librenms_scenarios.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_lifecycle.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_lifecycle_integration.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_lifecycle_review.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_migration.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_migration_prefix.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_replay.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_replay_security.py": [
+      "integrated_inputs"
+    ],
+    "tests/test_timestamp_compatibility.py": [
+      "integrated_inputs"
+    ]
+  },
+  "frozen_files": {
+    "README.md": {
+      "bytes": 21599,
+      "sha256": "10d3dce99a5b69af4e44f3ccf6f327b8b0d53a1c8e89bdca422c79400fdc1add"
+    },
+    "fixtures/capture/C1.json": {
+      "bytes": 2268,
+      "sha256": "bcd61f0c332e34d12daafd66c449a059b09bccb505d29c5a1c583d8f2c75b02f"
+    },
+    "fixtures/capture/C3.json": {
+      "bytes": 2614,
+      "sha256": "18cde60850d2ff5b31dd63c16aa09b75c0c1a8309514c82dc1db9abe577d3474"
+    },
+    "fixtures/capture/C4.json": {
+      "bytes": 2052,
+      "sha256": "fb5bc09c4dfa6544cdc056454a7218474ef9d9973d839c0df779f9789c81e009"
+    },
+    "fixtures/capture/artifacts/C1_alerts.jsonl": {
+      "bytes": 1840,
+      "sha256": "366f2c348f337ef333e5d129b0178c3b24839f55105137d82e7b22d674dc124a"
+    },
+    "fixtures/capture/artifacts/C1_archive.jsonl": {
+      "bytes": 2305,
+      "sha256": "84c7b848ab25ac834b3d98a833b76f28978a8ece3c32e6d71a5fc60b3e0a6937"
+    },
+    "fixtures/capture/artifacts/C1_native.jsonl": {
+      "bytes": 1768,
+      "sha256": "c9e6a2f4b05a2205c139632fc2eec89f6d69e43e4ef274f68136acd6fe6f3006"
+    },
+    "fixtures/capture/artifacts/C1_sentinel.jsonl": {
+      "bytes": 1920,
+      "sha256": "a6c31c1f691fb4095e90059abc3a1ac49d455464f62e6ccba5a214cd1c65b4a7"
+    },
+    "fixtures/capture/artifacts/C3_alerts.jsonl": {
+      "bytes": 1381,
+      "sha256": "afbf3f22f06bdf90c2f4a63020a24b9ee5820f1c71d882f35deb9181de6e3c0c"
+    },
+    "fixtures/capture/artifacts/C3_archive.jsonl": {
+      "bytes": 1384,
+      "sha256": "53ee467f2b432cebab42a8f1d50377a62e44121819b2f21c2aaf8d25933e7d63"
+    },
+    "fixtures/capture/artifacts/C3_native.jsonl": {
+      "bytes": 1328,
+      "sha256": "49a2cf6a414e04d6ce1263b2b9f753a4c809fde1f35fb80629665d32061c875e"
+    },
+    "fixtures/capture/artifacts/C3_sentinel.jsonl": {
+      "bytes": 1921,
+      "sha256": "d91727b4d8b7c0e9b870fff2a8649082602e6008a5df1bd580e92d2019637994"
+    },
+    "fixtures/execution-provenance/CASES.json": {
+      "bytes": 3629,
+      "sha256": "8acd434c02a7d6ef47991ca7c2962d872451b64cf792e03069ffd6c6f512dd58"
+    },
+    "fixtures/execution-provenance/attempts.assessment.json": {
+      "bytes": 35747,
+      "sha256": "8d8ea75c50752dcd6fb90b1067e25bbd25c0dd1d0dd96524273ab66bb3b4b209"
+    },
+    "fixtures/execution-provenance/attempts.unknown.json": {
+      "bytes": 2490,
+      "sha256": "a8092d6ab33455335e2af6408da8758439a2f4e896b22ff38218b8b8805f1728"
+    },
+    "fixtures/execution-provenance/complete.assessment.json": {
+      "bytes": 28228,
+      "sha256": "a732a3f739a8a5d0167365bf0d075f38961ca31ace048de1b02c0d36edd578e1"
+    },
+    "fixtures/execution-provenance/complete.compact.assessment.json": {
+      "bytes": 20143,
+      "sha256": "1b0af9a133a10ad47482750719d4da3b868c081afd93c29963c3dd9eaa680a42"
+    },
+    "fixtures/execution-provenance/complete.compact.unknown.json": {
+      "bytes": 2183,
+      "sha256": "1589c0753974c4407d5b0a3ed6ce1710f4b972c279a8db1a838cb4b05dd879f8"
+    },
+    "fixtures/execution-provenance/complete.declared-a.json": {
+      "bytes": 6758,
+      "sha256": "bd77a64b7d6c49e9f4b572428a00c78c5f5370d40b8dbaa544814f86351b7a81"
+    },
+    "fixtures/execution-provenance/complete.declared-b.json": {
+      "bytes": 6758,
+      "sha256": "9b2d2b2274c63f78f92d9cbd24b51a3da5b49750d6622f9b070b506e907f49c7"
+    },
+    "fixtures/execution-provenance/complete.unknown.json": {
+      "bytes": 2183,
+      "sha256": "59e76b4719661f8f1dac1b4953390560cc2aa19122c0b5b245f596f5c943aa36"
+    },
+    "fixtures/execution-provenance/history.assessment.json": {
+      "bytes": 44186,
+      "sha256": "e411bcb5dcfef8febe07a27d238e47e2ba3b420c2097a6c4b6f2edaaf3864fd1"
+    },
+    "fixtures/execution-provenance/history.unknown.json": {
+      "bytes": 2522,
+      "sha256": "337737df950369de1b285fae2578b18693914539b1e5cf8a7b364b4fef87da61"
+    },
+    "fixtures/librenms/PLAN-DRAFT.json": {
+      "bytes": 4406,
+      "sha256": "9e9c01e1468d12c6e6f0fae2724f82619e5d4027c78f2f2d3adc64d6ff0ed786"
+    },
+    "fixtures/librenms/attempts/devices.json": {
+      "bytes": 591,
+      "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+    },
+    "fixtures/librenms/attempts/empty.json": {
+      "bytes": 96,
+      "sha256": "5dca96bd8d92294f87884c63b5cc6c981d8c54a69c86eb5f791c34ff0555b472"
+    },
+    "fixtures/librenms/attempts/error.json": {
+      "bytes": 85,
+      "sha256": "529a309f703d4c5b4c145655396598036842207c00828b940a229ef714808cb2"
+    },
+    "fixtures/librenms/attempts/faults.json": {
+      "bytes": 554,
+      "sha256": "a36e1d0b73b1cb85c2d4d07a0c2d3d656636c20bc0dde53e76037f0a6b7cdbe5"
+    },
+    "fixtures/librenms/attempts/manifest.json": {
+      "bytes": 9500,
+      "sha256": "2c8d249a097593535da02aaff6027e2e8ca13d2716aa39c6086292d16b7f5840"
+    },
+    "fixtures/librenms/complete/devices.json": {
+      "bytes": 591,
+      "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+    },
+    "fixtures/librenms/complete/faults.json": {
+      "bytes": 2809,
+      "sha256": "fc7267b662a70f2d7ac0240f289f653b80a7383a7cb1c699c48b9c51317efe02"
+    },
+    "fixtures/librenms/complete/manifest.json": {
+      "bytes": 2478,
+      "sha256": "2fabacb3c40c7b16452f3aa64343282b4083a317a2d4aae3a4a1b073c846626e"
+    },
+    "fixtures/librenms/history/devices-before.json": {
+      "bytes": 584,
+      "sha256": "69097d2b80d701aa0e3df913baeff16052c44c2237dd38820b0ab19b75b1158b"
+    },
+    "fixtures/librenms/history/devices-renamed.json": {
+      "bytes": 582,
+      "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+    },
+    "fixtures/librenms/history/faults-before.json": {
+      "bytes": 1005,
+      "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+    },
+    "fixtures/librenms/history/faults-later.json": {
+      "bytes": 998,
+      "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+    },
+    "fixtures/librenms/history/manifest.json": {
+      "bytes": 6486,
+      "sha256": "f3c072197496773afad1ac7ab0cc2b398d88406e802aea160817232c8fc346c5"
+    },
+    "pyproject.toml": {
+      "bytes": 1048,
+      "sha256": "fc0b457e6b278805f4a6da564ea713e5356032c62b29af2828827b4cbc4ff1ee"
+    },
+    "scripts/check_assessment_bounds.py": {
+      "bytes": 15569,
+      "sha256": "91fc012b67dfd96d42b8aa6980c79d43d3a656aff40f730fa2df61921a45d2e8"
+    },
+    "scripts/check_historical_compatibility.py": {
+      "bytes": 25212,
+      "sha256": "7b97fdb1c08f3448ba1a91f2e80c79961b463cd358a4949484cae3e28c2a1671"
+    },
+    "scripts/check_project.py": {
+      "bytes": 7039,
+      "sha256": "20f17ed6431f257528960f8a0686ee0f9b15705727129ead72175efb319b1ffd"
+    },
+    "scripts/validate_package.py": {
+      "bytes": 118097,
+      "sha256": "21c7d7d615ba44270adc67194baac2caa9178bafd6b0003831f20659916b8d7d"
+    },
+    "sentinel/__init__.py": {
+      "bytes": 93,
+      "sha256": "338840185d77a559fc85cdf390bb8934c109196d9e63d464ed9bdd6787e5a292"
+    },
+    "sentinel/__main__.py": {
+      "bytes": 4189,
+      "sha256": "934b17b6bfa67471d3020b0a076a7e66a8e0c666e7adbaebd138b651aee378db"
+    },
+    "sentinel/adapters.py": {
+      "bytes": 11431,
+      "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+    },
+    "sentinel/bridge.py": {
+      "bytes": 14324,
+      "sha256": "ced7377328cbf72e4590c2dba7e749c1a21a3f5f306759f8d1e768391b55b52f"
+    },
+    "sentinel/bridge_contract.py": {
+      "bytes": 31431,
+      "sha256": "8875d6f7297744963a4b097f10f731f8e61657a838f7634783f353110e25a24c"
+    },
+    "sentinel/bundle.py": {
+      "bytes": 10159,
+      "sha256": "e0b0eeacc1fc34cd2531220db0d2bbe38ee10d6ab62dbd5004a229c64402514d"
+    },
+    "sentinel/bundle_verify.py": {
+      "bytes": 5923,
+      "sha256": "988e3da21679f8f67f418bc1d74a32bd49cf1a06827995868cc69560dbe1824f"
+    },
+    "sentinel/capture.py": {
+      "bytes": 17854,
+      "sha256": "e3434e9b5635eabe31c92399804e61de82bff96f85827dce23855bc9ecc518a1"
+    },
+    "sentinel/capture_cli.py": {
+      "bytes": 4853,
+      "sha256": "4a445dc98b04822b467c6e3bde61e6841e436ba2821dc997321fef52a5348eca"
+    },
+    "sentinel/collection.py": {
+      "bytes": 17609,
+      "sha256": "cf1583f5c751260e87fa42407e88aa3b47b4026d3310073e9847f9cab5fa74b9"
+    },
+    "sentinel/collection_cli.py": {
+      "bytes": 6023,
+      "sha256": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e"
+    },
+    "sentinel/collection_report.py": {
+      "bytes": 19671,
+      "sha256": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361"
+    },
+    "sentinel/envelope.py": {
+      "bytes": 11793,
+      "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+    },
+    "sentinel/evidence.py": {
+      "bytes": 18634,
+      "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+    },
+    "sentinel/execution_provenance.py": {
+      "bytes": 29295,
+      "sha256": "e6e778db41d32030bdb53c5c57bff780900dc7bc140b4fc3e2fb291213ba2d32"
+    },
+    "sentinel/execution_provenance_cli.py": {
+      "bytes": 4433,
+      "sha256": "16150e91424e791078392c23ccb7f8e258f985e54d108a8444f408dcd0315fd3"
+    },
+    "sentinel/health.py": {
+      "bytes": 16765,
+      "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+    },
+    "sentinel/journal.py": {
+      "bytes": 44647,
+      "sha256": "8d734929547125a5b5e80ba8f1c68a2566c7c8fe34af542b4ec845689a982161"
+    },
+    "sentinel/journal_v1.py": {
+      "bytes": 24659,
+      "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+    },
+    "sentinel/librenms.py": {
+      "bytes": 26582,
+      "sha256": "60d4bab379eadb94eee90018fa849a9dc3af5c7eb9d4f33ed588e4675f2327d6"
+    },
+    "sentinel/librenms_cli.py": {
+      "bytes": 2549,
+      "sha256": "468dc0383beeddc71afedd07e16f6b67bee622510b01da7af9c85a70024435af"
+    },
+    "sentinel/lifecycle.py": {
+      "bytes": 23105,
+      "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+    },
+    "sentinel/migration.py": {
+      "bytes": 13225,
+      "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+    },
+    "sentinel/replay.py": {
+      "bytes": 13125,
+      "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+    },
+    "sentinel/report.py": {
+      "bytes": 7607,
+      "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    },
+    "tests/bridge_support.py": {
+      "bytes": 2275,
+      "sha256": "624e405072ee1a10ccf52d3f2552b2321da380fc066a3be739ef79d29248b305"
+    },
+    "tests/collection_support.py": {
+      "bytes": 830,
+      "sha256": "6ddcfec6981b777eb014fd349074556f1d47b14cebe58f08246edd710832e455"
+    },
+    "tests/librenms_support.py": {
+      "bytes": 9682,
+      "sha256": "8c58dabd6f2c25e24b64802837693b3450b54cadb727829d065bb19822608b22"
+    },
+    "tests/prefix_support.py": {
+      "bytes": 2675,
+      "sha256": "783751b6bc679a10d282e826bc3406b3cdf8d977e0525934de036a4b3cc2c3a0"
+    },
+    "tests/provenance_support.py": {
+      "bytes": 3117,
+      "sha256": "67e9dd2dfc918ba1aa0769eace6fde52eb5d4112e3519ddf65a00f8865299f56"
+    },
+    "tests/support.py": {
+      "bytes": 2342,
+      "sha256": "a917af43aa581c6c6babdfcb03904325f90e1683b874741bbef8dc0b1938111f"
+    },
+    "tests/test_adapters.py": {
+      "bytes": 11014,
+      "sha256": "f09704bc2f53614c353ac8d3531e468f4cf959e9c3b0595a57dd9241a1c2a0ea"
+    },
+    "tests/test_bridge.py": {
+      "bytes": 12345,
+      "sha256": "66490457907dbd5516575f4723a459312106fbc29a18fef6ea462dfb3be7fd7b"
+    },
+    "tests/test_bridge_contract.py": {
+      "bytes": 28853,
+      "sha256": "f487775073fd59b678e59e6cbb9cd1599333c9c764228e3fc72ad484bd38d1b9"
+    },
+    "tests/test_bridge_review.py": {
+      "bytes": 28560,
+      "sha256": "44955fb1a31fe7854ee4d6d56483a14d818f5e4f9474bab4c3673583575a2db7"
+    },
+    "tests/test_bundle.py": {
+      "bytes": 20733,
+      "sha256": "cfed6a7fd974a407626c80e2ee6d9da595b5b26626a963798cbf390425d064b0"
+    },
+    "tests/test_bundle_verify.py": {
+      "bytes": 17551,
+      "sha256": "e81f988c1ca845021a16ee84db67811751ed24b8a3e1916cef8f1a5f485fb996"
+    },
+    "tests/test_capture.py": {
+      "bytes": 15919,
+      "sha256": "33d25b559cbc1256cc39c7b85434b8abe4444295633ebb8a288ca3115109871f"
+    },
+    "tests/test_capture_review.py": {
+      "bytes": 25654,
+      "sha256": "e95b41c9780f4724c3b8154a70226f550032e02ce53843b68abbeace31fee20b"
+    },
+    "tests/test_collection.py": {
+      "bytes": 18233,
+      "sha256": "d272550130b108baf05350a34a443e402f3354004e1cccc773a98ca951c8915e"
+    },
+    "tests/test_collection_review.py": {
+      "bytes": 15811,
+      "sha256": "512ce17ac724ec932c10fd9184bf4f1fe1a2295dc5ffd92345bae70b604d9142"
+    },
+    "tests/test_envelope.py": {
+      "bytes": 14799,
+      "sha256": "a2ffec57abfff2a773ff254c8e7f7e46d4b90cc377fa05ac5e57749b018326b6"
+    },
+    "tests/test_evidence.py": {
+      "bytes": 13226,
+      "sha256": "0634f42ece25da82a20e76e48312bbd408ff3fd17bb7d37818fc969207d6d66a"
+    },
+    "tests/test_execution_provenance_adversarial.py": {
+      "bytes": 40949,
+      "sha256": "46b3908c6d133463fa8b4d13b276edf76d7b41c00699c1710351cf6373d5d03d"
+    },
+    "tests/test_execution_provenance_scenarios.py": {
+      "bytes": 15360,
+      "sha256": "125b18597280be08c154388a3dd0efcc62385486ed3ecf07bc95d33c021e1bab"
+    },
+    "tests/test_health.py": {
+      "bytes": 14535,
+      "sha256": "7de8a5375c2935664f6ce18b4e1f5edf5b142c46cafab671b58aa8608238a2f5"
+    },
+    "tests/test_independent_review.py": {
+      "bytes": 10522,
+      "sha256": "7318698b805be3897a2db46882a1494bde47d1c82950f8c56f13c7e9c389efec"
+    },
+    "tests/test_journal.py": {
+      "bytes": 19542,
+      "sha256": "0bf42795ba66a759ef84867185a1a3d4d85e78a80e121b498fc0eb0e909f3be6"
+    },
+    "tests/test_librenms_adversarial.py": {
+      "bytes": 41796,
+      "sha256": "dac8264440de56bc7a25e70c755d89231425692e0796ac99f678548e9a5bccb3"
+    },
+    "tests/test_librenms_scenarios.py": {
+      "bytes": 26088,
+      "sha256": "98a2951fa270484b47f3726c1f28dbdf94afd3ed6b241192b3e14ac6cbf95b26"
+    },
+    "tests/test_lifecycle.py": {
+      "bytes": 21662,
+      "sha256": "101a7a5ceac47bb3fec4722eabb9b1e493084c037ca614a7bf63350c3884af3b"
+    },
+    "tests/test_lifecycle_integration.py": {
+      "bytes": 24066,
+      "sha256": "796a14ca6b8bc19c05d725f66af45d1685b7115c2c6d6ab906ea57e585eb9044"
+    },
+    "tests/test_lifecycle_review.py": {
+      "bytes": 7934,
+      "sha256": "c3bc5ae08d4736fe5441fb58a1649a50540787695c3d29376e848638c79d22cb"
+    },
+    "tests/test_migration.py": {
+      "bytes": 17978,
+      "sha256": "2ddd07150c55d4907d9b3d877ab7ff8b5a361c0d9b80b6bce08e1dce2d376f3f"
+    },
+    "tests/test_migration_prefix.py": {
+      "bytes": 25066,
+      "sha256": "cfe140f8960de6cd6b12fe14ffec331e754bd398a5d8a9a03849d533eac1c9e0"
+    },
+    "tests/test_replay.py": {
+      "bytes": 4499,
+      "sha256": "baf0748758517559b70148f4d990faf06d6ae36a41e12f6ccc6d4fbc4315293e"
+    },
+    "tests/test_replay_security.py": {
+      "bytes": 10814,
+      "sha256": "078d7f5797f4afc96b329d8a3528089375c460aaa7085726a59ab1d908a1538f"
+    },
+    "tests/test_timestamp_compatibility.py": {
+      "bytes": 18131,
+      "sha256": "57ff570b1e69d615668bac160b6b1fad559f9a9597aa2ed7dbdc1fbc6b1722e7"
+    }
+  },
+  "historical_failed_experiments": [
+    {
+      "case": "execution-provenance-independent-adversarial-first",
+      "current_different_inputs": [
+        "docs/EXECUTION-PROVENANCE.md",
+        "sentinel/execution_provenance.py",
+        "tests/test_execution_provenance_adversarial.py"
+      ],
+      "exit_code": 1,
+      "historical_inputs_unchanged_during_that_execution": true,
+      "interpretation": "Retained first failed experiment. Its historical input hashes are not required to equal the corrected current candidate and are not added to frozen_files.",
+      "record": "docs/validation/execution-provenance-adversarial-first-2026-12-13.json"
+    },
+    {
+      "case": "malformed-assessment-status-container",
+      "current_different_inputs": [
+        "sentinel/execution_provenance.py",
+        "tests/test_execution_provenance_adversarial.py"
+      ],
+      "exit_code": 1,
+      "historical_inputs_unchanged_during_that_execution": true,
+      "interpretation": "Retained first failed experiment. Its historical input hashes are not required to equal the corrected current candidate and are not added to frozen_files.",
+      "record": "docs/validation/execution-provenance-malformed-first-2026-12-13.json"
+    }
+  ],
+  "limitations": [
+    "This read-only audit matches current bytes with saved executed evidence; it is not a new test, build, benchmark or source-authentication claim.",
+    "Scenario fingerprints were observed after its focused run, as its original record states; they are not relabelled as before/after snapshots or runtime attestation.",
+    "Stress-result digests are cross-checked within the saved bounds record and against executing source hashes; discarded large stress artifacts were not recovered or rerun.",
+    "The current guide opening has the one recorded status-only edit. Exact schema/body bytes remain the historical tested document after reversing that edit.",
+    "First failed experiments retain historical inputs and failures; those files are not forced to match the corrected current candidate.",
+    "The next observation design remains design only with O01-O12 unexecuted; its source/link/plan checks are static.",
+    "Broader final documentation links, continuation-prompt equality and remote branch/files/privacy verification are separate root checks.",
+    "No Git writes, runtime changes, package publication, live collection or production access were performed by this audit."
+  ],
+  "observed_at_utc": "2026-12-13T10:03:30.129263+00:00",
+  "passed": true,
+  "record_references": {
+    "docs/validation/ASSESSMENT-BOUNDS-2026-12-13.json": {
+      "bytes": 14308,
+      "sha256": "b44544ddcb662052e48d0c50eeff9374ab2b2453c65982fd7006d97abd6066ff"
+    },
+    "docs/validation/EXECUTION-PROVENANCE-SCENARIOS-2026-12-13.json": {
+      "bytes": 6849,
+      "sha256": "68288fd44517f126916beb8d56d12f7af9408fc6a135747005a6b2441f55c0f0"
+    },
+    "docs/validation/execution-provenance-adversarial-corrected-2026-12-13.json": {
+      "bytes": 23349,
+      "sha256": "75b45f1671df2b2df1b0b586d72e6929f7b6d17a3a5d15ecde2b0b3958e9a8fc"
+    },
+    "docs/validation/execution-provenance-adversarial-first-2026-12-13.json": {
+      "bytes": 23656,
+      "sha256": "646056fdef41b754c9388bcd132e6ba51f3236ee1148e2bed9955a680e0d698c"
+    },
+    "docs/validation/execution-provenance-baseline-0.0.9-2026-12-13.json": {
+      "bytes": 129442,
+      "sha256": "562d963daae33f7d102c5f46c71c041c27bfb5b310a02d2a2f3f052ba1a3f408"
+    },
+    "docs/validation/execution-provenance-malformed-first-2026-12-13.json": {
+      "bytes": 5515,
+      "sha256": "3739565e09ee80190b709639352fc36bc7f704c25fb20d7402216e946d064c3f"
+    },
+    "docs/validation/final-source-audit-first-0.0.10-2026-12-13.json": {
+      "bytes": 3187,
+      "sha256": "5910793b94a491aaad2b56a28f8fe999e25741c5476da08d6ec9bc34d4601602"
+    },
+    "docs/validation/historical-compatibility-0.0.10-2026-12-13.json": {
+      "bytes": 76727,
+      "sha256": "442db2a10121204b34d3d711bbd8dde5205e1b06e7030c33df496b55972e2627"
+    },
+    "docs/validation/package-execution-provenance-0.0.10-2026-12-13.json": {
+      "bytes": 1352973,
+      "sha256": "43a20c6952724f735c888cdf456abcd55e017bd8a72236e415d87d5785c55708"
+    },
+    "docs/validation/package-librenms-0.0.9-2026-12-13.json": {
+      "bytes": 1259021,
+      "sha256": "79f7d4ba5a5ec1befe920f32169ba7ce60d56e42917afbb1ecb54ab812b0b39c"
+    },
+    "docs/validation/project-execution-provenance-0.0.10-2026-12-13.txt": {
+      "bytes": 762,
+      "sha256": "5a41e77d9cd4145eb84fcf4130df6ce08fe69030f9f031bdbc2d9504b071628e"
+    },
+    "docs/validation/same-process-observation-design-check-2026-12-13.json": {
+      "bytes": 4097,
+      "sha256": "05aa183523ca6f59b8cd991f8a082d7784afa2f20620fdc6665d3ca9a90a403b"
+    },
+    "docs/validation/test-summary-execution-provenance-0.0.10-2026-12-13.json": {
+      "bytes": 147404,
+      "sha256": "2f045c13d0f8d0d03deeaf2facdf5e924ac13be4e570f3269a0bdb2ceb20395d"
+    },
+    "docs/validation/unittest-execution-provenance-0.0.10-2026-12-13.txt": {
+      "bytes": 117547,
+      "sha256": "33977d32a91f632b9a56d00ca5f222869de3e96d2d2c55a9c5f667dbc0fa7a95"
+    }
+  },
+  "schema": "sentinel.validation.final-source-audit",
+  "schema_version": 1,
+  "sections": {
+    "bounds_internal_artifact_binding": {
+      "accounting": {
+        "accepted": 60,
+        "attempt_entries": 64,
+        "bodies": 4,
+        "body_bytes": 4194304,
+        "failed": 1,
+        "observations": 4000,
+        "rejected": 1,
+        "replays": 2,
+        "unique_attempts": 62
+      },
+      "assessment_canonical": {
+        "bytes": 61116553,
+        "sha256": "114440efcc7cf8426f20a46c24761a55310224bee0289aaf44773f94c3415408"
+      },
+      "assessment_raw": {
+        "bytes": 64763485,
+        "sha256": "b75966a73bd5fbb12031e16bdc15851238e2ea09b2551fd6c450683c909e5c17"
+      },
+      "capacity_probes": [
+        {
+          "case": "manifest_plus_one",
+          "expected": "manifest_bytes_limit",
+          "observed": "manifest_bytes_limit",
+          "status": "expected_refusal"
+        },
+        {
+          "case": "body_plus_one",
+          "expected": "body_bytes_limit",
+          "observed": "body_bytes_limit",
+          "status": "expected_refusal"
+        },
+        {
+          "case": "item_plus_one",
+          "expected": "canonical_item_bytes_limit",
+          "observed": "canonical_item_bytes_limit",
+          "status": "expected_refusal"
+        },
+        {
+          "case": "occurrences_above_4000",
+          "expected": "total_items_limit",
+          "observed": "total_items_limit",
+          "status": "expected_refusal"
+        }
+      ],
+      "case": "faults_failure_retry_replay_query",
+      "limit": "This audit checks saved record cross-references and exact executing source bytes; it does not rerun the stress experiment or recover discarded raw stress artifacts.",
+      "matching_recorded_manifest_and_bodies": true
+    },
+    "bounds_script_and_runtime": {
+      "count": 5,
+      "files": [
+        "scripts/check_assessment_bounds.py",
+        "sentinel/execution_provenance.py",
+        "sentinel/librenms.py",
+        "sentinel/librenms_cli.py",
+        "sentinel/replay.py"
+      ],
+      "matches": true
+    },
+    "corrected_adversarial_current_runtime_test_fixture_inputs": {
+      "count": 44,
+      "files": [
+        "fixtures/librenms/attempts/devices.json",
+        "fixtures/librenms/attempts/empty.json",
+        "fixtures/librenms/attempts/error.json",
+        "fixtures/librenms/attempts/faults.json",
+        "fixtures/librenms/attempts/manifest.json",
+        "fixtures/librenms/complete/devices.json",
+        "fixtures/librenms/complete/faults.json",
+        "fixtures/librenms/complete/manifest.json",
+        "fixtures/librenms/history/devices-before.json",
+        "fixtures/librenms/history/devices-renamed.json",
+        "fixtures/librenms/history/faults-before.json",
+        "fixtures/librenms/history/faults-later.json",
+        "fixtures/librenms/history/manifest.json",
+        "sentinel/__init__.py",
+        "sentinel/__main__.py",
+        "sentinel/adapters.py",
+        "sentinel/bridge.py",
+        "sentinel/bridge_contract.py",
+        "sentinel/bundle.py",
+        "sentinel/bundle_verify.py",
+        "sentinel/capture.py",
+        "sentinel/capture_cli.py",
+        "sentinel/collection.py",
+        "sentinel/collection_cli.py",
+        "sentinel/collection_report.py",
+        "sentinel/envelope.py",
+        "sentinel/evidence.py",
+        "sentinel/execution_provenance.py",
+        "sentinel/execution_provenance_cli.py",
+        "sentinel/health.py",
+        "sentinel/journal.py",
+        "sentinel/journal_v1.py",
+        "sentinel/librenms.py",
+        "sentinel/librenms_cli.py",
+        "sentinel/lifecycle.py",
+        "sentinel/migration.py",
+        "sentinel/replay.py",
+        "sentinel/report.py",
+        "tests/bridge_support.py",
+        "tests/collection_support.py",
+        "tests/librenms_support.py",
+        "tests/prefix_support.py",
+        "tests/support.py",
+        "tests/test_execution_provenance_adversarial.py"
+      ],
+      "matches": true
+    },
+    "historical_harness": {
+      "count": 1,
+      "files": [
+        "scripts/check_historical_compatibility.py"
+      ],
+      "matches": true
+    },
+    "historical_loaded_modules": {
+      "count": 11,
+      "files": [
+        "sentinel/__init__.py",
+        "sentinel/adapters.py",
+        "sentinel/collection.py",
+        "sentinel/envelope.py",
+        "sentinel/evidence.py",
+        "sentinel/health.py",
+        "sentinel/journal.py",
+        "sentinel/journal_v1.py",
+        "sentinel/lifecycle.py",
+        "sentinel/migration.py",
+        "sentinel/replay.py"
+      ],
+      "matches": true
+    },
+    "historical_staged_inputs": {
+      "count": 15,
+      "files": [
+        "sentinel/__init__.py",
+        "sentinel/__main__.py",
+        "sentinel/adapters.py",
+        "sentinel/collection.py",
+        "sentinel/collection_cli.py",
+        "sentinel/collection_report.py",
+        "sentinel/envelope.py",
+        "sentinel/evidence.py",
+        "sentinel/health.py",
+        "sentinel/journal.py",
+        "sentinel/journal_v1.py",
+        "sentinel/lifecycle.py",
+        "sentinel/migration.py",
+        "sentinel/replay.py",
+        "sentinel/report.py"
+      ],
+      "matches": true
+    },
+    "integrated_inputs": {
+      "count": 89,
+      "files": [
+        "README.md",
+        "fixtures/execution-provenance/CASES.json",
+        "fixtures/execution-provenance/attempts.assessment.json",
+        "fixtures/execution-provenance/attempts.unknown.json",
+        "fixtures/execution-provenance/complete.assessment.json",
+        "fixtures/execution-provenance/complete.compact.assessment.json",
+        "fixtures/execution-provenance/complete.compact.unknown.json",
+        "fixtures/execution-provenance/complete.declared-a.json",
+        "fixtures/execution-provenance/complete.declared-b.json",
+        "fixtures/execution-provenance/complete.unknown.json",
+        "fixtures/execution-provenance/history.assessment.json",
+        "fixtures/execution-provenance/history.unknown.json",
+        "fixtures/librenms/PLAN-DRAFT.json",
+        "fixtures/librenms/attempts/devices.json",
+        "fixtures/librenms/attempts/empty.json",
+        "fixtures/librenms/attempts/error.json",
+        "fixtures/librenms/attempts/faults.json",
+        "fixtures/librenms/attempts/manifest.json",
+        "fixtures/librenms/complete/devices.json",
+        "fixtures/librenms/complete/faults.json",
+        "fixtures/librenms/complete/manifest.json",
+        "fixtures/librenms/history/devices-before.json",
+        "fixtures/librenms/history/devices-renamed.json",
+        "fixtures/librenms/history/faults-before.json",
+        "fixtures/librenms/history/faults-later.json",
+        "fixtures/librenms/history/manifest.json",
+        "pyproject.toml",
+        "scripts/check_assessment_bounds.py",
+        "scripts/check_historical_compatibility.py",
+        "scripts/check_project.py",
+        "scripts/validate_package.py",
+        "sentinel/__init__.py",
+        "sentinel/__main__.py",
+        "sentinel/adapters.py",
+        "sentinel/bridge.py",
+        "sentinel/bridge_contract.py",
+        "sentinel/bundle.py",
+        "sentinel/bundle_verify.py",
+        "sentinel/capture.py",
+        "sentinel/capture_cli.py",
+        "sentinel/collection.py",
+        "sentinel/collection_cli.py",
+        "sentinel/collection_report.py",
+        "sentinel/envelope.py",
+        "sentinel/evidence.py",
+        "sentinel/execution_provenance.py",
+        "sentinel/execution_provenance_cli.py",
+        "sentinel/health.py",
+        "sentinel/journal.py",
+        "sentinel/journal_v1.py",
+        "sentinel/librenms.py",
+        "sentinel/librenms_cli.py",
+        "sentinel/lifecycle.py",
+        "sentinel/migration.py",
+        "sentinel/replay.py",
+        "sentinel/report.py",
+        "tests/bridge_support.py",
+        "tests/collection_support.py",
+        "tests/librenms_support.py",
+        "tests/prefix_support.py",
+        "tests/provenance_support.py",
+        "tests/support.py",
+        "tests/test_adapters.py",
+        "tests/test_bridge.py",
+        "tests/test_bridge_contract.py",
+        "tests/test_bridge_review.py",
+        "tests/test_bundle.py",
+        "tests/test_bundle_verify.py",
+        "tests/test_capture.py",
+        "tests/test_capture_review.py",
+        "tests/test_collection.py",
+        "tests/test_collection_review.py",
+        "tests/test_envelope.py",
+        "tests/test_evidence.py",
+        "tests/test_execution_provenance_adversarial.py",
+        "tests/test_execution_provenance_scenarios.py",
+        "tests/test_health.py",
+        "tests/test_independent_review.py",
+        "tests/test_journal.py",
+        "tests/test_librenms_adversarial.py",
+        "tests/test_librenms_scenarios.py",
+        "tests/test_lifecycle.py",
+        "tests/test_lifecycle_integration.py",
+        "tests/test_lifecycle_review.py",
+        "tests/test_migration.py",
+        "tests/test_migration_prefix.py",
+        "tests/test_replay.py",
+        "tests/test_replay_security.py",
+        "tests/test_timestamp_compatibility.py"
+      ],
+      "matches": true
+    },
+    "new_design_source_pins": {
+      "count": 6,
+      "files": [
+        "sentinel/capture_cli.py",
+        "sentinel/execution_provenance.py",
+        "sentinel/execution_provenance_cli.py",
+        "sentinel/librenms.py",
+        "sentinel/librenms_cli.py",
+        "sentinel/report.py"
+      ],
+      "matches": true
+    },
+    "package_build_inputs": {
+      "count": 27,
+      "files": [
+        "README.md",
+        "pyproject.toml",
+        "sentinel/__init__.py",
+        "sentinel/__main__.py",
+        "sentinel/adapters.py",
+        "sentinel/bridge.py",
+        "sentinel/bridge_contract.py",
+        "sentinel/bundle.py",
+        "sentinel/bundle_verify.py",
+        "sentinel/capture.py",
+        "sentinel/capture_cli.py",
+        "sentinel/collection.py",
+        "sentinel/collection_cli.py",
+        "sentinel/collection_report.py",
+        "sentinel/envelope.py",
+        "sentinel/evidence.py",
+        "sentinel/execution_provenance.py",
+        "sentinel/execution_provenance_cli.py",
+        "sentinel/health.py",
+        "sentinel/journal.py",
+        "sentinel/journal_v1.py",
+        "sentinel/librenms.py",
+        "sentinel/librenms_cli.py",
+        "sentinel/lifecycle.py",
+        "sentinel/migration.py",
+        "sentinel/replay.py",
+        "sentinel/report.py"
+      ],
+      "matches": true
+    },
+    "package_capture_fixtures": {
+      "count": 11,
+      "files": [
+        "fixtures/capture/C1.json",
+        "fixtures/capture/C3.json",
+        "fixtures/capture/C4.json",
+        "fixtures/capture/artifacts/C1_alerts.jsonl",
+        "fixtures/capture/artifacts/C1_archive.jsonl",
+        "fixtures/capture/artifacts/C1_native.jsonl",
+        "fixtures/capture/artifacts/C1_sentinel.jsonl",
+        "fixtures/capture/artifacts/C3_alerts.jsonl",
+        "fixtures/capture/artifacts/C3_archive.jsonl",
+        "fixtures/capture/artifacts/C3_native.jsonl",
+        "fixtures/capture/artifacts/C3_sentinel.jsonl"
+      ],
+      "matches": true
+    },
+    "package_harness": {
+      "count": 1,
+      "files": [
+        "scripts/validate_package.py"
+      ],
+      "matches": true
+    },
+    "package_librenms_fixtures": {
+      "count": 13,
+      "files": [
+        "fixtures/librenms/attempts/devices.json",
+        "fixtures/librenms/attempts/empty.json",
+        "fixtures/librenms/attempts/error.json",
+        "fixtures/librenms/attempts/faults.json",
+        "fixtures/librenms/attempts/manifest.json",
+        "fixtures/librenms/complete/devices.json",
+        "fixtures/librenms/complete/faults.json",
+        "fixtures/librenms/complete/manifest.json",
+        "fixtures/librenms/history/devices-before.json",
+        "fixtures/librenms/history/devices-renamed.json",
+        "fixtures/librenms/history/faults-before.json",
+        "fixtures/librenms/history/faults-later.json",
+        "fixtures/librenms/history/manifest.json"
+      ],
+      "matches": true
+    },
+    "scenario_post_run_observed_files": {
+      "count": 15,
+      "files": [
+        "fixtures/execution-provenance/CASES.json",
+        "fixtures/execution-provenance/attempts.assessment.json",
+        "fixtures/execution-provenance/attempts.unknown.json",
+        "fixtures/execution-provenance/complete.assessment.json",
+        "fixtures/execution-provenance/complete.compact.assessment.json",
+        "fixtures/execution-provenance/complete.compact.unknown.json",
+        "fixtures/execution-provenance/complete.declared-a.json",
+        "fixtures/execution-provenance/complete.declared-b.json",
+        "fixtures/execution-provenance/complete.unknown.json",
+        "fixtures/execution-provenance/history.assessment.json",
+        "fixtures/execution-provenance/history.unknown.json",
+        "sentinel/execution_provenance.py",
+        "sentinel/librenms.py",
+        "tests/provenance_support.py",
+        "tests/test_execution_provenance_scenarios.py"
+      ],
+      "matches": true,
+      "observation_limit": "Files observed after the first focused run; not runtime attestation."
+    },
+    "unchanged_0_0_9_behavioral_modules": {
+      "count": 21,
+      "files": [
+        "sentinel/adapters.py",
+        "sentinel/bridge.py",
+        "sentinel/bridge_contract.py",
+        "sentinel/bundle.py",
+        "sentinel/bundle_verify.py",
+        "sentinel/capture.py",
+        "sentinel/capture_cli.py",
+        "sentinel/collection.py",
+        "sentinel/collection_cli.py",
+        "sentinel/collection_report.py",
+        "sentinel/envelope.py",
+        "sentinel/evidence.py",
+        "sentinel/health.py",
+        "sentinel/journal.py",
+        "sentinel/journal_v1.py",
+        "sentinel/librenms.py",
+        "sentinel/librenms_cli.py",
+        "sentinel/lifecycle.py",
+        "sentinel/migration.py",
+        "sentinel/replay.py",
+        "sentinel/report.py"
+      ],
+      "matches": true
+    },
+    "unchanged_0_0_9_librenms_executable_fixtures": {
+      "count": 13,
+      "files": [
+        "fixtures/librenms/attempts/devices.json",
+        "fixtures/librenms/attempts/empty.json",
+        "fixtures/librenms/attempts/error.json",
+        "fixtures/librenms/attempts/faults.json",
+        "fixtures/librenms/attempts/manifest.json",
+        "fixtures/librenms/complete/devices.json",
+        "fixtures/librenms/complete/faults.json",
+        "fixtures/librenms/complete/manifest.json",
+        "fixtures/librenms/history/devices-before.json",
+        "fixtures/librenms/history/devices-renamed.json",
+        "fixtures/librenms/history/faults-before.json",
+        "fixtures/librenms/history/faults-later.json",
+        "fixtures/librenms/history/manifest.json"
+      ],
+      "matches": true
+    },
+    "unchanged_original_librenms_draft": {
+      "count": 1,
+      "files": [
+        "fixtures/librenms/PLAN-DRAFT.json"
+      ],
+      "matches": true
+    }
+  },
+  "session_date": "2026-12-13",
+  "session_timezone": "Africa/Johannesburg",
+  "starting_head": "b11caf93e39337e87c26bbb655063c04e9e03592",
+  "version": "0.0.10"
+}

@@ -2,8 +2,8 @@
 
 ## Scope and status
 
-Implementation candidate for Sentinel 0.0.10, 13 December 2026. Final validation
-results belong in [TEST-RESULTS.md](TEST-RESULTS.md). This freezes the first
+Implemented in Sentinel 0.0.10, 13 December 2026. Executed validation
+results are recorded in [TEST-RESULTS.md](TEST-RESULTS.md). This freezes the first
 increment proposed in [the design review](research/PARSER-BUILD-PROVENANCE-2026-12-13.md).
 It consumes an optional, explicitly supplied descriptor for **one synthetic
 LibreNMS assessment**. It never imports descriptor-named code, opens a ledger,

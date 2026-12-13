@@ -1,0 +1,662 @@
+{
+  "baseline": "b11caf93e39337e87c26bbb655063c04e9e03592",
+  "continuation_prompt_matches": true,
+  "continuation_prompt_sha256": "66ab0acd9840f7ad49c4a78117291dd39e686dca906c24216766e469daf66e7b",
+  "document_count": 15,
+  "documents": {
+    "README.md": {
+      "bytes": 21599,
+      "sha256": "10d3dce99a5b69af4e44f3ccf6f327b8b0d53a1c8e89bdca422c79400fdc1add"
+    },
+    "docs/EXECUTION-PROVENANCE.md": {
+      "bytes": 13646,
+      "sha256": "43f797f2dc872c65ace3d6e35d10f6dcfce096f2bdc702ed1696c70f7865c8eb"
+    },
+    "docs/NEXT-STEPS.md": {
+      "bytes": 11301,
+      "sha256": "bc0b8fb5caaa52d34d46cfc8fd77e96ae9b2555c030058818f21a595c21827f2"
+    },
+    "docs/PROGRESS.md": {
+      "bytes": 71289,
+      "sha256": "b3d26db8340cf31a8d8e8f875d99e3244f5ad57f2f5bb6292eb350abb4c1076c"
+    },
+    "docs/SECURITY.md": {
+      "bytes": 12792,
+      "sha256": "fb76a112cc47829db0ca597951e246399125bf3a8cb19c51e984e606af06eeeb"
+    },
+    "docs/TEST-RESULTS.md": {
+      "bytes": 19507,
+      "sha256": "b3680f740466ff8a51eb44a751284d4acf9609a80f67c403ed7a3eb8380404f2"
+    },
+    "docs/archive/TEST-RESULTS-0.0.9.md": {
+      "bytes": 18578,
+      "sha256": "9b5756c11aedf5cd8ac960a3cba91fd40b64134ae3ca183d01c69fc19d5df362"
+    },
+    "docs/research/PARSER-BUILD-PROVENANCE-2026-12-13.md": {
+      "bytes": 31510,
+      "sha256": "b81c47f19959e88bd90de73325173ecfcbc5f345e243d919dc2e18863ea59fdb"
+    },
+    "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md": {
+      "bytes": 21723,
+      "sha256": "27a19a5fac1b2fc49990babcd6e3e4d93ab37e6929eb851f3e0431f7a69b90a1"
+    },
+    "docs/validation/ASSESSMENT-BOUNDS-2026-12-13.md": {
+      "bytes": 9204,
+      "sha256": "a859109e6a9bece572ecdc53bd0beab0c8c6b61348eaf2842142ca0436351ced"
+    },
+    "docs/validation/EXECUTION-PROVENANCE-ADVERSARIAL-2026-12-13.md": {
+      "bytes": 8602,
+      "sha256": "35d5060f042ac345a8a0e0fd51f50609912ffbd93ede3176d3264207fcce5cad"
+    },
+    "docs/validation/EXECUTION-PROVENANCE-SCENARIOS-2026-12-13.md": {
+      "bytes": 3622,
+      "sha256": "5ebfc6739ae8e612c89b08802971fad73c36749c6cf62ef4531906eb5488bbc9"
+    },
+    "docs/validation/HISTORICAL-COMPATIBILITY-0.0.10-2026-12-13.md": {
+      "bytes": 5939,
+      "sha256": "1d732e327a264f17311a83cb0475b93a2c76b777f17aa695857f7466152d2a22"
+    },
+    "docs/validation/PACKAGE-EXECUTION-PROVENANCE-0.0.10-2026-12-13.md": {
+      "bytes": 7090,
+      "sha256": "ae464d28f51be366c0ad263af1227541600d11dac5d29e25b7c02c114dc2bb70"
+    },
+    "fixtures/execution-provenance/README.md": {
+      "bytes": 3988,
+      "sha256": "702f6253e6c4e119bcd3c02f18eee60a3cbb90221aac6e14af74d2f820816d09"
+    }
+  },
+  "limitations": [
+    "Local link target and recorded document bytes only; no external link availability or new runtime execution implied.",
+    "Later checkpoint-receipt/status notes are verified separately with the final complete remote tree."
+  ],
+  "links": [
+    {
+      "document": "README.md",
+      "target": "docs/EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/MIGRATION-PREFIX.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TEST-RESULTS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/PROGRESS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LIBRENMS-RECORDINGS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "fixtures/librenms/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LEDGER-CAPTURE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TIMESTAMP-COMPATIBILITY.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/PROGRESS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/NEXT-STEPS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/research/PLATFORMS-2026-12-11.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/research/NETWORK-2026-12-11.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/OFFLINE-LAB.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/COLLECTION-LAB.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/SOURCE-LIFECYCLE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/MIGRATION-PREFIX.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TIMESTAMP-COMPATIBILITY.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/CAPTURE-FIXTURES.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LEDGER-CAPTURE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/lab/WAZUH-LAB.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/lab/ACCEPTANCE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "AGENTS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "fixtures/execution-provenance/README.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LIBRENMS-RECORDINGS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/LEDGER-CAPTURE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/examples/ledger-capture-bundle/manifest.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/validation/bridge-demo-0.0.7-2026-12-12.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/CAPTURE-FIXTURES.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/validation/capture-demo-0.0.6-2026-12-12.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/examples/lifecycle-report.html"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/examples/upgraded-collection-report.html"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/validation/lifecycle-demo-0.0.5-2026-12-12.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/SOURCE-LIFECYCLE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/COLLECTION-LAB.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/examples/collection-report.html"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/validation/provenance-2026-12-12.json"
+    },
+    {
+      "document": "README.md",
+      "target": "deployment/candidates.json"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ARCHITECTURE.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ROADMAP.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/BENCHMARKS.md"
+    },
+    {
+      "document": "README.md",
+      "target": "docs/SECURITY.md"
+    },
+    {
+      "document": "docs/EXECUTION-PROVENANCE.md",
+      "target": "TEST-RESULTS.md"
+    },
+    {
+      "document": "docs/EXECUTION-PROVENANCE.md",
+      "target": "research/PARSER-BUILD-PROVENANCE-2026-12-13.md"
+    },
+    {
+      "document": "docs/EXECUTION-PROVENANCE.md",
+      "target": "validation/ASSESSMENT-BOUNDS-2026-12-13.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "TEST-RESULTS.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "LIBRENMS-RECORDINGS.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "TIMESTAMP-COMPATIBILITY.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "SOURCE-LIFECYCLE.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "MIGRATION-PREFIX.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "LEDGER-CAPTURE.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "research/WAZUH-COLLECTION-CONTRACT-2026-12-12.md"
+    },
+    {
+      "document": "docs/NEXT-STEPS.md",
+      "target": "lab/WAZUH-LAB.md"
+    },
+    {
+      "document": "docs/PROGRESS.md",
+      "target": "validation/remote-checkpoint-0.0.6-2026-12-12.json"
+    },
+    {
+      "document": "docs/PROGRESS.md",
+      "target": "validation/remote-checkpoint-0.0.7-2026-12-12.json"
+    },
+    {
+      "document": "docs/PROGRESS.md",
+      "target": "validation/remote-checkpoint-0.0.8-2026-12-13.json"
+    },
+    {
+      "document": "docs/PROGRESS.md",
+      "target": "validation/remote-checkpoint-0.0.9-2026-12-13.json"
+    },
+    {
+      "document": "docs/PROGRESS.md",
+      "target": "research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md"
+    },
+    {
+      "document": "docs/SECURITY.md",
+      "target": "COLLECTION-LAB.md"
+    },
+    {
+      "document": "docs/SECURITY.md",
+      "target": "OFFLINE-LAB.md"
+    },
+    {
+      "document": "docs/SECURITY.md",
+      "target": "CAPTURE-FIXTURES.md"
+    },
+    {
+      "document": "docs/SECURITY.md",
+      "target": "SOURCE-LIFECYCLE.md"
+    },
+    {
+      "document": "docs/SECURITY.md",
+      "target": "LEDGER-CAPTURE.md"
+    },
+    {
+      "document": "docs/SECURITY.md",
+      "target": "MIGRATION-PREFIX.md"
+    },
+    {
+      "document": "docs/SECURITY.md",
+      "target": "LIBRENMS-RECORDINGS.md"
+    },
+    {
+      "document": "docs/SECURITY.md",
+      "target": "EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/execution-provenance-baseline-0.0.9-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/test-summary-execution-provenance-0.0.10-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/unittest-execution-provenance-0.0.10-2026-12-13.txt"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/project-execution-provenance-0.0.10-2026-12-13.txt"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/EXECUTION-PROVENANCE-SCENARIOS-2026-12-13.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/EXECUTION-PROVENANCE-SCENARIOS-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/EXECUTION-PROVENANCE-ADVERSARIAL-2026-12-13.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/execution-provenance-adversarial-first-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/execution-provenance-malformed-first-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/execution-provenance-adversarial-corrected-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/ASSESSMENT-BOUNDS-2026-12-13.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/ASSESSMENT-BOUNDS-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/PACKAGE-EXECUTION-PROVENANCE-0.0.10-2026-12-13.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/package-execution-provenance-0.0.10-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/HISTORICAL-COMPATIBILITY-0.0.10-2026-12-13.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/historical-compatibility-0.0.10-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/final-source-audit-0.0.10-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/final-source-audit-driver-0.0.10-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "archive/TEST-RESULTS-0.0.9.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "research/PARSER-BUILD-PROVENANCE-2026-12-13.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "../fixtures/execution-provenance/README.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/final-source-audit-first-0.0.10-2026-12-13.json"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md"
+    },
+    {
+      "document": "docs/TEST-RESULTS.md",
+      "target": "validation/same-process-observation-design-check-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/librenms-baseline-0.0.8-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/test-summary-librenms-0.0.9-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/unit-tests-librenms-0.0.9-2026-12-13.txt"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/project-checks-librenms-0.0.9-2026-12-13.txt"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/LIBRENMS-SCENARIOS-2026-12-13.md"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/librenms-scenarios-first-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/LIBRENMS-ADVERSARIAL-2026-12-13.md"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/librenms-adversarial-first-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/librenms-adversarial-final-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/PACKAGE-LIBRENMS-0.0.9-2026-12-13.md"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/package-librenms-0.0.9-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/HISTORICAL-COMPATIBILITY-0.0.9-2026-12-13.md"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/historical-compatibility-0.0.9-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/final-source-audit-0.0.9-2026-12-13.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "TEST-RESULTS-0.0.8.md"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../../fixtures/librenms/PLAN-DRAFT.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../LIBRENMS-RECORDINGS.md"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../../fixtures/librenms/complete/manifest.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../../fixtures/librenms/history/manifest.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../../fixtures/librenms/attempts/manifest.json"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../research/PARSER-BUILD-PROVENANCE-2026-12-13.md"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../NEXT-STEPS.md"
+    },
+    {
+      "document": "docs/archive/TEST-RESULTS-0.0.9.md",
+      "target": "../validation/remote-checkpoint-0.0.9-2026-12-13.json"
+    },
+    {
+      "document": "docs/research/PARSER-BUILD-PROVENANCE-2026-12-13.md",
+      "target": "../EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "docs/research/PARSER-BUILD-PROVENANCE-2026-12-13.md",
+      "target": "../TEST-RESULTS.md"
+    },
+    {
+      "document": "docs/research/PARSER-BUILD-PROVENANCE-2026-12-13.md",
+      "target": "SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md"
+    },
+    {
+      "document": "docs/research/PARSER-BUILD-PROVENANCE-2026-12-13.md",
+      "target": "../TIMESTAMP-COMPATIBILITY.md"
+    },
+    {
+      "document": "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md",
+      "target": "../EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md",
+      "target": "../../sentinel/execution_provenance.py"
+    },
+    {
+      "document": "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md",
+      "target": "../../sentinel/execution_provenance_cli.py"
+    },
+    {
+      "document": "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md",
+      "target": "../../sentinel/librenms.py"
+    },
+    {
+      "document": "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md",
+      "target": "../../sentinel/librenms_cli.py"
+    },
+    {
+      "document": "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md",
+      "target": "../../sentinel/capture_cli.py"
+    },
+    {
+      "document": "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md",
+      "target": "../../sentinel/report.py"
+    },
+    {
+      "document": "docs/validation/ASSESSMENT-BOUNDS-2026-12-13.md",
+      "target": "ASSESSMENT-BOUNDS-2026-12-13.json"
+    },
+    {
+      "document": "docs/validation/EXECUTION-PROVENANCE-ADVERSARIAL-2026-12-13.md",
+      "target": "../EXECUTION-PROVENANCE.md"
+    },
+    {
+      "document": "docs/validation/EXECUTION-PROVENANCE-ADVERSARIAL-2026-12-13.md",
+      "target": "execution-provenance-adversarial-first-2026-12-13.json"
+    },
+    {
+      "document": "docs/validation/EXECUTION-PROVENANCE-ADVERSARIAL-2026-12-13.md",
+      "target": "execution-provenance-malformed-first-2026-12-13.json"
+    },
+    {
+      "document": "docs/validation/EXECUTION-PROVENANCE-ADVERSARIAL-2026-12-13.md",
+      "target": "execution-provenance-adversarial-corrected-2026-12-13.json"
+    },
+    {
+      "document": "docs/validation/EXECUTION-PROVENANCE-ADVERSARIAL-2026-12-13.md",
+      "target": "../TEST-RESULTS.md"
+    },
+    {
+      "document": "docs/validation/EXECUTION-PROVENANCE-SCENARIOS-2026-12-13.md",
+      "target": "EXECUTION-PROVENANCE-SCENARIOS-2026-12-13.json"
+    },
+    {
+      "document": "docs/validation/EXECUTION-PROVENANCE-SCENARIOS-2026-12-13.md",
+      "target": "../../fixtures/execution-provenance/README.md"
+    },
+    {
+      "document": "docs/validation/EXECUTION-PROVENANCE-SCENARIOS-2026-12-13.md",
+      "target": "ASSESSMENT-BOUNDS-2026-12-13.md"
+    },
+    {
+      "document": "docs/validation/HISTORICAL-COMPATIBILITY-0.0.10-2026-12-13.md",
+      "target": "historical-compatibility-0.0.10-2026-12-13.json"
+    },
+    {
+      "document": "docs/validation/PACKAGE-EXECUTION-PROVENANCE-0.0.10-2026-12-13.md",
+      "target": "package-execution-provenance-0.0.10-2026-12-13.json"
+    },
+    {
+      "document": "docs/validation/PACKAGE-EXECUTION-PROVENANCE-0.0.10-2026-12-13.md",
+      "target": "HISTORICAL-COMPATIBILITY-0.0.10-2026-12-13.md"
+    },
+    {
+      "document": "fixtures/execution-provenance/README.md",
+      "target": "../librenms/complete"
+    },
+    {
+      "document": "fixtures/execution-provenance/README.md",
+      "target": "../librenms/history"
+    },
+    {
+      "document": "fixtures/execution-provenance/README.md",
+      "target": "../librenms/attempts"
+    },
+    {
+      "document": "fixtures/execution-provenance/README.md",
+      "target": "CASES.json"
+    }
+  ],
+  "local_link_count": 145,
+  "next_design_cases": 12,
+  "next_design_execution_status": "unexecuted",
+  "observed_at_utc": "2026-12-13T10:04:35.956008+00:00",
+  "passed": true,
+  "schema": "sentinel.development.document-audit",
+  "schema_version": 1,
+  "session_date": "2026-12-13"
+}

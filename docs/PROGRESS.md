@@ -330,3 +330,54 @@ recording, durable ingestion attribution, ledger/bridge integration, transaction
 publication and runtime attestation outside current implementation. Fifteen
 static source/link/plan checks pass. No operational recorder claim is inferred
 from that documentation review.
+
+
+## 2026-12-13 — final 0.0.10 validation and continuity
+
+The completed package notes retain all 90 gates/104 commands (70 exit 0,
+34 expected exit 2), the 119,663-byte wheel's SHA-256
+`2d97b9dd76525debe063d1137337a9bbaf60805ad40995037253f2378b04426f`,
+25 installed modules/four metadata files, all 27 build inputs, 11 capture fixtures
+and 13 LibreNMS files. The unchanged historical harness retains four reference
+and 28 current checks, 15 staged/11 loaded source fingerprints and exact original
+stores/backup/copy-migration evidence. No source-distribution, reproducible-build,
+Python 3.11, Windows or clean-OS claim is inferred from that installed Linux run.
+
+The focused research checkpoint was saved privately as
+`dfe034e3c2ae7e2aac6ebf4bc38b0543c72bb270`, tree
+`cde967e15cdb76ebe4ed14cf4a94f1e34ac9f7c0`; all 291 remote blobs matched the staged
+snapshot on readback. The current test report now documents full P01-P10 coverage,
+separate raw/canonical bounds, all first failures and corrections, exact package
+and historical results, and the unimplemented O01-O12 recorder plan. The earlier
+0.0.9 test report is archived without rewriting its results.
+
+A first final-source audit used the unrelated older benchmark_provenance.py path
+for the assessment-bounds script hash and correctly stopped. This was an audit
+helper mapping error: the actual check_assessment_bounds.py has 15,569 bytes
+and exactly matches the executed record's 91fc012b... digest. The wrong-path
+observation, explicit correction and uninstrumented first timing are retained.
+No runtime, source expectation or original execution record was changed.
+
+The corrected final source/evidence audit passes **246 assertions** and binds
+**100 distinct current files** to **14 evidence records**, with exit 0/empty
+stderr in 0.092657002 seconds. It confirms the frozen integrated/package/historical/
+corrected-adversarial/scenario/bounds/design fingerprints, exact saved test output,
+21 unchanged original behavioral modules and original LibreNMS fixtures/draft.
+The guide opening alone changed from candidate wording to implemented status;
+reversing that exact edit reproduces its focused-test document hash. The original
+research proposal changed only by its historical supersession banner. No current
+runtime/source drift remains.
+
+Independent final read-only review found no further material contract/claim
+blocker. Default structural artifact binding, current full reassessment, declared
+producer files, unknown executed/historical builds and false authenticity claims
+remain distinct. Exact limit probes are separated from lowered canonical tests
+and large measured samples; neither global maximum nor process-RSS guarantees
+are asserted. No further optional runtime testing is justified by documentation
+status updates.
+
+The final NEXT-STEPS replaces the older in-progress prompt with the exact 0.0.10
+continuation for bounded explicit source-file observation/failure recording.
+No owner action is needed for that offline increment. Final documentation links,
+prompt equality, private remote tree/actual bytes and clean working state are
+checked before handoff; their checkpoint receipt follows separately.

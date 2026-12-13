@@ -59,3 +59,24 @@ The [schema-1 recording path](LIBRENMS-RECORDINGS.md) only admits an explicit sy
 The manifest excludes arbitrary headers and credential query keys, rejects URL-shaped request/body paths and confines body references to flat safe filenames. Allowed query values are bounded strings, not a guarantee that arbitrary contents contain no secrets. Manifest/root/body symlinks and nonregular leaves are refused; caller-selected parent directories must remain trusted and stable. Raw fingerprints, body/item/depth/count/aggregate limits and forbidden secret-shaped fields are checked across unsuccessful bodies too. No accepted subset is emitted from a rejected response. Known secret-shaped fields cause fixed safe refusal without echoing their values; arbitrary free text cannot be proven secret-free by this check. Inputs are never automatically redacted or relabelled.
 
 Retained receipts distinguish transport completion from validation and source freshness. Zero observations or an empty visible query never constitute recovery/deletion. Source-time precision beyond the separate profile is rejected without truncation. Unknown coverage and unresolved cross-endpoint references remain explicit. Optional output uses the existing exclusive-file writer; a write I/O failure may leave an incomplete new file. This is not completion-marker publication, source authentication, atomic persistence or crash durability. An arbitrary saved assessment JSON is not verified merely by parsing it; callers must assess the manifest and exact referenced bodies.
+
+
+## Optional execution-provenance boundary (0.0.10)
+
+The separate local descriptor binds exact supplied LibreNMS artifacts. Default
+binding checks supported structure and context, not observation meaning; current
+reassessment is explicit. Declared module files stay declared even after their
+bytes match. The inspector never imports descriptor-named code, infers historical
+builds, opens a ledger or modifies an existing identity/receipt/bridge inventory.
+Current executed build, historical ingestion and missing coverage stay unknown;
+source authentication, synthetic-origin verification and runtime attestation are
+not established. Coherent replacement of evidence and hashes can pass consistency.
+
+Strict versioned inventories, fixed paths/types, duplicate-key refusal and
+independent raw/canonical bounds reject overflow without truncation. Existing
+files cannot be overwritten. Explicit input roots/leaves cannot be symlinks;
+trusted stable outer parents remain an assumption. Safe fixed errors omit
+payload/path details. Strict metadata keys are not a detector for secrets hidden
+inside otherwise permitted labels. Optional output may remain incomplete after
+an I/O failure; no joint publication or crash-durability claim is made. See the
+[complete contract](EXECUTION-PROVENANCE.md).
