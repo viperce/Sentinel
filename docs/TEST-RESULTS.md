@@ -41,6 +41,14 @@ tree `cde967e15cdb76ebe4ed14cf4a94f1e34ac9f7c0`, was read back with **291 blobs*
 matching. Later checkpoints retain final handoff and remote verification notes.
 Use the latest main head as authority.
 
+The completed validation/handoff checkpoint
+`da909b083487df1e1d9a0a114c60ffed7a8adebd` passed the complete private remote
+readback: all **297 files** matched index and actual working bytes/modes, local
+refs and a clean tree agreed, all 100 frozen files matched, and NEXT-STEPS plus
+its prompt matched exactly. The [receipt](validation/remote-checkpoint-0.0.10-2026-12-13.json)
+is added in the following documentation-only checkpoint; that following head
+is independently rechecked before final handoff.
+
 ## Reproduce and inspect
 
 Run from the repository root with Python 3.11+; only the available 3.12.16 runtime

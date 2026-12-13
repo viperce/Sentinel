@@ -23,6 +23,14 @@ next-task research checkpoint `dfe034e3c2ae7e2aac6ebf4bc38b0543c72bb270`, tree
 matching. Later checkpoints save final handoff/source/remote verification notes.
 Use the latest head, not an earlier remembered checkpoint.
 
+The completed validation/handoff checkpoint
+`da909b083487df1e1d9a0a114c60ffed7a8adebd` was also read back: all **297 files**
+matched actual local bytes/modes, private visibility and a clean tree were
+confirmed, all 100 frozen source files matched, and the exact prompt agreed.
+A subsequent documentation-only commit adds the [receipt](validation/remote-checkpoint-0.0.10-2026-12-13.json),
+which verifies that referenced checkpoint rather than itself. The following
+head is independently verified before handoff.
+
 The [optional execution-provenance format](EXECUTION-PROVENANCE.md) is implemented
 for one synthetic LibreNMS assessment. An absent or explicit unknown descriptor
 retains an unknown build. A declared complete supported module inventory remains

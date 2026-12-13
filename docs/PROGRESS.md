@@ -381,3 +381,22 @@ continuation for bounded explicit source-file observation/failure recording.
 No owner action is needed for that offline increment. Final documentation links,
 prompt equality, private remote tree/actual bytes and clean working state are
 checked before handoff; their checkpoint receipt follows separately.
+
+
+The completed validation/handoff checkpoint was saved privately as
+`da909b083487df1e1d9a0a114c60ffed7a8adebd`, tree
+`370bb59155d9ab5e054940b145d034c8da8e2fbd`. Remote branch, commit, complete
+non-truncated tree, private visibility and exact NEXT-STEPS contents were read
+back. All **297 files** matched both the index and actual working bytes/modes;
+local main/origin-main matched, and full tracked/untracked porcelain status was
+empty. All **100 frozen validation-source files** still matched. The exact next
+prompt matched its saved copy. The preceding documentation check passed 145
+local links across 15 changed Markdown files and confirmed twelve unexecuted
+next-design cases. Later receipt/status paragraphs are checked separately.
+
+The [distilled per-file receipt](validation/remote-checkpoint-0.0.10-2026-12-13.json)
+is added in a subsequent documentation-only checkpoint and explicitly verifies
+the preceding commit, avoiding a recursive self-verification claim. That
+following head is independently rechecked before final handoff. No project work
+remained unsaved at the verified checkpoint, and no production connection,
+public release, hosted CI or cost was introduced.
