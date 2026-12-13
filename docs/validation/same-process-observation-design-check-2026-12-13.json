@@ -1,0 +1,129 @@
+{
+  "checks": [
+    {
+      "actual_bytes": 29295,
+      "actual_sha256": "e6e778db41d32030bdb53c5c57bff780900dc7bc140b4fc3e2fb291213ba2d32",
+      "check": "review_source_reference",
+      "expected_bytes": 29295,
+      "expected_sha256": "e6e778db41d32030bdb53c5c57bff780900dc7bc140b4fc3e2fb291213ba2d32",
+      "passed": true,
+      "path": "sentinel/execution_provenance.py"
+    },
+    {
+      "actual_bytes": 4433,
+      "actual_sha256": "16150e91424e791078392c23ccb7f8e258f985e54d108a8444f408dcd0315fd3",
+      "check": "review_source_reference",
+      "expected_bytes": 4433,
+      "expected_sha256": "16150e91424e791078392c23ccb7f8e258f985e54d108a8444f408dcd0315fd3",
+      "passed": true,
+      "path": "sentinel/execution_provenance_cli.py"
+    },
+    {
+      "actual_bytes": 26582,
+      "actual_sha256": "60d4bab379eadb94eee90018fa849a9dc3af5c7eb9d4f33ed588e4675f2327d6",
+      "check": "review_source_reference",
+      "expected_bytes": 26582,
+      "expected_sha256": "60d4bab379eadb94eee90018fa849a9dc3af5c7eb9d4f33ed588e4675f2327d6",
+      "passed": true,
+      "path": "sentinel/librenms.py"
+    },
+    {
+      "actual_bytes": 2549,
+      "actual_sha256": "468dc0383beeddc71afedd07e16f6b67bee622510b01da7af9c85a70024435af",
+      "check": "review_source_reference",
+      "expected_bytes": 2549,
+      "expected_sha256": "468dc0383beeddc71afedd07e16f6b67bee622510b01da7af9c85a70024435af",
+      "passed": true,
+      "path": "sentinel/librenms_cli.py"
+    },
+    {
+      "actual_bytes": 4853,
+      "actual_sha256": "4a445dc98b04822b467c6e3bde61e6841e436ba2821dc997321fef52a5348eca",
+      "check": "review_source_reference",
+      "expected_bytes": 4853,
+      "expected_sha256": "4a445dc98b04822b467c6e3bde61e6841e436ba2821dc997321fef52a5348eca",
+      "passed": true,
+      "path": "sentinel/capture_cli.py"
+    },
+    {
+      "actual_bytes": 7607,
+      "actual_sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a",
+      "check": "review_source_reference",
+      "expected_bytes": 7607,
+      "expected_sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a",
+      "passed": true,
+      "path": "sentinel/report.py"
+    },
+    {
+      "check": "local_link_exists",
+      "passed": true,
+      "target": "../EXECUTION-PROVENANCE.md"
+    },
+    {
+      "check": "local_link_exists",
+      "passed": true,
+      "target": "../../sentinel/execution_provenance.py"
+    },
+    {
+      "check": "local_link_exists",
+      "passed": true,
+      "target": "../../sentinel/execution_provenance_cli.py"
+    },
+    {
+      "check": "local_link_exists",
+      "passed": true,
+      "target": "../../sentinel/librenms.py"
+    },
+    {
+      "check": "local_link_exists",
+      "passed": true,
+      "target": "../../sentinel/librenms_cli.py"
+    },
+    {
+      "check": "local_link_exists",
+      "passed": true,
+      "target": "../../sentinel/capture_cli.py"
+    },
+    {
+      "check": "local_link_exists",
+      "passed": true,
+      "target": "../../sentinel/report.py"
+    },
+    {
+      "check": "planned_case_inventory",
+      "observed": [
+        "O01",
+        "O02",
+        "O03",
+        "O04",
+        "O05",
+        "O06",
+        "O07",
+        "O08",
+        "O09",
+        "O10",
+        "O11",
+        "O12"
+      ],
+      "passed": true
+    },
+    {
+      "check": "explicit_unimplemented_status",
+      "passed": true
+    }
+  ],
+  "date": "2026-12-13",
+  "document": {
+    "bytes": 21723,
+    "path": "docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md",
+    "sha256": "27a19a5fac1b2fc49990babcd6e3e4d93ab37e6929eb851f3e0431f7a69b90a1"
+  },
+  "executed_at_utc": "2026-12-13T09:56:46.969319+00:00",
+  "limitations": [
+    "Static source-reference/link/plan checks only. No observer runtime, source-file recording, O01-O12 fixture execution or attestation was implemented.",
+    "Primary Python documentation was read through the web tool; URLs are versioned mutable documentation rather than immutable upstream commit pins."
+  ],
+  "passed": true,
+  "schema": "sentinel.design-static-check",
+  "schema_version": 1
+}

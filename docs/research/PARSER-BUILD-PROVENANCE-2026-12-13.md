@@ -1,5 +1,11 @@
 # Parser-build provenance — compatibility design, 13 December 2026
 
+**Historical design status:** The separate descriptor/local validator proposed
+here is implemented in 0.0.10; see [the frozen format](../EXECUTION-PROVENANCE.md),
+[executed validation](../TEST-RESULTS.md) and [next observation design](SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md).
+The original proposal and its then-unexecuted P01–P10 table below are retained
+as written. They are not the current execution record.
+
 ## Status and decision
 
 **Design only.** No provenance schema, validator, recorder, migration, runtime

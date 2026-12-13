@@ -301,3 +301,32 @@ inputs; no download, live service or publication is involved. The frozen full re
 wall 34.889905034 seconds. Project checks pass (0.057024617 seconds); all **89**
 captured inputs remained unchanged. Final handoff/source audit and the next
 bounded offline design remain in progress at this checkpoint.
+
+
+## 2026-12-13 — verified 0.0.10 implementation and next offline design
+
+The implementation checkpoint was saved privately as
+`7ab331cea765c92c2e6d4782fc4e1af1dede2773`, tree
+`1ff183c1f73409a6bb8043c0b2b617cd4e7df752`, with a non-forced expected-head
+update. Remote ref, commit and complete tree were read back; all **289 remote
+file blobs** matched the local staged snapshot. Local main and origin-main
+were aligned to the exact verified commit while pending research/validation
+notes were preserved. This is an incremental implementation checkpoint, not
+a claim that its in-progress handoff had already been finalized.
+
+Advanced the next documented offline task through a separate design-only
+[source-file observation/failure-execution proposal](research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md).
+It distinguishes declared producer metadata, before/after on-disk source
+observations, already-loaded module relationships and completed/failed/not-started
+invocations. It proposes an explicit wrapper around one existing LibreNMS call,
+with no descriptor-directed imports/getters/loader execution, no inferred old
+builds and no retry to hide changed evidence. All-failed request history can
+still be a completed assessment. A separate new artifact would leave the
+0.0.10 descriptor, old identities and historical schemas untouched.
+
+That design retains six exact local source fingerprints and reviewed official
+Python documentation, labels all **O01–O12 cases unexecuted**, and leaves actual
+recording, durable ingestion attribution, ledger/bridge integration, transactional
+publication and runtime attestation outside current implementation. Fifteen
+static source/link/plan checks pass. No operational recorder claim is inferred
+from that documentation review.
