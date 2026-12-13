@@ -1,6 +1,8 @@
 # Sentinel — an evidence-first monitoring integration lab
 
-**Version 0.0.9 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
+**Version 0.0.10 · private development · offline prototype.** A general-purpose, locally controlled security and infrastructure monitoring project. Priory is the first intended pilot. The core has no school-specific network settings and does not require an AI provider.
+
+Version 0.0.10 adds an **optional local execution-provenance inspector** for one synthetic LibreNMS assessment. It binds exact manifest, response and assessment bytes; optionally reproduces the complete assessment with the current parser; and keeps declared producer files separate from unknown historical ingestion and current executed builds. It preserves every earlier assessment, identity and ledger format. See [the strict descriptor and assurance contract](docs/EXECUTION-PROVENANCE.md).
 
 The retained 0.0.8 work strengthens verification of migrated ledgers: each selected-scope inspection reconstructs the retained original schema-1 state and compares it with the archive inside the same transaction. Original sources with no attempts, failures/rejections/retries and valid later changes remain intact; inconsistent historical relationships are refused without rewriting evidence. Its saved 0.0.8 suite passed **570 tests**; current validation is recorded in the test report. See [the migration-prefix contract](docs/MIGRATION-PREFIX.md), [test report](docs/TEST-RESULTS.md) and [progress](docs/PROGRESS.md).
 
@@ -47,9 +49,36 @@ The current deliverable is a working **offline integration laboratory**, with bo
 | Capture fixtures | Explicit native/archive/alert/Sentinel sample comparison; missing phases and real coverage stay unknown |
 | Ledger bridge | Verified schema-2 synthetic Wazuh ledger to Sentinel measurements; exact snapshot pins, first-commit context and complete retained source-attempt history |
 | Capture bundles | Bounded no-overwrite publication with a completion marker; subsequent read-only byte and provenance consistency checks |
+| Execution provenance | Optional strict assessment descriptor, exact bounded module declarations and explicit current reassessment; no execution attestation or inferred old builds |
 | Validation | Standard-library tests, independent adversarial review and synthetic benchmark tooling |
 
 Wazuh, LibreNMS, Suricata and other engines have **not** been installed or tested against live telemetry in this environment. Input fixtures are synthetic. This prototype is not yet OCSF-compatible and does not execute Sigma rules. Its example rules do not establish compromise or production detection accuracy.
+
+## Inspect optional assessment provenance
+
+Requires Python 3.11+ and standard-library runtime dependencies. The committed
+assessment is entirely synthetic and retains its original recording files:
+
+```bash
+python3 -m sentinel provenance inspect --assessment fixtures/execution-provenance/complete.assessment.json --manifest fixtures/librenms/complete/manifest.json --artifacts fixtures/librenms/complete
+python3 -m sentinel provenance inspect --assessment fixtures/execution-provenance/complete.assessment.json --manifest fixtures/librenms/complete/manifest.json --artifacts fixtures/librenms/complete --descriptor fixtures/execution-provenance/complete.unknown.json --reassess
+```
+
+The first command measures artifact references with an unknown build. The second
+checks a supplied descriptor and reproduces the entire assessment, including
+failure/retry/replay and configuration/lifecycle context. Both retain unknown
+coverage and historical ingestion builds. A declared module inventory remains a
+declaration even when optional supplied file bytes match. No module named by a
+descriptor is imported or executed, and no ledger or incident is changed.
+
+Inspect the separate `validation.artifact_binding`, `assessment_semantics` and
+`module_inventory` fields. A default binding result does not verify observation
+meaning; `--reassess` is required to check complete current reproducibility.
+Neither authenticates the original producer or source. Optional `--output NEW_FILE`
+refuses an existing file; all evidence inputs are read-only. The independent
+assessment raw/canonical cap is 128 MiB, measured against large synthetic context
+expansion; overflow is refused without truncation. See [format and bounds](docs/EXECUTION-PROVENANCE.md)
+and [synthetic cases](fixtures/execution-provenance/README.md).
 
 ## Assess the synthetic LibreNMS recordings
 

@@ -1,0 +1,74 @@
+{
+  "assurance": {
+    "execution_attested": false,
+    "historical_ingestion_attributed": false,
+    "ledger_reverified": false,
+    "source_authenticated": false,
+    "synthetic_origin_verified": false
+  },
+  "build": {
+    "status": "unknown"
+  },
+  "contract": {
+    "assessment_schema": "sentinel.librenms.assessment",
+    "assessment_schema_version": 1,
+    "canonicalization": "sentinel-json-ascii-sorted-v1",
+    "device_timestamp_profile": "librenms-device-iso-v1",
+    "fault_timestamp_profile": "librenms-fault-naive-utc-v1",
+    "recording_schema": "sentinel.librenms.recording",
+    "recording_schema_version": 1,
+    "request_profile": "librenms-26.11.0-devices-faults-v1"
+  },
+  "execution": "synthetic",
+  "observation": {
+    "execution_id": "synthetic-assessment",
+    "kind": "retrospective_assertion",
+    "observer": "fixture-author",
+    "recorded_at": null,
+    "stage": "librenms_assessment"
+  },
+  "provenance": {
+    "contains_real_data": false,
+    "declaration": "entirely_synthetic",
+    "fixture_author": "sentinel-development"
+  },
+  "schema": "sentinel.execution-provenance",
+  "schema_version": 1,
+  "subject": {
+    "accounting": {
+      "accepted": 2,
+      "attempt_entries": 2,
+      "bodies": 2,
+      "body_bytes": 3400,
+      "failed": 0,
+      "observations": 7,
+      "rejected": 0,
+      "replays": 0,
+      "unique_attempts": 2
+    },
+    "assessment": {
+      "bytes": 28228,
+      "sha256": "a732a3f739a8a5d0167365bf0d075f38961ca31ace048de1b02c0d36edd578e1"
+    },
+    "bodies": [
+      {
+        "bytes": 591,
+        "path": "devices.json",
+        "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+      },
+      {
+        "bytes": 2809,
+        "path": "faults.json",
+        "sha256": "fc7267b662a70f2d7ac0240f289f653b80a7383a7cb1c699c48b9c51317efe02"
+      }
+    ],
+    "kind": "librenms_assessment",
+    "manifest": {
+      "bytes": 2478,
+      "sha256": "2fabacb3c40c7b16452f3aa64343282b4083a317a2d4aae3a4a1b073c846626e"
+    },
+    "recording_canonical_sha256": "2b837a79b96a91ec2cdbed4fc89f4988782dc7991cdbcd32ea134ecde4482137",
+    "scope": "example-lab",
+    "source_instance": "librenms-lab"
+  }
+}

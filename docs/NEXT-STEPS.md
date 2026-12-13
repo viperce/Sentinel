@@ -1,5 +1,18 @@
 # Next steps — read before continuing
 
+## In-progress 0.0.10 checkpoint — 13 December 2026
+
+The requested 0.0.9 baseline was verified (635 tests). The optional execution-
+provenance descriptor and read-only LibreNMS inspector are now implemented under
+[the frozen format](EXECUTION-PROVENANCE.md), with 16 positive and 41 corrected
+adversarial tests, a measured 128-MiB admission limit, 90 installed-package gates
+and historical preservation checks. The full regression passed 692 tests; final handoff notes are
+being assembled. Read the latest PROGRESS/test records before reusing the older
+0.0.9 handoff below; it is retained only until this session's final prompt is set.
+No production or owner action is needed. Pending work: save and verify private checkpoints, complete the next offline capture/failure
+execution design, and replace this in-progress notice with the final 0.0.10
+continuation notes.
+
 ## Current verified development state
 
 Version **0.0.9**, developed on **13 December 2026**. The current private GitHub head is the authority; inspect it before continuing and preserve user/local changes. Independent research, local implementation, synthetic tests and incremental private checkpoints are authorised. Production access, live collection, public release and costs require approval.

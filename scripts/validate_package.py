@@ -48,7 +48,7 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
     with output.open("x", encoding="utf-8") as destination:
         record = {"schema_version": 1, "validation_date": None if validation_date is None else validation_date.isoformat(), "status": "running",
                   "completed": False,
-                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp, capture, ledger-bridge, migration-prefix and LibreNMS recording validation",
+                  "scope": "offline wheel and isolated installed-package lifecycle, timestamp, capture, ledger-bridge, migration-prefix, LibreNMS recording and optional execution-provenance validation",
                   "evaluation_clock": CLOCK, "commands": [], "checks": {}, "failures": [],
                   "environment": {"python": sys.version, "platform": platform.platform()},
                   "limitations": ["Only the available host Python was exercised; Python 3.11 remains untested.",
@@ -63,7 +63,9 @@ def validate(output: Path, *, validation_date: date | None = None) -> dict:
                                   "Bundle marker publication was exercised on this host filesystem, not Windows, network storage or power-loss recovery.",
                                   "Installed schema-1 fixture construction uses the preserved internal writer; the separate pinned historical oracle establishes earlier-code compatibility.",
                                   "Migration-prefix consistency detects inconsistent retained history, not coherent malicious rewriting or authenticated custody.",
-                                  "LibreNMS inputs are explicitly synthetic local recordings; their declarations and hashes do not establish source authenticity, real coverage or upstream interoperability."]}
+                                  "LibreNMS inputs are explicitly synthetic local recordings; their declarations and hashes do not establish source authenticity, real coverage or upstream interoperability.",
+                                  "Execution-provenance descriptors are deliberately authored synthetic assertions; matching supplied module bytes does not prove executed code, the historical producer or upstream authenticity.",
+                                  "Reassessment checks the complete current LibreNMS result; automatic in-process build capture and historical ingestion attribution remain unimplemented."]}
         frozen = {}
         frozen_fixtures = {}
         frozen_recordings = {}
@@ -1161,6 +1163,266 @@ finally: conn.close()
                     "assessment_fingerprint": fingerprint(saved_recording_output),
                     "source_authenticity": "explicit_synthetic_assertion_not_verified_origin",
                     "live_collection_executed": False,
+                }
+
+                # These are deliberately authored assertions in a synthetic
+                # installed-package experiment. They are not an automatic
+                # producer-build recorder or a claim about historical ingestion.
+                provenance_root = work / "execution-provenance"
+                provenance_root.mkdir()
+                provenance_assurance = {
+                    "source_authenticated": False, "synthetic_origin_verified": False,
+                    "execution_attested": False, "historical_ingestion_attributed": False,
+                    "ledger_reverified": False,
+                }
+                provenance_contract = {
+                    "assessment_schema": "sentinel.librenms.assessment", "assessment_schema_version": 1,
+                    "recording_schema": "sentinel.librenms.recording", "recording_schema_version": 1,
+                    "request_profile": "librenms-26.11.0-devices-faults-v1",
+                    "device_timestamp_profile": "librenms-device-iso-v1",
+                    "fault_timestamp_profile": "librenms-fault-naive-utc-v1",
+                    "canonicalization": "sentinel-json-ascii-sorted-v1",
+                }
+
+                def canonical_fingerprint(value: object) -> dict:
+                    return fingerprint(json.dumps(value, ensure_ascii=True, allow_nan=False,
+                                                  sort_keys=True, separators=(",", ":")).encode("ascii"))
+
+                def write_provenance_json(name: str, value: object) -> Path:
+                    path = provenance_root / name
+                    path.write_text(json.dumps(value, ensure_ascii=True, allow_nan=False,
+                                               sort_keys=True, indent=2) + "\n", encoding="ascii")
+                    return path
+
+                def make_provenance(case: str, assessment_file: Path, assessment: dict) -> dict:
+                    directory = recording_root / case
+                    raw_manifest = (directory / "manifest.json").read_bytes()
+                    manifest = json.loads(raw_manifest)
+                    body_paths = sorted({a["body"]["path"] for a in manifest["attempts"] if a["body"] is not None})
+                    return {
+                        "schema": "sentinel.execution-provenance", "schema_version": 1,
+                        "execution": "synthetic", "provenance": {
+                            "fixture_author": "sentinel-package-check", "declaration": "entirely_synthetic",
+                            "contains_real_data": False,
+                        },
+                        "observation": {"execution_id": "package-" + case, "stage": "librenms_assessment",
+                                        "kind": "retrospective_assertion", "observer": "package-check",
+                                        "recorded_at": None},
+                        "contract": deepcopy(provenance_contract), "build": {"status": "unknown"},
+                        "subject": {
+                            "kind": "librenms_assessment", "assessment": fingerprint(assessment_file.read_bytes()),
+                            "manifest": fingerprint(raw_manifest),
+                            "bodies": [{"path": name, **fingerprint((directory / name).read_bytes())}
+                                       for name in body_paths],
+                            "scope": manifest["scope"], "source_instance": manifest["source_instance"],
+                            "recording_canonical_sha256": canonical_fingerprint(manifest)["sha256"],
+                            "accounting": deepcopy(assessment["counts"]),
+                        },
+                        "assurance": deepcopy(provenance_assurance),
+                    }
+
+                def provenance(label: str, *, case: str = "complete", assessment_file: Path = recording_output,
+                               descriptor_file: Path | None = None, reassess: bool = False,
+                               modules: Path | None = None, output_path: Path | None = None,
+                               expected: int = 0) -> dict:
+                    argv = [str(python), "-I", "-m", "sentinel", "provenance", "inspect",
+                            "--assessment", str(assessment_file), "--manifest", str(recording_root / case / "manifest.json"),
+                            "--artifacts", str(recording_root / case)]
+                    if descriptor_file is not None:
+                        argv.extend(["--descriptor", str(descriptor_file)])
+                    if reassess:
+                        argv.append("--reassess")
+                    if modules is not None:
+                        argv.extend(["--modules", str(modules)])
+                    if output_path is not None:
+                        argv.extend(["--output", str(output_path)])
+                    value = command(label, argv, work, expected=expected, runtime=True)
+                    return json.loads(value) if value else {}
+
+                descriptors, assessment_files, provenance_inputs = {}, {}, {}
+                for case, assessment in (("complete", complete), ("history", history), ("attempts", attempts)):
+                    assessment_file = recording_output if case == "complete" else write_provenance_json(
+                        case + "-assessment.json", assessment)
+                    assessment_files[case] = assessment_file
+                    descriptor = make_provenance(case, assessment_file, assessment)
+                    descriptor_file = write_provenance_json(case + "-descriptor.json", descriptor)
+                    descriptors[case] = (descriptor, descriptor_file)
+                    provenance_inputs.update({path: path.read_bytes() for path in (assessment_file, descriptor_file)})
+                absent = provenance("inspect installed assessment with absent optional build descriptor")
+                check("installed_provenance_absence_is_measured_with_explicit_unknown_builds",
+                      absent["schema"] == "sentinel.execution-provenance.validation" and absent["schema_version"] == 1
+                      and absent["descriptor_status"] == "absent" and absent["descriptor_file"] is None
+                      and absent["validation"] == {"artifact_binding": "measured", "assessment_semantics": "not_reassessed",
+                                                   "module_inventory": "not_declared"}
+                      and absent["producer_build"] == absent["historical_ingestion_build"] == {"status": "unknown"}
+                      and absent["current_verifier"] == {"operation": "artifact_inspection", "build": {"status": "unknown"},
+                                                         "automatic_build_capture": False}
+                      and absent["assurance"] == provenance_assurance and absent["coverage"] == complete["coverage"]
+                      and absent["incident_actions"] == [] and absent["subject"] == descriptors["complete"][0]["subject"]
+                      and absent["assessment_canonical"] == canonical_fingerprint(complete))
+
+                provenance_results = {}
+                for case in ("complete", "history", "attempts"):
+                    descriptor, descriptor_file = descriptors[case]
+                    outcome = provenance("reassess installed provenance subject " + case, case=case,
+                                         assessment_file=assessment_files[case], descriptor_file=descriptor_file, reassess=True)
+                    provenance_results[case] = outcome
+                    check("installed_provenance_reassesses_exact_" + case + "_subject_without_attribution",
+                          outcome["descriptor_status"] == "validated"
+                          and outcome["descriptor_file"] == fingerprint(descriptor_file.read_bytes())
+                          and outcome["subject"] == descriptor["subject"]
+                          and outcome["validation"] == {"artifact_binding": "matched",
+                              "assessment_semantics": "reproduced_by_current_verifier", "module_inventory": "not_declared"}
+                          and outcome["producer_build"] == outcome["historical_ingestion_build"] == {"status": "unknown"}
+                          and outcome["current_verifier"] == {"operation": "librenms_reassessment", "build": {"status": "unknown"},
+                                                               "automatic_build_capture": False}
+                          and outcome["assurance"] == provenance_assurance and outcome["incident_actions"] == []
+                          and outcome["coverage"] == complete["coverage"])
+
+                # Read-only module matching must not import even syntactically
+                # valid supplied code which would fail if executed.
+                module_directory = provenance_root / "declared-modules"
+                module_directory.mkdir()
+                declared_modules = {name: raw for name, raw in frozen.items() if name.startswith("sentinel/")}
+                declared_modules["sentinel/__init__.py"] += b'\nraise RuntimeError("SYNTHETIC_MODULE_MUST_NOT_EXECUTE")\n'
+                for name, raw in declared_modules.items():
+                    (module_directory / Path(name).name).write_bytes(raw)
+                inventory = {"schema": "sentinel.python-module-inventory", "schema_version": 1,
+                             "profile": "sentinel-python-modules-0.0.10-v1", "origin": "source-files",
+                             "modules": [{"path": name, **fingerprint(raw)} for name, raw in sorted(declared_modules.items())]}
+                declared = deepcopy(descriptors["complete"][0])
+                declared["build"] = {"status": "declared", "evidence_kind": "declared-module-files", "inventory": inventory,
+                    "inventory_sha256": canonical_fingerprint(inventory)["sha256"], "package_version": None,
+                    "git_commit": None, "git_dirty": None, "distribution": None,
+                    "environment": {"implementation": None, "python_version": None, "platform": None}}
+                declared_file = write_provenance_json("declared-descriptor.json", declared)
+                declared_only = provenance("inspect installed declared module inventory without supplying files",
+                                           descriptor_file=declared_file)
+                matched_output = provenance_root / "matched-validation.json"
+                matched = provenance("match installed explicitly supplied module bytes without executing them",
+                                     descriptor_file=declared_file, modules=module_directory, reassess=True,
+                                     output_path=matched_output)
+                check("installed_provenance_separates_declared_inventory_matching_and_current_reassessment",
+                      declared_only["producer_build"] == matched["producer_build"] == declared["build"]
+                      and declared_only["validation"] == {"artifact_binding": "matched", "assessment_semantics": "not_reassessed",
+                                                          "module_inventory": "declared_only"}
+                      and matched["validation"] == {"artifact_binding": "matched", "assessment_semantics": "reproduced_by_current_verifier",
+                                                    "module_inventory": "supplied_files_match"}
+                      and matched["subject"] == absent["subject"]
+                      and matched["assessment_canonical"] == absent["assessment_canonical"]
+                      and matched["current_verifier"]["build"] == matched["historical_ingestion_build"] == {"status": "unknown"}
+                      and matched["current_verifier"]["automatic_build_capture"] is False
+                      and matched["assurance"] == provenance_assurance)
+                matched_bytes = matched_output.read_bytes()
+                check("installed_provenance_written_result_matches_stdout", json.loads(matched_bytes) == matched)
+                provenance("refuse installed provenance output overwrite", descriptor_file=declared_file,
+                           modules=module_directory, reassess=True, output_path=matched_output, expected=2)
+                check("installed_provenance_preserves_existing_output", matched_output.read_bytes() == matched_bytes)
+                supplied_before = {p: p.read_bytes() for p in module_directory.iterdir()}
+                changed_module = module_directory / "__init__.py"
+                changed_module.write_bytes(changed_module.read_bytes() + b"\n")
+                provenance("refuse installed changed supplied module bytes", descriptor_file=declared_file,
+                           modules=module_directory, expected=2)
+                changed_module.write_bytes(supplied_before[changed_module])
+                check("installed_provenance_module_inventory_stays_explicit_and_read_only",
+                      all(p.read_bytes() == raw for p, raw in supplied_before.items())
+                      and declared_file.read_bytes() == (json.dumps(declared, ensure_ascii=True, allow_nan=False,
+                                                                  sort_keys=True, indent=2) + "\n").encode("ascii"))
+
+                # Formatting affects raw binding but not a complete canonical
+                # reassessment. Boolean/integer/float aliases must still differ.
+                reformatted_file = provenance_root / "reformatted-assessment.json"
+                reformatted_file.write_bytes(json.dumps(complete, ensure_ascii=True, allow_nan=False,
+                                                        sort_keys=False, separators=(",", ":")).encode("ascii"))
+                reformatted_descriptor = make_provenance("complete", reformatted_file, complete)
+                reformatted_descriptor_file = write_provenance_json("reformatted-descriptor.json", reformatted_descriptor)
+                reformatted = provenance("reassess installed canonical equivalent with distinct raw formatting",
+                                         assessment_file=reformatted_file, descriptor_file=reformatted_descriptor_file, reassess=True)
+                check("installed_provenance_keeps_raw_and_canonical_assessment_references_distinct",
+                      reformatted["subject"]["assessment"] != absent["subject"]["assessment"]
+                      and reformatted["assessment_canonical"] == absent["assessment_canonical"]
+                      and reformatted["validation"]["assessment_semantics"] == "reproduced_by_current_verifier")
+                provenance("refuse installed raw assessment mismatch despite canonical equivalence",
+                           assessment_file=reformatted_file, descriptor_file=descriptors["complete"][1], expected=2)
+
+                scalar_refusals = []
+                for label, value in (("Boolean", True), ("float", 1.0)):
+                    changed = deepcopy(complete)
+                    device = next(o for o in changed["observations"] if "hostname" in o["fields"])
+                    if type(device["fields"]["status"]) is not int or device["fields"]["status"] != 1:
+                        raise ValueError("synthetic scalar-alias fixture requires the existing integer-one status")
+                    device["fields"]["status"] = value
+                    changed_file = write_provenance_json(label.lower() + "-alias-assessment.json", changed)
+                    changed_descriptor = make_provenance("complete", changed_file, changed)
+                    changed_descriptor_file = write_provenance_json(label.lower() + "-alias-descriptor.json", changed_descriptor)
+                    provenance("refuse installed " + label + " alias in complete canonical reassessment",
+                               assessment_file=changed_file, descriptor_file=changed_descriptor_file, reassess=True, expected=2)
+                    scalar_refusals.append(canonical_fingerprint(changed) != canonical_fingerprint(complete)
+                                           and changed == complete and record["commands"][-1]["stdout"] == "")
+                check("installed_provenance_reassessment_distinguishes_boolean_integer_and_float_aliases",
+                      all(scalar_refusals))
+
+                # Refuse contradictory metadata rather than treating it as an
+                # absent/unknown descriptor. Negative inputs remain untouched.
+                provenance_refusals = []
+                invalid_descriptors = []
+                for label, change in (
+                        ("unsupported ledger subject", lambda d: d["subject"].update(kind="collection_ledger")),
+                        ("false execution attestation", lambda d: d["assurance"].update(execution_attested=True)),
+                        ("real-data declaration", lambda d: d["provenance"].update(contains_real_data=True)),
+                        ("manifest fingerprint mismatch", lambda d: d["subject"]["manifest"].update(sha256="0" * 64)),
+                        ("body fingerprint mismatch", lambda d: d["subject"]["bodies"][0].update(sha256="0" * 64)),
+                        ("unexpected secret field", lambda d: d.update(api_token=secret_marker))):
+                    candidate = deepcopy(descriptors["complete"][0])
+                    change(candidate)
+                    invalid_descriptors.append((label, write_provenance_json(label.replace(" ", "-") + ".json", candidate)))
+                for label, path in (("duplicate module path", inventory["modules"][0]["path"]),
+                                    ("unsafe module path", "../unsafe.py")):
+                    candidate = deepcopy(declared)
+                    candidate["build"]["inventory"]["modules"][1]["path"] = path
+                    candidate["build"]["inventory_sha256"] = canonical_fingerprint(candidate["build"]["inventory"])["sha256"]
+                    invalid_descriptors.append((label, write_provenance_json(label.replace(" ", "-") + ".json", candidate)))
+                oversized_descriptor = provenance_root / "oversized-descriptor.json"
+                oversized_descriptor.write_bytes(b" " * 65_537)
+                invalid_descriptors.append(("oversized descriptor", oversized_descriptor))
+                for label, descriptor_file in invalid_descriptors:
+                    rejected_output = provenance_root / (label.replace(" ", "-") + "-must-not-exist.json")
+                    before_bytes = descriptor_file.read_bytes()
+                    provenance("refuse installed provenance " + label, descriptor_file=descriptor_file,
+                               output_path=rejected_output, expected=2)
+                    last = record["commands"][-1]
+                    provenance_refusals.append({"label": label, "descriptor": fingerprint(before_bytes),
+                        "stdout": last["stdout"], "stderr": last["stderr"],
+                        "unchanged": descriptor_file.read_bytes() == before_bytes,
+                        "output_absent": not rejected_output.exists(),
+                        "safe_error": last["stdout"] == "" and secret_marker not in last["stdout"] + last["stderr"]})
+                check("installed_provenance_refuses_unsupported_conflicting_and_oversized_descriptors_safely",
+                      all(item["unchanged"] and item["output_absent"] and item["safe_error"]
+                          for item in provenance_refusals))
+                oversized_assessment = provenance_root / "oversized-assessment.json"
+                with oversized_assessment.open("wb") as artifact:
+                    artifact.truncate(134_217_729)
+                oversized_output = provenance_root / "oversized-assessment-must-not-exist.json"
+                provenance("refuse installed oversized assessment before bounded reading",
+                           assessment_file=oversized_assessment, output_path=oversized_output, expected=2)
+                check("installed_provenance_assessment_limit_refuses_overflow_without_output",
+                      oversized_assessment.stat().st_size == 134_217_729 and not oversized_output.exists()
+                      and record["commands"][-1]["stdout"] == "")
+                check("installed_provenance_preserves_original_assessments_recordings_and_authentication_ledgers",
+                      all(path.read_bytes() == raw for path, raw in provenance_inputs.items())
+                      and all((work / Path(name).relative_to("fixtures")).read_bytes() == raw
+                              for name, raw in frozen_recordings.items())
+                      and all(path.read_bytes() == raw for path, raw in recording_ledger_bytes.items()))
+                record["execution_provenance_smoke"] = {
+                    "absent_descriptor": absent, "reassessed_subjects": provenance_results,
+                    "declared_only": declared_only, "supplied_module_match": matched,
+                    "reformatted_subject": reformatted, "fatal_refusals": provenance_refusals,
+                    "declared_inventory": inventory,
+                    "fixture_inputs": {str(path.relative_to(work)): fingerprint(raw) for path, raw in provenance_inputs.items()},
+                    "semantic_comparison": "complete_type_sensitive_canonical_result",
+                    "producer_attribution": "explicit_assertion_only",
+                    "historical_ingestion_build": "unknown", "automatic_build_capture": False,
+                    "source_authenticated": False, "live_collection_executed": False,
                 }
             record["completed"] = True
         except Exception as exc:

@@ -1,0 +1,1363 @@
+{
+  "counts": {
+    "accepted": 6,
+    "attempt_entries": 6,
+    "bodies": 4,
+    "body_bytes": 3169,
+    "failed": 0,
+    "observations": 9,
+    "rejected": 0,
+    "replays": 0,
+    "unique_attempts": 6
+  },
+  "coverage": {
+    "cross_endpoint_snapshot": false,
+    "population": "unknown",
+    "transitions": "unknown"
+  },
+  "execution": "synthetic",
+  "incident_actions": [],
+  "manifest": {
+    "attempts": [
+      {
+        "attempt_id": "devices-1",
+        "body": {
+          "bytes": 584,
+          "path": "devices-before.json",
+          "sha256": "69097d2b80d701aa0e3df913baeff16052c44c2237dd38820b0ab19b75b1158b"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 1,
+        "endpoint": "devices",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:00:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 1,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/devices",
+          "query": {
+            "order": "device_id asc",
+            "type": "all"
+          }
+        },
+        "retry_of": null,
+        "sequence": 1,
+        "started_at": "2026-12-13T08:00:00Z",
+        "transport_status": "complete"
+      },
+      {
+        "attempt_id": "faults-2",
+        "body": {
+          "bytes": 1005,
+          "path": "faults-before.json",
+          "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 1,
+        "endpoint": "faults",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:01:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 1,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/faults",
+          "query": {
+            "order": "id asc",
+            "state": "0,1,2,3,4,5"
+          }
+        },
+        "retry_of": null,
+        "sequence": 2,
+        "started_at": "2026-12-13T08:01:00Z",
+        "transport_status": "complete"
+      },
+      {
+        "attempt_id": "devices-3",
+        "body": {
+          "bytes": 582,
+          "path": "devices-renamed.json",
+          "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 2,
+        "endpoint": "devices",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:02:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 2,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/devices",
+          "query": {
+            "order": "device_id asc",
+            "type": "all"
+          }
+        },
+        "retry_of": null,
+        "sequence": 3,
+        "started_at": "2026-12-13T08:02:00Z",
+        "transport_status": "complete"
+      },
+      {
+        "attempt_id": "faults-4",
+        "body": {
+          "bytes": 998,
+          "path": "faults-later.json",
+          "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 2,
+        "endpoint": "faults",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:03:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 2,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/faults",
+          "query": {
+            "order": "id asc",
+            "state": "0,1,2,3,4,5"
+          }
+        },
+        "retry_of": null,
+        "sequence": 4,
+        "started_at": "2026-12-13T08:03:00Z",
+        "transport_status": "complete"
+      },
+      {
+        "attempt_id": "devices-5",
+        "body": {
+          "bytes": 582,
+          "path": "devices-renamed.json",
+          "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 3,
+        "endpoint": "devices",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:04:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 3,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/devices",
+          "query": {
+            "order": "device_id asc",
+            "type": "all"
+          }
+        },
+        "retry_of": null,
+        "sequence": 5,
+        "started_at": "2026-12-13T08:04:00Z",
+        "transport_status": "complete"
+      },
+      {
+        "attempt_id": "faults-6",
+        "body": {
+          "bytes": 998,
+          "path": "faults-later.json",
+          "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 3,
+        "endpoint": "faults",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:05:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 3,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/faults",
+          "query": {
+            "order": "id asc",
+            "state": "0,1,2,3,4,5"
+          }
+        },
+        "retry_of": null,
+        "sequence": 6,
+        "started_at": "2026-12-13T08:05:00Z",
+        "transport_status": "complete"
+      }
+    ],
+    "configurations": [
+      {
+        "fault_time_basis": "UTC",
+        "freshness_policy": {
+          "max_poll_age_seconds": 300,
+          "profile": "poll-age-v1"
+        },
+        "generation": "fixture-generation-1",
+        "request_profile": "librenms-26.11.0-devices-faults-v1",
+        "version": 1,
+        "visibility_profile": "fixture-visible"
+      },
+      {
+        "fault_time_basis": "UTC",
+        "freshness_policy": {
+          "max_poll_age_seconds": 300,
+          "profile": "poll-age-v1"
+        },
+        "generation": "fixture-generation-1",
+        "request_profile": "librenms-26.11.0-devices-faults-v1",
+        "version": 2,
+        "visibility_profile": "fixture-restricted"
+      },
+      {
+        "fault_time_basis": "UTC",
+        "freshness_policy": {
+          "max_poll_age_seconds": 300,
+          "profile": "poll-age-v1"
+        },
+        "generation": "fixture-generation-2",
+        "request_profile": "librenms-26.11.0-devices-faults-v1",
+        "version": 3,
+        "visibility_profile": "fixture-restricted"
+      }
+    ],
+    "execution": "synthetic",
+    "lifecycle": [
+      {
+        "after_sequence": 0,
+        "configuration_version": 1,
+        "operation": "register",
+        "revision": 1
+      },
+      {
+        "after_sequence": 2,
+        "configuration_version": 2,
+        "operation": "configure",
+        "revision": 2
+      },
+      {
+        "after_sequence": 4,
+        "configuration_version": 3,
+        "operation": "configure",
+        "revision": 3
+      }
+    ],
+    "provenance": {
+      "contains_real_data": false,
+      "declaration": "entirely_synthetic",
+      "fixture_author": "sentinel-development"
+    },
+    "schema": "sentinel.librenms.recording",
+    "schema_version": 1,
+    "scope": "example-lab",
+    "source_instance": "librenms-lab",
+    "upstream": {
+      "api_version": "v0",
+      "commit": "49d74d08e636521ceeb4d78b672ddec2a5ea8fdb",
+      "release": "26.11.0"
+    }
+  },
+  "manifest_file_sha256": "f3c072197496773afad1ac7ab0cc2b398d88406e802aea160817232c8fc346c5",
+  "observations": [
+    {
+      "attempt_id": "devices-1",
+      "attempt_sequence": 1,
+      "canonical_item_sha256": "09882c43f8188782c7aa2c4b1d7aaac62d3e3074effcfacad300a85899f80911",
+      "capture": {
+        "finished_at": "2026-12-13T08:00:01Z",
+        "finished_at_utc": "2026-12-13T08:00:01.000000Z",
+        "started_at": "2026-12-13T08:00:00Z",
+        "started_at_utc": "2026-12-13T08:00:00.000000Z"
+      },
+      "configuration_sha256": "0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0",
+      "configuration_version": 1,
+      "entity": {
+        "generation": "fixture-generation-1",
+        "kind": "device",
+        "native_id": "1",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4",
+      "fields": {
+        "device_id": 1,
+        "disabled": 0,
+        "hostname": "synthetic-router.example.test",
+        "ignore": 0,
+        "last_discovered": "2026-12-12T08:00:00Z",
+        "last_ping": "2026-12-13T07:59:58.000000Z",
+        "last_poll_attempted": null,
+        "last_polled": "2026-12-13T07:59:00Z",
+        "status": 1
+      },
+      "kind": "device",
+      "lifecycle_revision": 1,
+      "observation_id": "lnobs-e5d66c5f3257b4c609175c1a2888866e10a62020ccfde28298d02ba836ad9eeb",
+      "poll_freshness": {
+        "age_microseconds": 61000000,
+        "reason": "current_poll",
+        "state": "current",
+        "threshold_seconds": 300
+      },
+      "raw_reference": {
+        "bytes": 584,
+        "json_pointer": "/devices/0",
+        "path": "devices-before.json",
+        "sha256": "69097d2b80d701aa0e3df913baeff16052c44c2237dd38820b0ab19b75b1158b"
+      },
+      "times": {
+        "last_discovered": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-12T08:00:00Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-12T08:00:00.000000Z"
+        },
+        "last_ping": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-13T07:59:58.000000Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-13T07:59:58.000000Z"
+        },
+        "last_poll_attempted": {
+          "profile": "librenms-device-iso-v1",
+          "raw": null,
+          "time_basis": "embedded_offset",
+          "utc": null
+        },
+        "last_polled": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-13T07:59:00Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-13T07:59:00.000000Z"
+        }
+      },
+      "values": {
+        "device_id": "1",
+        "disabled": 0,
+        "hostname": "synthetic-router.example.test",
+        "ignore": 0,
+        "status": 1
+      },
+      "visibility_profile": "fixture-visible"
+    },
+    {
+      "attempt_id": "faults-2",
+      "attempt_sequence": 2,
+      "canonical_item_sha256": "468d45107fa6fc9d29e30ef79ef909c921f539a6aa60c9a2b4ba1a7b1b2d4657",
+      "capture": {
+        "finished_at": "2026-12-13T08:01:01Z",
+        "finished_at_utc": "2026-12-13T08:01:01.000000Z",
+        "started_at": "2026-12-13T08:01:00Z",
+        "started_at_utc": "2026-12-13T08:01:00.000000Z"
+      },
+      "claim": {
+        "physical_recovery": "unknown",
+        "state": "active",
+        "upstream_clear": false
+      },
+      "configuration_sha256": "0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0",
+      "configuration_version": 1,
+      "device_reference": {
+        "cross_endpoint_snapshot": false,
+        "entity": {
+          "generation": "fixture-generation-1",
+          "kind": "device",
+          "native_id": "1",
+          "scope": "example-lab",
+          "source_instance": "librenms-lab"
+        },
+        "entity_id": "lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4",
+        "resolution": "unknown"
+      },
+      "entity": {
+        "generation": "fixture-generation-1",
+        "kind": "fault",
+        "native_id": "101",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-075573f9c3c9ab066a179446055447de8b38271993e129b6e5c4efbfc7f376b6",
+      "fields": {
+        "alerted": "1",
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-101",
+        "entity_type": "port",
+        "first_seen": "2026-12-13 07:00:00",
+        "id": 101,
+        "last_seen": "2026-12-13 07:59:30",
+        "open": "1",
+        "rule_id": "7",
+        "state": "1",
+        "timestamp": "2026-12-13 07:59:00.123456"
+      },
+      "kind": "fault",
+      "lifecycle_revision": 1,
+      "observation_id": "lnobs-45bdd5bfcdb9c2bbc3e578173d0e4175910dac71eedf091db102e11b58d30613",
+      "raw_reference": {
+        "bytes": 1005,
+        "json_pointer": "/alerts/0",
+        "path": "faults-before.json",
+        "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+      },
+      "times": {
+        "first_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:00:00",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:00:00.000000Z"
+        },
+        "last_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:30",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:30.000000Z"
+        },
+        "timestamp": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:00.123456",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:00.123456Z"
+        }
+      },
+      "values": {
+        "alerted": 1,
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-101",
+        "entity_type": "port",
+        "id": "101",
+        "open": 1,
+        "rule_id": "7",
+        "state": 1
+      },
+      "visibility_profile": "fixture-visible"
+    },
+    {
+      "attempt_id": "faults-2",
+      "attempt_sequence": 2,
+      "canonical_item_sha256": "acb8c6e50b6b36a2a198f4b11b93a0922b5168484c40fd145fb93b075e352282",
+      "capture": {
+        "finished_at": "2026-12-13T08:01:01Z",
+        "finished_at_utc": "2026-12-13T08:01:01.000000Z",
+        "started_at": "2026-12-13T08:01:00Z",
+        "started_at_utc": "2026-12-13T08:01:00.000000Z"
+      },
+      "claim": {
+        "physical_recovery": "unknown",
+        "state": "acknowledged",
+        "upstream_clear": false
+      },
+      "configuration_sha256": "0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0",
+      "configuration_version": 1,
+      "device_reference": {
+        "cross_endpoint_snapshot": false,
+        "entity": {
+          "generation": "fixture-generation-1",
+          "kind": "device",
+          "native_id": "1",
+          "scope": "example-lab",
+          "source_instance": "librenms-lab"
+        },
+        "entity_id": "lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4",
+        "resolution": "unknown"
+      },
+      "entity": {
+        "generation": "fixture-generation-1",
+        "kind": "fault",
+        "native_id": "102",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-e231a1b9b91f6b1444f18e4ddc1c24add471bb5b030746b300ea6ea40827b87c",
+      "fields": {
+        "alerted": "1",
+        "device_id": "1",
+        "entity_id": "12",
+        "entity_key": "synthetic-port-102",
+        "entity_type": "port",
+        "first_seen": "2026-12-13 07:00:00",
+        "id": 102,
+        "last_seen": "2026-12-13 07:59:30",
+        "open": "1",
+        "rule_id": "7",
+        "state": "2",
+        "timestamp": "2026-12-13 07:59:00.123456"
+      },
+      "kind": "fault",
+      "lifecycle_revision": 1,
+      "observation_id": "lnobs-89899143c4c7c49c9d74d920b3d1cbbb011f86ecba3de6bbca47c5ac23015530",
+      "raw_reference": {
+        "bytes": 1005,
+        "json_pointer": "/alerts/1",
+        "path": "faults-before.json",
+        "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+      },
+      "times": {
+        "first_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:00:00",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:00:00.000000Z"
+        },
+        "last_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:30",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:30.000000Z"
+        },
+        "timestamp": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:00.123456",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:00.123456Z"
+        }
+      },
+      "values": {
+        "alerted": 1,
+        "device_id": "1",
+        "entity_id": "12",
+        "entity_key": "synthetic-port-102",
+        "entity_type": "port",
+        "id": "102",
+        "open": 1,
+        "rule_id": "7",
+        "state": 2
+      },
+      "visibility_profile": "fixture-visible"
+    },
+    {
+      "attempt_id": "devices-3",
+      "attempt_sequence": 3,
+      "canonical_item_sha256": "e2ca17fc86886525459306e552b2cce48f12c9a89b5ce7afed1e1762b29a93e1",
+      "capture": {
+        "finished_at": "2026-12-13T08:02:01Z",
+        "finished_at_utc": "2026-12-13T08:02:01.000000Z",
+        "started_at": "2026-12-13T08:02:00Z",
+        "started_at_utc": "2026-12-13T08:02:00.000000Z"
+      },
+      "configuration_sha256": "1de9dad5bd85579a5363455663159bfdb956cae92a51e5b5b710778eb061c178",
+      "configuration_version": 2,
+      "entity": {
+        "generation": "fixture-generation-1",
+        "kind": "device",
+        "native_id": "1",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4",
+      "fields": {
+        "device_id": 1,
+        "disabled": 0,
+        "hostname": "renamed-router.example.test",
+        "ignore": 0,
+        "last_discovered": "2026-12-12T08:00:00Z",
+        "last_ping": "2026-12-13T07:59:58.000000Z",
+        "last_poll_attempted": null,
+        "last_polled": "2026-12-13T08:01:00Z",
+        "status": 1
+      },
+      "kind": "device",
+      "lifecycle_revision": 2,
+      "observation_id": "lnobs-12d745d65cd7576defff368843a3d9b7435579c82ba9c72a85b861596901d2de",
+      "poll_freshness": {
+        "age_microseconds": 61000000,
+        "reason": "current_poll",
+        "state": "current",
+        "threshold_seconds": 300
+      },
+      "raw_reference": {
+        "bytes": 582,
+        "json_pointer": "/devices/0",
+        "path": "devices-renamed.json",
+        "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+      },
+      "times": {
+        "last_discovered": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-12T08:00:00Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-12T08:00:00.000000Z"
+        },
+        "last_ping": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-13T07:59:58.000000Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-13T07:59:58.000000Z"
+        },
+        "last_poll_attempted": {
+          "profile": "librenms-device-iso-v1",
+          "raw": null,
+          "time_basis": "embedded_offset",
+          "utc": null
+        },
+        "last_polled": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-13T08:01:00Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-13T08:01:00.000000Z"
+        }
+      },
+      "values": {
+        "device_id": "1",
+        "disabled": 0,
+        "hostname": "renamed-router.example.test",
+        "ignore": 0,
+        "status": 1
+      },
+      "visibility_profile": "fixture-restricted"
+    },
+    {
+      "attempt_id": "faults-4",
+      "attempt_sequence": 4,
+      "canonical_item_sha256": "8c9bcf9a0be74e2701c9ff237d83161209f6728fbc2abc830f9689376fed725e",
+      "capture": {
+        "finished_at": "2026-12-13T08:03:01Z",
+        "finished_at_utc": "2026-12-13T08:03:01.000000Z",
+        "started_at": "2026-12-13T08:03:00Z",
+        "started_at_utc": "2026-12-13T08:03:00.000000Z"
+      },
+      "claim": {
+        "physical_recovery": "unknown",
+        "state": "clear",
+        "upstream_clear": true
+      },
+      "configuration_sha256": "1de9dad5bd85579a5363455663159bfdb956cae92a51e5b5b710778eb061c178",
+      "configuration_version": 2,
+      "device_reference": {
+        "cross_endpoint_snapshot": false,
+        "entity": {
+          "generation": "fixture-generation-1",
+          "kind": "device",
+          "native_id": "1",
+          "scope": "example-lab",
+          "source_instance": "librenms-lab"
+        },
+        "entity_id": "lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4",
+        "resolution": "unknown"
+      },
+      "entity": {
+        "generation": "fixture-generation-1",
+        "kind": "fault",
+        "native_id": "101",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-075573f9c3c9ab066a179446055447de8b38271993e129b6e5c4efbfc7f376b6",
+      "fields": {
+        "alerted": "1",
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-101",
+        "entity_type": "port",
+        "first_seen": "2026-12-13 07:00:00",
+        "id": 101,
+        "last_seen": "2026-12-13 07:59:30",
+        "open": "0",
+        "rule_id": "7",
+        "state": "0",
+        "timestamp": "2026-12-13 07:59:00.123456"
+      },
+      "kind": "fault",
+      "lifecycle_revision": 2,
+      "observation_id": "lnobs-3da3a5d5ae1c0160515900abc6e44ea126b9f7ce8c7e8b268256a6fcce752ce5",
+      "raw_reference": {
+        "bytes": 998,
+        "json_pointer": "/alerts/0",
+        "path": "faults-later.json",
+        "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+      },
+      "times": {
+        "first_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:00:00",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:00:00.000000Z"
+        },
+        "last_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:30",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:30.000000Z"
+        },
+        "timestamp": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:00.123456",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:00.123456Z"
+        }
+      },
+      "values": {
+        "alerted": 1,
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-101",
+        "entity_type": "port",
+        "id": "101",
+        "open": 0,
+        "rule_id": "7",
+        "state": 0
+      },
+      "visibility_profile": "fixture-restricted"
+    },
+    {
+      "attempt_id": "faults-4",
+      "attempt_sequence": 4,
+      "canonical_item_sha256": "881540ece1e663a20ae17efb01dbfc51b05e359935a54674edc8707b05c2c3ba",
+      "capture": {
+        "finished_at": "2026-12-13T08:03:01Z",
+        "finished_at_utc": "2026-12-13T08:03:01.000000Z",
+        "started_at": "2026-12-13T08:03:00Z",
+        "started_at_utc": "2026-12-13T08:03:00.000000Z"
+      },
+      "claim": {
+        "physical_recovery": "unknown",
+        "state": "active",
+        "upstream_clear": false
+      },
+      "configuration_sha256": "1de9dad5bd85579a5363455663159bfdb956cae92a51e5b5b710778eb061c178",
+      "configuration_version": 2,
+      "device_reference": {
+        "cross_endpoint_snapshot": false,
+        "entity": {
+          "generation": "fixture-generation-1",
+          "kind": "device",
+          "native_id": "1",
+          "scope": "example-lab",
+          "source_instance": "librenms-lab"
+        },
+        "entity_id": "lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4",
+        "resolution": "unknown"
+      },
+      "entity": {
+        "generation": "fixture-generation-1",
+        "kind": "fault",
+        "native_id": "103",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-2d0eb8da5c0297dedc9271f54ef7bfee0beb9eff7ae94be59741e236a6c6da0d",
+      "fields": {
+        "alerted": "1",
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-103",
+        "entity_type": "port",
+        "first_seen": "2026-12-13 07:00:00",
+        "id": 103,
+        "last_seen": "2026-12-13 07:59:30",
+        "open": "1",
+        "rule_id": "7",
+        "state": "1",
+        "timestamp": "2026-12-13 08:02:00"
+      },
+      "kind": "fault",
+      "lifecycle_revision": 2,
+      "observation_id": "lnobs-857bf6bddb27330dd5e30f013d2c30ee6f0a4d2ded52edc4a8527f366aa1229e",
+      "raw_reference": {
+        "bytes": 998,
+        "json_pointer": "/alerts/1",
+        "path": "faults-later.json",
+        "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+      },
+      "times": {
+        "first_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:00:00",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:00:00.000000Z"
+        },
+        "last_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:30",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:30.000000Z"
+        },
+        "timestamp": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 08:02:00",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T08:02:00.000000Z"
+        }
+      },
+      "values": {
+        "alerted": 1,
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-103",
+        "entity_type": "port",
+        "id": "103",
+        "open": 1,
+        "rule_id": "7",
+        "state": 1
+      },
+      "visibility_profile": "fixture-restricted"
+    },
+    {
+      "attempt_id": "devices-5",
+      "attempt_sequence": 5,
+      "canonical_item_sha256": "e2ca17fc86886525459306e552b2cce48f12c9a89b5ce7afed1e1762b29a93e1",
+      "capture": {
+        "finished_at": "2026-12-13T08:04:01Z",
+        "finished_at_utc": "2026-12-13T08:04:01.000000Z",
+        "started_at": "2026-12-13T08:04:00Z",
+        "started_at_utc": "2026-12-13T08:04:00.000000Z"
+      },
+      "configuration_sha256": "2e42998c4c0f49665e82e873c7259936d0a63a277f61ac395d806eb8142ec7b4",
+      "configuration_version": 3,
+      "entity": {
+        "generation": "fixture-generation-2",
+        "kind": "device",
+        "native_id": "1",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-fab779c7aee1463f7462cce7df7a2e4810dd2952f0c1dddf0d8256c74aadbb3e",
+      "fields": {
+        "device_id": 1,
+        "disabled": 0,
+        "hostname": "renamed-router.example.test",
+        "ignore": 0,
+        "last_discovered": "2026-12-12T08:00:00Z",
+        "last_ping": "2026-12-13T07:59:58.000000Z",
+        "last_poll_attempted": null,
+        "last_polled": "2026-12-13T08:01:00Z",
+        "status": 1
+      },
+      "kind": "device",
+      "lifecycle_revision": 3,
+      "observation_id": "lnobs-ad2de1d18b397266cf43bf6f84cefd0279bc323f6457e88f96370176f5ecf93c",
+      "poll_freshness": {
+        "age_microseconds": 181000000,
+        "reason": "current_poll",
+        "state": "current",
+        "threshold_seconds": 300
+      },
+      "raw_reference": {
+        "bytes": 582,
+        "json_pointer": "/devices/0",
+        "path": "devices-renamed.json",
+        "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+      },
+      "times": {
+        "last_discovered": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-12T08:00:00Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-12T08:00:00.000000Z"
+        },
+        "last_ping": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-13T07:59:58.000000Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-13T07:59:58.000000Z"
+        },
+        "last_poll_attempted": {
+          "profile": "librenms-device-iso-v1",
+          "raw": null,
+          "time_basis": "embedded_offset",
+          "utc": null
+        },
+        "last_polled": {
+          "profile": "librenms-device-iso-v1",
+          "raw": "2026-12-13T08:01:00Z",
+          "time_basis": "embedded_offset",
+          "utc": "2026-12-13T08:01:00.000000Z"
+        }
+      },
+      "values": {
+        "device_id": "1",
+        "disabled": 0,
+        "hostname": "renamed-router.example.test",
+        "ignore": 0,
+        "status": 1
+      },
+      "visibility_profile": "fixture-restricted"
+    },
+    {
+      "attempt_id": "faults-6",
+      "attempt_sequence": 6,
+      "canonical_item_sha256": "8c9bcf9a0be74e2701c9ff237d83161209f6728fbc2abc830f9689376fed725e",
+      "capture": {
+        "finished_at": "2026-12-13T08:05:01Z",
+        "finished_at_utc": "2026-12-13T08:05:01.000000Z",
+        "started_at": "2026-12-13T08:05:00Z",
+        "started_at_utc": "2026-12-13T08:05:00.000000Z"
+      },
+      "claim": {
+        "physical_recovery": "unknown",
+        "state": "clear",
+        "upstream_clear": true
+      },
+      "configuration_sha256": "2e42998c4c0f49665e82e873c7259936d0a63a277f61ac395d806eb8142ec7b4",
+      "configuration_version": 3,
+      "device_reference": {
+        "cross_endpoint_snapshot": false,
+        "entity": {
+          "generation": "fixture-generation-2",
+          "kind": "device",
+          "native_id": "1",
+          "scope": "example-lab",
+          "source_instance": "librenms-lab"
+        },
+        "entity_id": "lnentity-fab779c7aee1463f7462cce7df7a2e4810dd2952f0c1dddf0d8256c74aadbb3e",
+        "resolution": "unknown"
+      },
+      "entity": {
+        "generation": "fixture-generation-2",
+        "kind": "fault",
+        "native_id": "101",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-8ac4f0f375c9b73bb5a6ad8890fd0fcfb6e703edea54ab2afca2d0aa377eaa65",
+      "fields": {
+        "alerted": "1",
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-101",
+        "entity_type": "port",
+        "first_seen": "2026-12-13 07:00:00",
+        "id": 101,
+        "last_seen": "2026-12-13 07:59:30",
+        "open": "0",
+        "rule_id": "7",
+        "state": "0",
+        "timestamp": "2026-12-13 07:59:00.123456"
+      },
+      "kind": "fault",
+      "lifecycle_revision": 3,
+      "observation_id": "lnobs-0e32c4581550f5f29b633b57f3bbdf81c77e48c7fb6b9939ede7a6251bbc19c7",
+      "raw_reference": {
+        "bytes": 998,
+        "json_pointer": "/alerts/0",
+        "path": "faults-later.json",
+        "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+      },
+      "times": {
+        "first_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:00:00",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:00:00.000000Z"
+        },
+        "last_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:30",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:30.000000Z"
+        },
+        "timestamp": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:00.123456",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:00.123456Z"
+        }
+      },
+      "values": {
+        "alerted": 1,
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-101",
+        "entity_type": "port",
+        "id": "101",
+        "open": 0,
+        "rule_id": "7",
+        "state": 0
+      },
+      "visibility_profile": "fixture-restricted"
+    },
+    {
+      "attempt_id": "faults-6",
+      "attempt_sequence": 6,
+      "canonical_item_sha256": "881540ece1e663a20ae17efb01dbfc51b05e359935a54674edc8707b05c2c3ba",
+      "capture": {
+        "finished_at": "2026-12-13T08:05:01Z",
+        "finished_at_utc": "2026-12-13T08:05:01.000000Z",
+        "started_at": "2026-12-13T08:05:00Z",
+        "started_at_utc": "2026-12-13T08:05:00.000000Z"
+      },
+      "claim": {
+        "physical_recovery": "unknown",
+        "state": "active",
+        "upstream_clear": false
+      },
+      "configuration_sha256": "2e42998c4c0f49665e82e873c7259936d0a63a277f61ac395d806eb8142ec7b4",
+      "configuration_version": 3,
+      "device_reference": {
+        "cross_endpoint_snapshot": false,
+        "entity": {
+          "generation": "fixture-generation-2",
+          "kind": "device",
+          "native_id": "1",
+          "scope": "example-lab",
+          "source_instance": "librenms-lab"
+        },
+        "entity_id": "lnentity-fab779c7aee1463f7462cce7df7a2e4810dd2952f0c1dddf0d8256c74aadbb3e",
+        "resolution": "unknown"
+      },
+      "entity": {
+        "generation": "fixture-generation-2",
+        "kind": "fault",
+        "native_id": "103",
+        "scope": "example-lab",
+        "source_instance": "librenms-lab"
+      },
+      "entity_id": "lnentity-b5a52ade3cd4bd676e5827f1fda1a6c8a0990d7e34653c83233800e17c61cab8",
+      "fields": {
+        "alerted": "1",
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-103",
+        "entity_type": "port",
+        "first_seen": "2026-12-13 07:00:00",
+        "id": 103,
+        "last_seen": "2026-12-13 07:59:30",
+        "open": "1",
+        "rule_id": "7",
+        "state": "1",
+        "timestamp": "2026-12-13 08:02:00"
+      },
+      "kind": "fault",
+      "lifecycle_revision": 3,
+      "observation_id": "lnobs-0480c9479df57d358ae511db5415988247836106d1dba191f6d6015bb49fe30b",
+      "raw_reference": {
+        "bytes": 998,
+        "json_pointer": "/alerts/1",
+        "path": "faults-later.json",
+        "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+      },
+      "times": {
+        "first_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:00:00",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:00:00.000000Z"
+        },
+        "last_seen": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 07:59:30",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T07:59:30.000000Z"
+        },
+        "timestamp": {
+          "profile": "librenms-fault-naive-utc-v1",
+          "raw": "2026-12-13 08:02:00",
+          "time_basis": "UTC",
+          "utc": "2026-12-13T08:02:00.000000Z"
+        }
+      },
+      "values": {
+        "alerted": 1,
+        "device_id": "1",
+        "entity_id": "11",
+        "entity_key": "synthetic-port-103",
+        "entity_type": "port",
+        "id": "103",
+        "open": 1,
+        "rule_id": "7",
+        "state": 1
+      },
+      "visibility_profile": "fixture-restricted"
+    }
+  ],
+  "receipts": [
+    {
+      "attempt": {
+        "attempt_id": "devices-1",
+        "body": {
+          "bytes": 584,
+          "path": "devices-before.json",
+          "sha256": "69097d2b80d701aa0e3df913baeff16052c44c2237dd38820b0ab19b75b1158b"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 1,
+        "endpoint": "devices",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:00:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 1,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/devices",
+          "query": {
+            "order": "device_id asc",
+            "type": "all"
+          }
+        },
+        "retry_of": null,
+        "sequence": 1,
+        "started_at": "2026-12-13T08:00:00Z",
+        "transport_status": "complete"
+      },
+      "attempt_id": "devices-1",
+      "code": null,
+      "context": {
+        "configuration_sha256": "0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0",
+        "configuration_version": 1,
+        "generation": "fixture-generation-1",
+        "lifecycle_revision": 1,
+        "state": "active",
+        "visibility_profile": "fixture-visible"
+      },
+      "entry": 1,
+      "first_successful_attempt": "devices-1",
+      "observation_ids": [
+        "lnobs-e5d66c5f3257b4c609175c1a2888866e10a62020ccfde28298d02ba836ad9eeb"
+      ],
+      "replay_of_entry": null,
+      "request_completed": true,
+      "retry_root": "devices-1",
+      "sequence": 1,
+      "status": "accepted"
+    },
+    {
+      "attempt": {
+        "attempt_id": "faults-2",
+        "body": {
+          "bytes": 1005,
+          "path": "faults-before.json",
+          "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 1,
+        "endpoint": "faults",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:01:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 1,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/faults",
+          "query": {
+            "order": "id asc",
+            "state": "0,1,2,3,4,5"
+          }
+        },
+        "retry_of": null,
+        "sequence": 2,
+        "started_at": "2026-12-13T08:01:00Z",
+        "transport_status": "complete"
+      },
+      "attempt_id": "faults-2",
+      "code": null,
+      "context": {
+        "configuration_sha256": "0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0",
+        "configuration_version": 1,
+        "generation": "fixture-generation-1",
+        "lifecycle_revision": 1,
+        "state": "active",
+        "visibility_profile": "fixture-visible"
+      },
+      "entry": 2,
+      "first_successful_attempt": "faults-2",
+      "observation_ids": [
+        "lnobs-45bdd5bfcdb9c2bbc3e578173d0e4175910dac71eedf091db102e11b58d30613",
+        "lnobs-89899143c4c7c49c9d74d920b3d1cbbb011f86ecba3de6bbca47c5ac23015530"
+      ],
+      "replay_of_entry": null,
+      "request_completed": true,
+      "retry_root": "faults-2",
+      "sequence": 2,
+      "status": "accepted"
+    },
+    {
+      "attempt": {
+        "attempt_id": "devices-3",
+        "body": {
+          "bytes": 582,
+          "path": "devices-renamed.json",
+          "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 2,
+        "endpoint": "devices",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:02:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 2,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/devices",
+          "query": {
+            "order": "device_id asc",
+            "type": "all"
+          }
+        },
+        "retry_of": null,
+        "sequence": 3,
+        "started_at": "2026-12-13T08:02:00Z",
+        "transport_status": "complete"
+      },
+      "attempt_id": "devices-3",
+      "code": null,
+      "context": {
+        "configuration_sha256": "1de9dad5bd85579a5363455663159bfdb956cae92a51e5b5b710778eb061c178",
+        "configuration_version": 2,
+        "generation": "fixture-generation-1",
+        "lifecycle_revision": 2,
+        "state": "active",
+        "visibility_profile": "fixture-restricted"
+      },
+      "entry": 3,
+      "first_successful_attempt": "devices-3",
+      "observation_ids": [
+        "lnobs-12d745d65cd7576defff368843a3d9b7435579c82ba9c72a85b861596901d2de"
+      ],
+      "replay_of_entry": null,
+      "request_completed": true,
+      "retry_root": "devices-3",
+      "sequence": 3,
+      "status": "accepted"
+    },
+    {
+      "attempt": {
+        "attempt_id": "faults-4",
+        "body": {
+          "bytes": 998,
+          "path": "faults-later.json",
+          "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 2,
+        "endpoint": "faults",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:03:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 2,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/faults",
+          "query": {
+            "order": "id asc",
+            "state": "0,1,2,3,4,5"
+          }
+        },
+        "retry_of": null,
+        "sequence": 4,
+        "started_at": "2026-12-13T08:03:00Z",
+        "transport_status": "complete"
+      },
+      "attempt_id": "faults-4",
+      "code": null,
+      "context": {
+        "configuration_sha256": "1de9dad5bd85579a5363455663159bfdb956cae92a51e5b5b710778eb061c178",
+        "configuration_version": 2,
+        "generation": "fixture-generation-1",
+        "lifecycle_revision": 2,
+        "state": "active",
+        "visibility_profile": "fixture-restricted"
+      },
+      "entry": 4,
+      "first_successful_attempt": "faults-4",
+      "observation_ids": [
+        "lnobs-3da3a5d5ae1c0160515900abc6e44ea126b9f7ce8c7e8b268256a6fcce752ce5",
+        "lnobs-857bf6bddb27330dd5e30f013d2c30ee6f0a4d2ded52edc4a8527f366aa1229e"
+      ],
+      "replay_of_entry": null,
+      "request_completed": true,
+      "retry_root": "faults-4",
+      "sequence": 4,
+      "status": "accepted"
+    },
+    {
+      "attempt": {
+        "attempt_id": "devices-5",
+        "body": {
+          "bytes": 582,
+          "path": "devices-renamed.json",
+          "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 3,
+        "endpoint": "devices",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:04:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 3,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/devices",
+          "query": {
+            "order": "device_id asc",
+            "type": "all"
+          }
+        },
+        "retry_of": null,
+        "sequence": 5,
+        "started_at": "2026-12-13T08:04:00Z",
+        "transport_status": "complete"
+      },
+      "attempt_id": "devices-5",
+      "code": null,
+      "context": {
+        "configuration_sha256": "2e42998c4c0f49665e82e873c7259936d0a63a277f61ac395d806eb8142ec7b4",
+        "configuration_version": 3,
+        "generation": "fixture-generation-2",
+        "lifecycle_revision": 3,
+        "state": "active",
+        "visibility_profile": "fixture-restricted"
+      },
+      "entry": 5,
+      "first_successful_attempt": "devices-5",
+      "observation_ids": [
+        "lnobs-ad2de1d18b397266cf43bf6f84cefd0279bc323f6457e88f96370176f5ecf93c"
+      ],
+      "replay_of_entry": null,
+      "request_completed": true,
+      "retry_root": "devices-5",
+      "sequence": 5,
+      "status": "accepted"
+    },
+    {
+      "attempt": {
+        "attempt_id": "faults-6",
+        "body": {
+          "bytes": 998,
+          "path": "faults-later.json",
+          "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+        },
+        "completion_provenance": "fixture-author-assertion",
+        "configuration_version": 3,
+        "endpoint": "faults",
+        "failure_code": null,
+        "finished_at": "2026-12-13T08:05:01Z",
+        "http_status": 200,
+        "lifecycle_revision": 3,
+        "request": {
+          "method": "GET",
+          "path": "/api/v0/faults",
+          "query": {
+            "order": "id asc",
+            "state": "0,1,2,3,4,5"
+          }
+        },
+        "retry_of": null,
+        "sequence": 6,
+        "started_at": "2026-12-13T08:05:00Z",
+        "transport_status": "complete"
+      },
+      "attempt_id": "faults-6",
+      "code": null,
+      "context": {
+        "configuration_sha256": "2e42998c4c0f49665e82e873c7259936d0a63a277f61ac395d806eb8142ec7b4",
+        "configuration_version": 3,
+        "generation": "fixture-generation-2",
+        "lifecycle_revision": 3,
+        "state": "active",
+        "visibility_profile": "fixture-restricted"
+      },
+      "entry": 6,
+      "first_successful_attempt": "faults-6",
+      "observation_ids": [
+        "lnobs-0e32c4581550f5f29b633b57f3bbdf81c77e48c7fb6b9939ede7a6251bbc19c7",
+        "lnobs-0480c9479df57d358ae511db5415988247836106d1dba191f6d6015bb49fe30b"
+      ],
+      "replay_of_entry": null,
+      "request_completed": true,
+      "retry_root": "faults-6",
+      "sequence": 6,
+      "status": "accepted"
+    }
+  ],
+  "schema": "sentinel.librenms.assessment",
+  "schema_version": 1,
+  "synthetic_origin_verified": false,
+  "upstream_authenticated": false
+}

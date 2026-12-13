@@ -1,0 +1,91 @@
+{
+  "command": "python3 -m unittest discover -s tests -p 'test_execution_provenance_scenarios.py' -v",
+  "execution": "synthetic",
+  "exit_code": 0,
+  "files": [
+    {
+      "bytes": 29295,
+      "path": "sentinel/execution_provenance.py",
+      "sha256": "e6e778db41d32030bdb53c5c57bff780900dc7bc140b4fc3e2fb291213ba2d32"
+    },
+    {
+      "bytes": 26582,
+      "path": "sentinel/librenms.py",
+      "sha256": "60d4bab379eadb94eee90018fa849a9dc3af5c7eb9d4f33ed588e4675f2327d6"
+    },
+    {
+      "bytes": 3117,
+      "path": "tests/provenance_support.py",
+      "sha256": "67e9dd2dfc918ba1aa0769eace6fde52eb5d4112e3519ddf65a00f8865299f56"
+    },
+    {
+      "bytes": 15360,
+      "path": "tests/test_execution_provenance_scenarios.py",
+      "sha256": "125b18597280be08c154388a3dd0efcc62385486ed3ecf07bc95d33c021e1bab"
+    },
+    {
+      "bytes": 3629,
+      "path": "fixtures/execution-provenance/CASES.json",
+      "sha256": "8acd434c02a7d6ef47991ca7c2962d872451b64cf792e03069ffd6c6f512dd58"
+    },
+    {
+      "bytes": 35747,
+      "path": "fixtures/execution-provenance/attempts.assessment.json",
+      "sha256": "8d8ea75c50752dcd6fb90b1067e25bbd25c0dd1d0dd96524273ab66bb3b4b209"
+    },
+    {
+      "bytes": 2490,
+      "path": "fixtures/execution-provenance/attempts.unknown.json",
+      "sha256": "a8092d6ab33455335e2af6408da8758439a2f4e896b22ff38218b8b8805f1728"
+    },
+    {
+      "bytes": 28228,
+      "path": "fixtures/execution-provenance/complete.assessment.json",
+      "sha256": "a732a3f739a8a5d0167365bf0d075f38961ca31ace048de1b02c0d36edd578e1"
+    },
+    {
+      "bytes": 20143,
+      "path": "fixtures/execution-provenance/complete.compact.assessment.json",
+      "sha256": "1b0af9a133a10ad47482750719d4da3b868c081afd93c29963c3dd9eaa680a42"
+    },
+    {
+      "bytes": 2183,
+      "path": "fixtures/execution-provenance/complete.compact.unknown.json",
+      "sha256": "1589c0753974c4407d5b0a3ed6ce1710f4b972c279a8db1a838cb4b05dd879f8"
+    },
+    {
+      "bytes": 6758,
+      "path": "fixtures/execution-provenance/complete.declared-a.json",
+      "sha256": "bd77a64b7d6c49e9f4b572428a00c78c5f5370d40b8dbaa544814f86351b7a81"
+    },
+    {
+      "bytes": 6758,
+      "path": "fixtures/execution-provenance/complete.declared-b.json",
+      "sha256": "9b2d2b2274c63f78f92d9cbd24b51a3da5b49750d6622f9b070b506e907f49c7"
+    },
+    {
+      "bytes": 2183,
+      "path": "fixtures/execution-provenance/complete.unknown.json",
+      "sha256": "59e76b4719661f8f1dac1b4953390560cc2aa19122c0b5b245f596f5c943aa36"
+    },
+    {
+      "bytes": 44186,
+      "path": "fixtures/execution-provenance/history.assessment.json",
+      "sha256": "e411bcb5dcfef8febe07a27d238e47e2ba3b420c2097a6c4b6f2edaaf3864fd1"
+    },
+    {
+      "bytes": 2522,
+      "path": "fixtures/execution-provenance/history.unknown.json",
+      "sha256": "337737df950369de1b285fae2578b18693914539b1e5cf8a7b364b4fef87da61"
+    }
+  ],
+  "fingerprint_observation": "Files observed after the first focused run; not runtime attestation.",
+  "recorded_date": "2026-12-13",
+  "schema": "sentinel.validation.execution-provenance-scenarios",
+  "schema_version": 1,
+  "stderr": "test_p01_explicit_unknown_descriptor_matches_without_guessing_a_version (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p01_explicit_unknown_descriptor_matches_without_guessing_a_version) ... ok\ntest_p01_no_descriptor_and_explicit_unknown_keep_identical_subject (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p01_no_descriptor_and_explicit_unknown_keep_identical_subject) ... ok\ntest_p01_omitted_descriptor_measures_exact_subject_with_unknown_build (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p01_omitted_descriptor_measures_exact_subject_with_unknown_build) ... ok\ntest_p02_declared_labels_and_times_never_backfill_historical_builds (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p02_declared_labels_and_times_never_backfill_historical_builds) ... ok\ntest_p02_matching_fictional_module_files_does_not_attest_the_process (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p02_matching_fictional_module_files_does_not_attest_the_process) ... ok\ntest_p02_two_declared_builds_change_provenance_only (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p02_two_declared_builds_change_provenance_only) ... ok\ntest_p03_all_failed_assessment_is_a_valid_subject_without_fabricated_output (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p03_all_failed_assessment_is_a_valid_subject_without_fabricated_output) ... ok\ntest_p03_all_fixture_references_accounting_and_context_survive_both_modes (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p03_all_fixture_references_accounting_and_context_survive_both_modes) ... ok\ntest_p03_binding_only_does_not_claim_semantic_verification_of_changed_fields (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p03_binding_only_does_not_claim_semantic_verification_of_changed_fields) ... ok\ntest_p03_failure_retry_replay_retirement_and_reactivation_remain_complete (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p03_failure_retry_replay_retirement_and_reactivation_remain_complete) ... ok\ntest_p03_history_retains_configuration_versions_generations_and_exact_receipts (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p03_history_retains_configuration_versions_generations_and_exact_receipts) ... ok\ntest_p03_returned_metadata_is_detached_from_future_calls (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p03_returned_metadata_is_detached_from_future_calls) ... ok\ntest_p03_static_assessment_fixtures_reproduce_original_parser_bytes (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p03_static_assessment_fixtures_reproduce_original_parser_bytes) ... ok\ntest_p05_canonical_reference_preserves_boolean_integer_float_distinctions (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p05_canonical_reference_preserves_boolean_integer_float_distinctions) ... ok\ntest_p05_original_manifest_whitespace_changes_raw_binding_not_event_identity (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p05_original_manifest_whitespace_changes_raw_binding_not_event_identity) ... ok\ntest_p05_pretty_and_compact_artifacts_keep_distinct_raw_references (test_execution_provenance_scenarios.ExecutionProvenanceScenarioTests.test_p05_pretty_and_compact_artifacts_keep_distinct_raw_references) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.180s\n\nOK\n",
+  "stdout": "",
+  "tests": 16,
+  "unexpected_failures": [],
+  "unittest_elapsed_seconds": 0.18
+}

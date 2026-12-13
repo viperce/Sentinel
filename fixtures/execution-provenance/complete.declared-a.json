@@ -1,0 +1,208 @@
+{
+  "assurance": {
+    "execution_attested": false,
+    "historical_ingestion_attributed": false,
+    "ledger_reverified": false,
+    "source_authenticated": false,
+    "synthetic_origin_verified": false
+  },
+  "build": {
+    "distribution": null,
+    "environment": {
+      "implementation": null,
+      "platform": null,
+      "python_version": null
+    },
+    "evidence_kind": "declared-module-files",
+    "git_commit": null,
+    "git_dirty": null,
+    "inventory": {
+      "modules": [
+        {
+          "bytes": 51,
+          "path": "sentinel/__init__.py",
+          "sha256": "9422c1244ccfcec68ce42394df21d9f20009e411fb9465603ef7738b980a80cb"
+        },
+        {
+          "bytes": 51,
+          "path": "sentinel/__main__.py",
+          "sha256": "d7c63eb17c095ef3cc82d214ce6f13b18d80a5e3e1c39f2963e441351c0cabf9"
+        },
+        {
+          "bytes": 51,
+          "path": "sentinel/adapters.py",
+          "sha256": "5a9dfad7d4025faf1f47f3e54cf9679c1990ff900d6e26885c8c566e94946b1f"
+        },
+        {
+          "bytes": 49,
+          "path": "sentinel/bridge.py",
+          "sha256": "cc6d264937bf9cc540ecf7247be90e79ae4b5faf0ec5a2b781735e7137fb1bbe"
+        },
+        {
+          "bytes": 58,
+          "path": "sentinel/bridge_contract.py",
+          "sha256": "7b6bff1e95fcc81d0345a6798b812f180b6ac6e6688759d4180e341dcd2beaac"
+        },
+        {
+          "bytes": 49,
+          "path": "sentinel/bundle.py",
+          "sha256": "15c84b10ead87f9274610c3fd80d9356ac66a1903b41bdc0ccae49240d945375"
+        },
+        {
+          "bytes": 56,
+          "path": "sentinel/bundle_verify.py",
+          "sha256": "ca0a77dfa7ff6d27d5b296bc90dd91fc27546870e27135022eb6e01dd356b42d"
+        },
+        {
+          "bytes": 50,
+          "path": "sentinel/capture.py",
+          "sha256": "19bcc3b47e978a3f0d9505457205fe64bb4c9cc7079cb0a50b166bcbfbeed6bb"
+        },
+        {
+          "bytes": 54,
+          "path": "sentinel/capture_cli.py",
+          "sha256": "b58ae485c0cecf008f0e766fc09aa023cc5912a38cfc0438789e0260d9e35e96"
+        },
+        {
+          "bytes": 53,
+          "path": "sentinel/collection.py",
+          "sha256": "3dda8d2b10a8a394403d21f3fd39c1fa8f61feed7af6129732e3cef3625b76ff"
+        },
+        {
+          "bytes": 57,
+          "path": "sentinel/collection_cli.py",
+          "sha256": "85def1773aa9b770cd2dc3507970368f7dc49bbbba45d689429c44f5feba4dc8"
+        },
+        {
+          "bytes": 60,
+          "path": "sentinel/collection_report.py",
+          "sha256": "0765c5e5ae87fa0fc95ab1142c8e55ac0696c456c6d9095bcaee7139ad16ea8f"
+        },
+        {
+          "bytes": 51,
+          "path": "sentinel/envelope.py",
+          "sha256": "d5cd8cc2ad7c252bb9a8faf9af1cd47eae9535eacab2c21719404808f2b4f32f"
+        },
+        {
+          "bytes": 51,
+          "path": "sentinel/evidence.py",
+          "sha256": "e2e3ff257832ebfd3aa6008d08760f98d7896dee67a88e7aa31b8f394d923ebb"
+        },
+        {
+          "bytes": 49,
+          "path": "sentinel/health.py",
+          "sha256": "93ab413f3193e0f82466273a485d1e4993320e6b6894a1372bfaa8d563972ca3"
+        },
+        {
+          "bytes": 50,
+          "path": "sentinel/journal.py",
+          "sha256": "31ae67f41e0cb53851076dd9b49cc818967355eff45e1c6ac51855ea3988c879"
+        },
+        {
+          "bytes": 53,
+          "path": "sentinel/journal_v1.py",
+          "sha256": "155bcd7fa097789f69571241ef15d9194d77116a0ba9989a0c3c564cd0604016"
+        },
+        {
+          "bytes": 51,
+          "path": "sentinel/librenms.py",
+          "sha256": "8fe817a2996d79bac0df960adab1a37a1c5bc880ce7b4eca9e4bc1089cc35f20"
+        },
+        {
+          "bytes": 55,
+          "path": "sentinel/librenms_cli.py",
+          "sha256": "7ead6f7e2c5d761b7bb2ddedba0c753740206806997588dc2b27ae2175558fd8"
+        },
+        {
+          "bytes": 52,
+          "path": "sentinel/lifecycle.py",
+          "sha256": "cdeab8da00475ee88c1e7b25dbc427d2470988397cf3fa66fba3dc552901d291"
+        },
+        {
+          "bytes": 52,
+          "path": "sentinel/migration.py",
+          "sha256": "22702043d7b2c24bc59fe57e2f97b3c406960a1c4ca1301831e6264ccf6a2e8f"
+        },
+        {
+          "bytes": 49,
+          "path": "sentinel/replay.py",
+          "sha256": "6c02ee84cabd84896029acb1067ac8dfc8b4ab8cd194f5af3e2bd1d9ab6453bc"
+        },
+        {
+          "bytes": 49,
+          "path": "sentinel/report.py",
+          "sha256": "c9127a0060d1be107a9ec309af953caf6819d60650970b549f218189430d480b"
+        }
+      ],
+      "origin": "source-files",
+      "profile": "sentinel-python-modules-0.0.9-v1",
+      "schema": "sentinel.python-module-inventory",
+      "schema_version": 1
+    },
+    "inventory_sha256": "2564e4f8deb1693dc9e775104eebbbbe1a59fca7dced4e473d019a4d3d10c655",
+    "package_version": null,
+    "status": "declared"
+  },
+  "contract": {
+    "assessment_schema": "sentinel.librenms.assessment",
+    "assessment_schema_version": 1,
+    "canonicalization": "sentinel-json-ascii-sorted-v1",
+    "device_timestamp_profile": "librenms-device-iso-v1",
+    "fault_timestamp_profile": "librenms-fault-naive-utc-v1",
+    "recording_schema": "sentinel.librenms.recording",
+    "recording_schema_version": 1,
+    "request_profile": "librenms-26.11.0-devices-faults-v1"
+  },
+  "execution": "synthetic",
+  "observation": {
+    "execution_id": "synthetic-assessment",
+    "kind": "retrospective_assertion",
+    "observer": "fixture-author",
+    "recorded_at": null,
+    "stage": "librenms_assessment"
+  },
+  "provenance": {
+    "contains_real_data": false,
+    "declaration": "entirely_synthetic",
+    "fixture_author": "sentinel-development"
+  },
+  "schema": "sentinel.execution-provenance",
+  "schema_version": 1,
+  "subject": {
+    "accounting": {
+      "accepted": 2,
+      "attempt_entries": 2,
+      "bodies": 2,
+      "body_bytes": 3400,
+      "failed": 0,
+      "observations": 7,
+      "rejected": 0,
+      "replays": 0,
+      "unique_attempts": 2
+    },
+    "assessment": {
+      "bytes": 28228,
+      "sha256": "a732a3f739a8a5d0167365bf0d075f38961ca31ace048de1b02c0d36edd578e1"
+    },
+    "bodies": [
+      {
+        "bytes": 591,
+        "path": "devices.json",
+        "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+      },
+      {
+        "bytes": 2809,
+        "path": "faults.json",
+        "sha256": "fc7267b662a70f2d7ac0240f289f653b80a7383a7cb1c699c48b9c51317efe02"
+      }
+    ],
+    "kind": "librenms_assessment",
+    "manifest": {
+      "bytes": 2478,
+      "sha256": "2fabacb3c40c7b16452f3aa64343282b4083a317a2d4aae3a4a1b073c846626e"
+    },
+    "recording_canonical_sha256": "2b837a79b96a91ec2cdbed4fc89f4988782dc7991cdbcd32ea134ecde4482137",
+    "scope": "example-lab",
+    "source_instance": "librenms-lab"
+  }
+}

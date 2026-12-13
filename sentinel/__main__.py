@@ -13,6 +13,7 @@ from .report import render, write_new
 from .collection_cli import configure as configure_collection, run as run_collection
 from .capture_cli import configure as configure_capture, run as run_capture
 from .librenms_cli import configure as configure_librenms, run as run_librenms
+from .execution_provenance_cli import configure as configure_provenance, run as run_provenance
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -39,6 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     configure_collection(commands)
     configure_capture(commands)
     configure_librenms(commands)
+    configure_provenance(commands)
     args = parser.parse_args(argv)
     try:
         if args.command == "collection":
@@ -47,6 +49,8 @@ def main(argv: list[str] | None = None) -> int:
             return run_capture(args)
         elif args.command == "librenms":
             return run_librenms(args)
+        elif args.command == "provenance":
+            return run_provenance(args)
         elif args.command == "import":
             batch = load_batch(args.input, load_config(args.config))
             if batch.rejections:

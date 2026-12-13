@@ -1,0 +1,84 @@
+{
+  "assurance": {
+    "execution_attested": false,
+    "historical_ingestion_attributed": false,
+    "ledger_reverified": false,
+    "source_authenticated": false,
+    "synthetic_origin_verified": false
+  },
+  "build": {
+    "status": "unknown"
+  },
+  "contract": {
+    "assessment_schema": "sentinel.librenms.assessment",
+    "assessment_schema_version": 1,
+    "canonicalization": "sentinel-json-ascii-sorted-v1",
+    "device_timestamp_profile": "librenms-device-iso-v1",
+    "fault_timestamp_profile": "librenms-fault-naive-utc-v1",
+    "recording_schema": "sentinel.librenms.recording",
+    "recording_schema_version": 1,
+    "request_profile": "librenms-26.11.0-devices-faults-v1"
+  },
+  "execution": "synthetic",
+  "observation": {
+    "execution_id": "synthetic-assessment",
+    "kind": "retrospective_assertion",
+    "observer": "fixture-author",
+    "recorded_at": null,
+    "stage": "librenms_assessment"
+  },
+  "provenance": {
+    "contains_real_data": false,
+    "declaration": "entirely_synthetic",
+    "fixture_author": "sentinel-development"
+  },
+  "schema": "sentinel.execution-provenance",
+  "schema_version": 1,
+  "subject": {
+    "accounting": {
+      "accepted": 6,
+      "attempt_entries": 6,
+      "bodies": 4,
+      "body_bytes": 3169,
+      "failed": 0,
+      "observations": 9,
+      "rejected": 0,
+      "replays": 0,
+      "unique_attempts": 6
+    },
+    "assessment": {
+      "bytes": 44186,
+      "sha256": "e411bcb5dcfef8febe07a27d238e47e2ba3b420c2097a6c4b6f2edaaf3864fd1"
+    },
+    "bodies": [
+      {
+        "bytes": 584,
+        "path": "devices-before.json",
+        "sha256": "69097d2b80d701aa0e3df913baeff16052c44c2237dd38820b0ab19b75b1158b"
+      },
+      {
+        "bytes": 582,
+        "path": "devices-renamed.json",
+        "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+      },
+      {
+        "bytes": 1005,
+        "path": "faults-before.json",
+        "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+      },
+      {
+        "bytes": 998,
+        "path": "faults-later.json",
+        "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+      }
+    ],
+    "kind": "librenms_assessment",
+    "manifest": {
+      "bytes": 6486,
+      "sha256": "f3c072197496773afad1ac7ab0cc2b398d88406e802aea160817232c8fc346c5"
+    },
+    "recording_canonical_sha256": "a224084fec5935de197a29e2a5a4a23eae02d6744a29ac2a27cf8924d681e5be",
+    "scope": "example-lab",
+    "source_instance": "librenms-lab"
+  }
+}

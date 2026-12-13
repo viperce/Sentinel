@@ -1,0 +1,393 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_execution_provenance_adversarial.py",
+    "-v"
+  ],
+  "case": "execution-provenance-independent-adversarial-corrected",
+  "date": "2026-12-13",
+  "ended_at_utc": "2026-12-13T09:53:11.894423+00:00",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "exit_code": 0,
+  "head": "b11caf93e39337e87c26bbb655063c04e9e03592",
+  "inputs_after": {
+    "docs/EXECUTION-PROVENANCE.md": {
+      "bytes": 13651,
+      "sha256": "aa41397ebf10f0d93f597a523a7c3e27a07b7a41ec1b6612ada6b697eff66539"
+    },
+    "fixtures/librenms/attempts/devices.json": {
+      "bytes": 591,
+      "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+    },
+    "fixtures/librenms/attempts/empty.json": {
+      "bytes": 96,
+      "sha256": "5dca96bd8d92294f87884c63b5cc6c981d8c54a69c86eb5f791c34ff0555b472"
+    },
+    "fixtures/librenms/attempts/error.json": {
+      "bytes": 85,
+      "sha256": "529a309f703d4c5b4c145655396598036842207c00828b940a229ef714808cb2"
+    },
+    "fixtures/librenms/attempts/faults.json": {
+      "bytes": 554,
+      "sha256": "a36e1d0b73b1cb85c2d4d07a0c2d3d656636c20bc0dde53e76037f0a6b7cdbe5"
+    },
+    "fixtures/librenms/attempts/manifest.json": {
+      "bytes": 9500,
+      "sha256": "2c8d249a097593535da02aaff6027e2e8ca13d2716aa39c6086292d16b7f5840"
+    },
+    "fixtures/librenms/complete/devices.json": {
+      "bytes": 591,
+      "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+    },
+    "fixtures/librenms/complete/faults.json": {
+      "bytes": 2809,
+      "sha256": "fc7267b662a70f2d7ac0240f289f653b80a7383a7cb1c699c48b9c51317efe02"
+    },
+    "fixtures/librenms/complete/manifest.json": {
+      "bytes": 2478,
+      "sha256": "2fabacb3c40c7b16452f3aa64343282b4083a317a2d4aae3a4a1b073c846626e"
+    },
+    "fixtures/librenms/history/devices-before.json": {
+      "bytes": 584,
+      "sha256": "69097d2b80d701aa0e3df913baeff16052c44c2237dd38820b0ab19b75b1158b"
+    },
+    "fixtures/librenms/history/devices-renamed.json": {
+      "bytes": 582,
+      "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+    },
+    "fixtures/librenms/history/faults-before.json": {
+      "bytes": 1005,
+      "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+    },
+    "fixtures/librenms/history/faults-later.json": {
+      "bytes": 998,
+      "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+    },
+    "fixtures/librenms/history/manifest.json": {
+      "bytes": 6486,
+      "sha256": "f3c072197496773afad1ac7ab0cc2b398d88406e802aea160817232c8fc346c5"
+    },
+    "sentinel/__init__.py": {
+      "bytes": 93,
+      "sha256": "338840185d77a559fc85cdf390bb8934c109196d9e63d464ed9bdd6787e5a292"
+    },
+    "sentinel/__main__.py": {
+      "bytes": 4189,
+      "sha256": "934b17b6bfa67471d3020b0a076a7e66a8e0c666e7adbaebd138b651aee378db"
+    },
+    "sentinel/adapters.py": {
+      "bytes": 11431,
+      "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+    },
+    "sentinel/bridge.py": {
+      "bytes": 14324,
+      "sha256": "ced7377328cbf72e4590c2dba7e749c1a21a3f5f306759f8d1e768391b55b52f"
+    },
+    "sentinel/bridge_contract.py": {
+      "bytes": 31431,
+      "sha256": "8875d6f7297744963a4b097f10f731f8e61657a838f7634783f353110e25a24c"
+    },
+    "sentinel/bundle.py": {
+      "bytes": 10159,
+      "sha256": "e0b0eeacc1fc34cd2531220db0d2bbe38ee10d6ab62dbd5004a229c64402514d"
+    },
+    "sentinel/bundle_verify.py": {
+      "bytes": 5923,
+      "sha256": "988e3da21679f8f67f418bc1d74a32bd49cf1a06827995868cc69560dbe1824f"
+    },
+    "sentinel/capture.py": {
+      "bytes": 17854,
+      "sha256": "e3434e9b5635eabe31c92399804e61de82bff96f85827dce23855bc9ecc518a1"
+    },
+    "sentinel/capture_cli.py": {
+      "bytes": 4853,
+      "sha256": "4a445dc98b04822b467c6e3bde61e6841e436ba2821dc997321fef52a5348eca"
+    },
+    "sentinel/collection.py": {
+      "bytes": 17609,
+      "sha256": "cf1583f5c751260e87fa42407e88aa3b47b4026d3310073e9847f9cab5fa74b9"
+    },
+    "sentinel/collection_cli.py": {
+      "bytes": 6023,
+      "sha256": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e"
+    },
+    "sentinel/collection_report.py": {
+      "bytes": 19671,
+      "sha256": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361"
+    },
+    "sentinel/envelope.py": {
+      "bytes": 11793,
+      "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+    },
+    "sentinel/evidence.py": {
+      "bytes": 18634,
+      "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+    },
+    "sentinel/execution_provenance.py": {
+      "bytes": 29295,
+      "sha256": "e6e778db41d32030bdb53c5c57bff780900dc7bc140b4fc3e2fb291213ba2d32"
+    },
+    "sentinel/execution_provenance_cli.py": {
+      "bytes": 4433,
+      "sha256": "16150e91424e791078392c23ccb7f8e258f985e54d108a8444f408dcd0315fd3"
+    },
+    "sentinel/health.py": {
+      "bytes": 16765,
+      "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+    },
+    "sentinel/journal.py": {
+      "bytes": 44647,
+      "sha256": "8d734929547125a5b5e80ba8f1c68a2566c7c8fe34af542b4ec845689a982161"
+    },
+    "sentinel/journal_v1.py": {
+      "bytes": 24659,
+      "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+    },
+    "sentinel/librenms.py": {
+      "bytes": 26582,
+      "sha256": "60d4bab379eadb94eee90018fa849a9dc3af5c7eb9d4f33ed588e4675f2327d6"
+    },
+    "sentinel/librenms_cli.py": {
+      "bytes": 2549,
+      "sha256": "468dc0383beeddc71afedd07e16f6b67bee622510b01da7af9c85a70024435af"
+    },
+    "sentinel/lifecycle.py": {
+      "bytes": 23105,
+      "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+    },
+    "sentinel/migration.py": {
+      "bytes": 13225,
+      "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+    },
+    "sentinel/replay.py": {
+      "bytes": 13125,
+      "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+    },
+    "sentinel/report.py": {
+      "bytes": 7607,
+      "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    },
+    "tests/bridge_support.py": {
+      "bytes": 2275,
+      "sha256": "624e405072ee1a10ccf52d3f2552b2321da380fc066a3be739ef79d29248b305"
+    },
+    "tests/collection_support.py": {
+      "bytes": 830,
+      "sha256": "6ddcfec6981b777eb014fd349074556f1d47b14cebe58f08246edd710832e455"
+    },
+    "tests/librenms_support.py": {
+      "bytes": 9682,
+      "sha256": "8c58dabd6f2c25e24b64802837693b3450b54cadb727829d065bb19822608b22"
+    },
+    "tests/prefix_support.py": {
+      "bytes": 2675,
+      "sha256": "783751b6bc679a10d282e826bc3406b3cdf8d977e0525934de036a4b3cc2c3a0"
+    },
+    "tests/support.py": {
+      "bytes": 2342,
+      "sha256": "a917af43aa581c6c6babdfcb03904325f90e1683b874741bbef8dc0b1938111f"
+    },
+    "tests/test_execution_provenance_adversarial.py": {
+      "bytes": 40949,
+      "sha256": "46b3908c6d133463fa8b4d13b276edf76d7b41c00699c1710351cf6373d5d03d"
+    }
+  },
+  "inputs_before": {
+    "docs/EXECUTION-PROVENANCE.md": {
+      "bytes": 13651,
+      "sha256": "aa41397ebf10f0d93f597a523a7c3e27a07b7a41ec1b6612ada6b697eff66539"
+    },
+    "fixtures/librenms/attempts/devices.json": {
+      "bytes": 591,
+      "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+    },
+    "fixtures/librenms/attempts/empty.json": {
+      "bytes": 96,
+      "sha256": "5dca96bd8d92294f87884c63b5cc6c981d8c54a69c86eb5f791c34ff0555b472"
+    },
+    "fixtures/librenms/attempts/error.json": {
+      "bytes": 85,
+      "sha256": "529a309f703d4c5b4c145655396598036842207c00828b940a229ef714808cb2"
+    },
+    "fixtures/librenms/attempts/faults.json": {
+      "bytes": 554,
+      "sha256": "a36e1d0b73b1cb85c2d4d07a0c2d3d656636c20bc0dde53e76037f0a6b7cdbe5"
+    },
+    "fixtures/librenms/attempts/manifest.json": {
+      "bytes": 9500,
+      "sha256": "2c8d249a097593535da02aaff6027e2e8ca13d2716aa39c6086292d16b7f5840"
+    },
+    "fixtures/librenms/complete/devices.json": {
+      "bytes": 591,
+      "sha256": "6db99f2e2b9930b9850b8f4c0f72ccfb7be4c0c547b51c4883de42edd2c3cc8b"
+    },
+    "fixtures/librenms/complete/faults.json": {
+      "bytes": 2809,
+      "sha256": "fc7267b662a70f2d7ac0240f289f653b80a7383a7cb1c699c48b9c51317efe02"
+    },
+    "fixtures/librenms/complete/manifest.json": {
+      "bytes": 2478,
+      "sha256": "2fabacb3c40c7b16452f3aa64343282b4083a317a2d4aae3a4a1b073c846626e"
+    },
+    "fixtures/librenms/history/devices-before.json": {
+      "bytes": 584,
+      "sha256": "69097d2b80d701aa0e3df913baeff16052c44c2237dd38820b0ab19b75b1158b"
+    },
+    "fixtures/librenms/history/devices-renamed.json": {
+      "bytes": 582,
+      "sha256": "e7b096510eac52e1099e98d53defd406bbba1340879bca0eac0da365b9cfaf39"
+    },
+    "fixtures/librenms/history/faults-before.json": {
+      "bytes": 1005,
+      "sha256": "d071c854dd5ed854592c291f69e4c279e1b447ac2cb0b35c8923511ddcbadc01"
+    },
+    "fixtures/librenms/history/faults-later.json": {
+      "bytes": 998,
+      "sha256": "a604f80d8ae83741c137f7d8513d18cba4cb268ae1e46a7f947eb5441889c23a"
+    },
+    "fixtures/librenms/history/manifest.json": {
+      "bytes": 6486,
+      "sha256": "f3c072197496773afad1ac7ab0cc2b398d88406e802aea160817232c8fc346c5"
+    },
+    "sentinel/__init__.py": {
+      "bytes": 93,
+      "sha256": "338840185d77a559fc85cdf390bb8934c109196d9e63d464ed9bdd6787e5a292"
+    },
+    "sentinel/__main__.py": {
+      "bytes": 4189,
+      "sha256": "934b17b6bfa67471d3020b0a076a7e66a8e0c666e7adbaebd138b651aee378db"
+    },
+    "sentinel/adapters.py": {
+      "bytes": 11431,
+      "sha256": "ad3292f75577c5e34a233183ab497bbf4697fec799330924c149455df2ecda79"
+    },
+    "sentinel/bridge.py": {
+      "bytes": 14324,
+      "sha256": "ced7377328cbf72e4590c2dba7e749c1a21a3f5f306759f8d1e768391b55b52f"
+    },
+    "sentinel/bridge_contract.py": {
+      "bytes": 31431,
+      "sha256": "8875d6f7297744963a4b097f10f731f8e61657a838f7634783f353110e25a24c"
+    },
+    "sentinel/bundle.py": {
+      "bytes": 10159,
+      "sha256": "e0b0eeacc1fc34cd2531220db0d2bbe38ee10d6ab62dbd5004a229c64402514d"
+    },
+    "sentinel/bundle_verify.py": {
+      "bytes": 5923,
+      "sha256": "988e3da21679f8f67f418bc1d74a32bd49cf1a06827995868cc69560dbe1824f"
+    },
+    "sentinel/capture.py": {
+      "bytes": 17854,
+      "sha256": "e3434e9b5635eabe31c92399804e61de82bff96f85827dce23855bc9ecc518a1"
+    },
+    "sentinel/capture_cli.py": {
+      "bytes": 4853,
+      "sha256": "4a445dc98b04822b467c6e3bde61e6841e436ba2821dc997321fef52a5348eca"
+    },
+    "sentinel/collection.py": {
+      "bytes": 17609,
+      "sha256": "cf1583f5c751260e87fa42407e88aa3b47b4026d3310073e9847f9cab5fa74b9"
+    },
+    "sentinel/collection_cli.py": {
+      "bytes": 6023,
+      "sha256": "dcd6630888308496c8e809d4725b003cd4a922dd0f3157ffb3454399359b457e"
+    },
+    "sentinel/collection_report.py": {
+      "bytes": 19671,
+      "sha256": "0d4a93cf9a805c0603a3798aea414388e8660cf957dc5cb91d7e644b7e356361"
+    },
+    "sentinel/envelope.py": {
+      "bytes": 11793,
+      "sha256": "42f2e65124c6fb25c5b3c305b0c89a0186319332b390161d20c3a43185141912"
+    },
+    "sentinel/evidence.py": {
+      "bytes": 18634,
+      "sha256": "2928ec0e2be265eb3dd5aeec74f4abcecbb714e5e4554d1c85078bb383d092ec"
+    },
+    "sentinel/execution_provenance.py": {
+      "bytes": 29295,
+      "sha256": "e6e778db41d32030bdb53c5c57bff780900dc7bc140b4fc3e2fb291213ba2d32"
+    },
+    "sentinel/execution_provenance_cli.py": {
+      "bytes": 4433,
+      "sha256": "16150e91424e791078392c23ccb7f8e258f985e54d108a8444f408dcd0315fd3"
+    },
+    "sentinel/health.py": {
+      "bytes": 16765,
+      "sha256": "a888a5a64a650351050cf7c3e491e57743b48e8ad675305497e4725dad31b2d9"
+    },
+    "sentinel/journal.py": {
+      "bytes": 44647,
+      "sha256": "8d734929547125a5b5e80ba8f1c68a2566c7c8fe34af542b4ec845689a982161"
+    },
+    "sentinel/journal_v1.py": {
+      "bytes": 24659,
+      "sha256": "109f665fe2d541dac32931275c9237d71960094cb75450d24b380f3dd63408db"
+    },
+    "sentinel/librenms.py": {
+      "bytes": 26582,
+      "sha256": "60d4bab379eadb94eee90018fa849a9dc3af5c7eb9d4f33ed588e4675f2327d6"
+    },
+    "sentinel/librenms_cli.py": {
+      "bytes": 2549,
+      "sha256": "468dc0383beeddc71afedd07e16f6b67bee622510b01da7af9c85a70024435af"
+    },
+    "sentinel/lifecycle.py": {
+      "bytes": 23105,
+      "sha256": "2b3cea00507590b227cc5f4443665cefce9cd32a0c89969c0807b29b58ad2a84"
+    },
+    "sentinel/migration.py": {
+      "bytes": 13225,
+      "sha256": "a5017dafdba272f8a86319c538b1e9dee2b610dc7bf48120e0aa675dfcbd17cc"
+    },
+    "sentinel/replay.py": {
+      "bytes": 13125,
+      "sha256": "75a9119f9b618ad037c66b2e8ab9e343e8f06f956e89a83edb63d3bf2d139694"
+    },
+    "sentinel/report.py": {
+      "bytes": 7607,
+      "sha256": "6f336fd869b682f63e18ade452ea097398b6c41800dc2e44db9b13769ee2443a"
+    },
+    "tests/bridge_support.py": {
+      "bytes": 2275,
+      "sha256": "624e405072ee1a10ccf52d3f2552b2321da380fc066a3be739ef79d29248b305"
+    },
+    "tests/collection_support.py": {
+      "bytes": 830,
+      "sha256": "6ddcfec6981b777eb014fd349074556f1d47b14cebe58f08246edd710832e455"
+    },
+    "tests/librenms_support.py": {
+      "bytes": 9682,
+      "sha256": "8c58dabd6f2c25e24b64802837693b3450b54cadb727829d065bb19822608b22"
+    },
+    "tests/prefix_support.py": {
+      "bytes": 2675,
+      "sha256": "783751b6bc679a10d282e826bc3406b3cdf8d977e0525934de036a4b3cc2c3a0"
+    },
+    "tests/support.py": {
+      "bytes": 2342,
+      "sha256": "a917af43aa581c6c6babdfcb03904325f90e1683b874741bbef8dc0b1938111f"
+    },
+    "tests/test_execution_provenance_adversarial.py": {
+      "bytes": 40949,
+      "sha256": "46b3908c6d133463fa8b4d13b276edf76d7b41c00699c1710351cf6373d5d03d"
+    }
+  },
+  "inputs_unchanged": true,
+  "schema": "sentinel.local-validation-record",
+  "schema_version": 1,
+  "started_at_utc": "2026-12-13T09:53:05.630693+00:00",
+  "stderr": "test_p04_assessment_manifest_is_exact_type_sensitive_original_context (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_assessment_manifest_is_exact_type_sensitive_original_context) ... ok\ntest_p04_bound_artifacts_do_not_become_reassessed_or_authenticated (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_bound_artifacts_do_not_become_reassessed_or_authenticated) ... ok\ntest_p04_byte_counts_and_source_context_cannot_be_repaired_by_hash_alone (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_byte_counts_and_source_context_cannot_be_repaired_by_hash_alone) ... ok\ntest_p04_descriptor_digests_must_match_actual_assessment_manifest_and_bodies (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_descriptor_digests_must_match_actual_assessment_manifest_and_bodies) ... ok\ntest_p04_digest_only_can_bind_a_changed_claim_but_reassessment_refuses_it (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_digest_only_can_bind_a_changed_claim_but_reassessment_refuses_it) ... ok\ntest_p04_embedded_verified_claims_reject_even_with_repaired_artifact_digest (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_embedded_verified_claims_reject_even_with_repaired_artifact_digest) ... ok\ntest_p04_input_entry_receipts_and_replay_history_cannot_be_dropped (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_input_entry_receipts_and_replay_history_cannot_be_dropped) ... ok\ntest_p04_malformed_assessment_containers_use_fixed_provenance_errors (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_malformed_assessment_containers_use_fixed_provenance_errors) ... ok\ntest_p04_malformed_descriptor_containers_use_fixed_provenance_errors (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_malformed_descriptor_containers_use_fixed_provenance_errors) ... ok\ntest_p04_unlisted_missing_changed_and_nonbytes_bodies_are_refused (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_unlisted_missing_changed_and_nonbytes_bodies_are_refused) ... ok\ntest_p05_canonical_reference_distinguishes_all_boolean_integer_float_aliases (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p05_canonical_reference_distinguishes_all_boolean_integer_float_aliases) ... ok\ntest_p05_descriptor_scalar_aliases_cannot_bypass_exact_types (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p05_descriptor_scalar_aliases_cannot_bypass_exact_types) ... ok\ntest_p05_duplicate_keys_nonfinite_invalid_utf8_and_deep_json_are_refused (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p05_duplicate_keys_nonfinite_invalid_utf8_and_deep_json_are_refused) ... ok\ntest_p05_raw_formatting_hash_and_canonical_result_are_separate (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p05_raw_formatting_hash_and_canonical_result_are_separate) ... ok\ntest_p05_reassessment_switch_requires_an_actual_boolean (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p05_reassessment_switch_requires_an_actual_boolean) ... ok\ntest_p05_scalar_aliases_cannot_bypass_assessment_schema_or_reassessment (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p05_scalar_aliases_cannot_bypass_assessment_schema_or_reassessment) ... ok\ntest_p06_inspection_clock_does_not_infer_an_unknown_original_build (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p06_inspection_clock_does_not_infer_an_unknown_original_build) ... ok\ntest_p06_no_false_execution_observation_or_finer_inspection_timestamp (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p06_no_false_execution_observation_or_finer_inspection_timestamp) ... ok\ntest_p07_explicit_profiles_have_exact_historical_and_new_paths (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p07_explicit_profiles_have_exact_historical_and_new_paths) ... ok\ntest_p07_inventory_digest_and_exact_module_maps_are_enforced (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p07_inventory_digest_and_exact_module_maps_are_enforced) ... ok\ntest_p07_labels_never_select_or_fill_an_inventory_profile (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p07_labels_never_select_or_fill_an_inventory_profile) ... ok\ntest_p07_matching_files_remain_a_declaration_not_an_execution_attestation (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p07_matching_files_remain_a_declaration_not_an_execution_attestation) ... ok\ntest_p07_missing_extra_reordered_duplicate_paths_and_wrong_origin_refused (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p07_missing_extra_reordered_duplicate_paths_and_wrong_origin_refused) ... ok\ntest_p07_no_inventory_is_invented_for_unknown_or_absent_build (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p07_no_inventory_is_invented_for_unknown_or_absent_build) ... ok\ntest_p08_all_inputs_stay_exact_and_returns_do_not_share_mutable_evidence (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_all_inputs_stay_exact_and_returns_do_not_share_mutable_evidence) ... ok\ntest_p08_canonical_limit_is_checked_independently_without_partial_digest (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_canonical_limit_is_checked_independently_without_partial_digest) ... ok\ntest_p08_cli_defaults_to_no_file_creation (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_cli_defaults_to_no_file_creation) ... ok\ntest_p08_cli_hashes_supplied_code_without_import_or_execution (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_cli_hashes_supplied_code_without_import_or_execution) ... ok\ntest_p08_cli_refuses_overwrite_and_credential_fields_without_echo (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_cli_refuses_overwrite_and_credential_fields_without_echo) ... ok\ntest_p08_cli_refuses_symlink_input_roots_and_leaves (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_cli_refuses_symlink_input_roots_and_leaves) ... ok\ntest_p08_declared_distribution_bound_is_reference_only_and_strict (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_declared_distribution_bound_is_reference_only_and_strict) ... ok\ntest_p08_descriptor_exact_byte_limit_and_overflow_refuse_without_truncation (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_descriptor_exact_byte_limit_and_overflow_refuse_without_truncation) ... ok\ntest_p08_legacy_json_admission_cap_is_not_widened (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_legacy_json_admission_cap_is_not_widened) ... ok\ntest_p08_module_exact_individual_and_aggregate_caps_and_overflow (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_module_exact_individual_and_aggregate_caps_and_overflow) ... ok\ntest_p08_real_assessment_exact_raw_cap_and_overflow_are_independent (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_real_assessment_exact_raw_cap_and_overflow_are_independent) ... ok\ntest_p08_unsafe_module_paths_and_metadata_are_not_instructions (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p08_unsafe_module_paths_and_metadata_are_not_instructions) ... ok\ntest_p09_legacy_padded_timestamp_rejection_and_current_seventh_tick_persist (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p09_legacy_padded_timestamp_rejection_and_current_seventh_tick_persist) ... ok\ntest_p09_old_rejection_migration_prefix_backup_and_bridge_stay_exact (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p09_old_rejection_migration_prefix_backup_and_bridge_stay_exact) ... ok\ntest_p10_descriptor_cannot_relabel_recording_origin_or_coverage (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p10_descriptor_cannot_relabel_recording_origin_or_coverage) ... ok\ntest_p10_false_source_origin_execution_and_ingestion_claims_are_refused (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p10_false_source_origin_execution_and_ingestion_claims_are_refused) ... ok\ntest_p10_ledger_bridge_and_multi_subject_payloads_are_not_supported (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p10_ledger_bridge_and_multi_subject_payloads_are_not_supported) ... ok\n\n----------------------------------------------------------------------\nRan 41 tests in 6.154s\n\nOK\n",
+  "stdout": "",
+  "wall_seconds": 6.259786315999918
+}

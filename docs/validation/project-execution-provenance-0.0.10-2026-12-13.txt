@@ -1,0 +1,10 @@
+Development metadata: version 0.0.10; no external runtime dependencies.
+Candidate manifest: 3 profiles; upstream deployments remain gated.
+Synthetic replay fixture: 5 events parsed.
+normalized-health.jsonl: 2 unique events, 0 duplicates, 0 explicit skips.
+wazuh-windows.jsonl: 4 unique events, 1 duplicates, 2 explicit skips.
+collection/wazuh.jsonl: 4 original observations, 5 parsed occurrences, 0 rejected.
+collection/forwarder.jsonl: 4 original observations, 4 parsed occurrences, 0 rejected.
+collection/health.jsonl: 2 original observations, 2 parsed occurrences, 0 rejected.
+collection/rejected.jsonl: 1 original observations, 1 parsed occurrences, 1 rejected.
+Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.

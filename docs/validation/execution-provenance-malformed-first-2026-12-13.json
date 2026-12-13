@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_execution_provenance_adversarial.py",
+    "-k",
+    "malformed",
+    "-v"
+  ],
+  "case": "malformed-assessment-status-container",
+  "ended_at_utc": "2026-12-13T09:52:33.462960+00:00",
+  "exit_code": 1,
+  "inputs_after": {
+    "sentinel/execution_provenance.py": "1711596d4d2850ddc62d8ca76c1035777aec6c1296940cb7d545d91461eb0790",
+    "tests/test_execution_provenance_adversarial.py": "46b3908c6d133463fa8b4d13b276edf76d7b41c00699c1710351cf6373d5d03d"
+  },
+  "inputs_before": {
+    "sentinel/execution_provenance.py": "1711596d4d2850ddc62d8ca76c1035777aec6c1296940cb7d545d91461eb0790",
+    "tests/test_execution_provenance_adversarial.py": "46b3908c6d133463fa8b4d13b276edf76d7b41c00699c1710351cf6373d5d03d"
+  },
+  "inputs_unchanged": true,
+  "started_at_utc": "2026-12-13T09:52:33.199008+00:00",
+  "stderr": "test_p04_malformed_assessment_containers_use_fixed_provenance_errors (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_malformed_assessment_containers_use_fixed_provenance_errors) ... \n  test_p04_malformed_assessment_containers_use_fixed_provenance_errors (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_malformed_assessment_containers_use_fixed_provenance_errors) (path=('receipts', 0, 'status'), value=[]) ... ERROR\n  test_p04_malformed_assessment_containers_use_fixed_provenance_errors (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_malformed_assessment_containers_use_fixed_provenance_errors) (path=('receipts', 0, 'status'), value={}) ... ERROR\ntest_p04_malformed_descriptor_containers_use_fixed_provenance_errors (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_malformed_descriptor_containers_use_fixed_provenance_errors) ... ok\n\n======================================================================\nERROR: test_p04_malformed_assessment_containers_use_fixed_provenance_errors (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_malformed_assessment_containers_use_fixed_provenance_errors) (path=('receipts', 0, 'status'), value=[])\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/tests/test_execution_provenance_adversarial.py\", line 274, in test_p04_malformed_assessment_containers_use_fixed_provenance_errors\n    self.refuse(self.document(assessment=raw), raw_assessment=raw)\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/tests/test_execution_provenance_adversarial.py\", line 134, in refuse\n    self.validate(document, **kwargs)\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/tests/test_execution_provenance_adversarial.py\", line 125, in validate\n    return provenance.validate_provenance(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/sentinel/execution_provenance.py\", line 463, in validate_provenance\n    assessment, canonical = _assessment(raw_assessment, manifest, raw_manifest, inventory)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/sentinel/execution_provenance.py\", line 419, in _assessment\n    _require(receipt[\"status\"] in totals and receipt[\"replay_of_entry\"] is None,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unhashable type: 'list'\n\n======================================================================\nERROR: test_p04_malformed_assessment_containers_use_fixed_provenance_errors (test_execution_provenance_adversarial.ExecutionProvenanceAdversarialTests.test_p04_malformed_assessment_containers_use_fixed_provenance_errors) (path=('receipts', 0, 'status'), value={})\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/tests/test_execution_provenance_adversarial.py\", line 274, in test_p04_malformed_assessment_containers_use_fixed_provenance_errors\n    self.refuse(self.document(assessment=raw), raw_assessment=raw)\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/tests/test_execution_provenance_adversarial.py\", line 134, in refuse\n    self.validate(document, **kwargs)\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/tests/test_execution_provenance_adversarial.py\", line 125, in validate\n    return provenance.validate_provenance(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/sentinel/execution_provenance.py\", line 463, in validate_provenance\n    assessment, canonical = _assessment(raw_assessment, manifest, raw_manifest, inventory)\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/44a6a7fafff6/Priory-Sentinel/sentinel/execution_provenance.py\", line 419, in _assessment\n    _require(receipt[\"status\"] in totals and receipt[\"replay_of_entry\"] is None,\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unhashable type: 'dict'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.142s\n\nFAILED (errors=2)\n",
+  "stdout": "",
+  "wall_seconds": 0.26350548200002777
+}

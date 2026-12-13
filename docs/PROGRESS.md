@@ -252,3 +252,52 @@ Final source/evidence audit passed: all 70 integrated inputs, 25 package build i
 The focused research checkpoint was saved privately as `c3158eb26fec53dccee8d9dc30d38e370b7d591e`, tree `eb25be2119d54987b6b495fc50d3486e0e4a1253`. The non-forced expected-head update was read back; all 248 remote file blobs matched the staged snapshot. Pending validation records and handoff notes were preserved for the following checkpoint.
 
 The complete validation/handoff checkpoint was saved privately as `3a5f06ff3155abaf15c2d6860d78ef01bd7880ff`, tree `89f4a8b5d5fbfc676bbdf9100d306f36f591aa25`. Remote branch, commit, complete non-truncated tree, private visibility and exact NEXT-STEPS contents were read back. All **254 files** matched both the index and actual working bytes/modes; local main/origin-main matched, and `git status --porcelain=v1 --untracked-files=all` was empty. Every frozen source/fixture/harness audit section still matched. The [distilled per-file receipt](validation/remote-checkpoint-0.0.9-2026-12-13.json) is added in a subsequent documentation-only checkpoint and explicitly verifies this preceding commit, avoiding a recursive self-verification claim. That following head is independently verified before handoff. No project work remained unsaved at the verified checkpoint.
+
+
+## 2026-12-13 — optional execution-provenance implementation
+
+Resumed private main at `b11caf93e39337e87c26bbb655063c04e9e03592`, tree
+`accee3d32022fe23716a668992da2ed95cddc6b2`. The current instruction, progress,
+continuation, test, provenance-design and LibreNMS guide files were fetched at
+that exact head and compared with local blobs. The clean 0.0.9 baseline passed
+635 tests in 28.494 seconds; all 71 captured inputs remained unchanged. The
+project check passed in 0.092464317 seconds. Exact original execution output is
+retained in the new baseline record.
+
+Implemented separate `execution_provenance` and `execution_provenance_cli`
+modules with no new runtime dependencies. The optional strict schema-1 descriptor
+supports one synthetic LibreNMS assessment, explicit unknown/declared producer
+builds and two exact versioned module-set layouts. Raw manifest/body/assessment
+references and complete canonical recording context stay separate from build
+claims. Default artifact binding checks supported structural context; optional
+current reassessment reproduces the complete existing assessment. Module files
+are only read and hashed. Current executed build and historical ingestion build
+remain unknown; no code is selected/imported by a descriptor, and no source or
+execution attestation is claimed. All 21 pre-existing behavioral modules remain
+byte-identical to 0.0.9; only version metadata and CLI dispatch changed.
+
+The bounds experiment generated all 4,000 observations at the recording limits,
+including repeated Unicode fields, 64 attempt entries, 16 configurations,
+32 lifecycle operations, failures/rejections and replays. Its largest observed
+pretty assessment was 64,763,485 bytes; canonical form was 61,116,553 bytes.
+The new independent raw/canonical admission cap is 128 MiB. This is a measured
+stress sample, not a maximum-size or process-memory proof. The actual validator
+reassessed the large sample with unpatched limits in 3.619754 seconds, preserving
+all accounting/unknown coverage. Overflow refuses without truncation.
+
+Sixteen positive scenario tests passed on their first run. The first independent
+39-method adversarial run had one harness error: the preservation test looked
+for attempt.status rather than the established attempt.receipt.outcome. A
+separate two-method malformed-input probe reproduced two pure-API TypeErrors
+for list/object receipt status values. The new validator's explicit string
+guard fixes that error path; no old parser/ledger code was changed. The corrected
+41-method independent run passed in 6.154 seconds. Every first execution,
+failure, correction and source fingerprint is retained rather than overwritten.
+
+The first installed 0.0.10 wheel check passes all 90 gates through 104 commands,
+preserving the 77 earlier gates. Historical validation passes four pinned-reference
+and 28 current checks. Those runs use existing local build tools and synthetic
+inputs; no download, live service or publication is involved. The frozen full regression passes **692 tests in 34.762 seconds**, subprocess
+wall 34.889905034 seconds. Project checks pass (0.057024617 seconds); all **89**
+captured inputs remained unchanged. Final handoff/source audit and the next
+bounded offline design remain in progress at this checkpoint.

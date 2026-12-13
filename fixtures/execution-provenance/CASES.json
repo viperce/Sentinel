@@ -1,0 +1,115 @@
+{
+  "artifacts": [
+    {
+      "bytes": 35747,
+      "path": "attempts.assessment.json",
+      "sha256": "8d8ea75c50752dcd6fb90b1067e25bbd25c0dd1d0dd96524273ab66bb3b4b209"
+    },
+    {
+      "bytes": 2490,
+      "path": "attempts.unknown.json",
+      "sha256": "a8092d6ab33455335e2af6408da8758439a2f4e896b22ff38218b8b8805f1728"
+    },
+    {
+      "bytes": 28228,
+      "path": "complete.assessment.json",
+      "sha256": "a732a3f739a8a5d0167365bf0d075f38961ca31ace048de1b02c0d36edd578e1"
+    },
+    {
+      "bytes": 20143,
+      "path": "complete.compact.assessment.json",
+      "sha256": "1b0af9a133a10ad47482750719d4da3b868c081afd93c29963c3dd9eaa680a42"
+    },
+    {
+      "bytes": 2183,
+      "path": "complete.compact.unknown.json",
+      "sha256": "1589c0753974c4407d5b0a3ed6ce1710f4b972c279a8db1a838cb4b05dd879f8"
+    },
+    {
+      "bytes": 6758,
+      "path": "complete.declared-a.json",
+      "sha256": "bd77a64b7d6c49e9f4b572428a00c78c5f5370d40b8dbaa544814f86351b7a81"
+    },
+    {
+      "bytes": 6758,
+      "path": "complete.declared-b.json",
+      "sha256": "9b2d2b2274c63f78f92d9cbd24b51a3da5b49750d6622f9b070b506e907f49c7"
+    },
+    {
+      "bytes": 2183,
+      "path": "complete.unknown.json",
+      "sha256": "59e76b4719661f8f1dac1b4953390560cc2aa19122c0b5b245f596f5c943aa36"
+    },
+    {
+      "bytes": 44186,
+      "path": "history.assessment.json",
+      "sha256": "e411bcb5dcfef8febe07a27d238e47e2ba3b420c2097a6c4b6f2edaaf3864fd1"
+    },
+    {
+      "bytes": 2522,
+      "path": "history.unknown.json",
+      "sha256": "337737df950369de1b285fae2578b18693914539b1e5cf8a7b364b4fef87da61"
+    }
+  ],
+  "cases": [
+    {
+      "assessment": "complete.assessment.json",
+      "description": "Absent optional descriptor and explicit unknown build preserve exact references and unknown historical producer",
+      "descriptors": [
+        null,
+        "complete.unknown.json"
+      ],
+      "id": "P01"
+    },
+    {
+      "assessment": "complete.assessment.json",
+      "description": "Two explicitly declared fictional module inventories differ without changing any assessment/entity/observation/configuration identity",
+      "descriptors": [
+        "complete.declared-a.json",
+        "complete.declared-b.json"
+      ],
+      "id": "P02"
+    },
+    {
+      "assessments": [
+        "complete.assessment.json",
+        "history.assessment.json",
+        "attempts.assessment.json"
+      ],
+      "description": "Complete, historical configuration/generation and failed/rejected/retry/replay recordings bind and reassess without rewriting evidence",
+      "descriptors": [
+        "complete.unknown.json",
+        "history.unknown.json",
+        "attempts.unknown.json"
+      ],
+      "id": "P03"
+    },
+    {
+      "assessments": [
+        "complete.assessment.json",
+        "complete.compact.assessment.json"
+      ],
+      "description": "Different exact whitespace artifacts preserve distinct raw hashes and equal type-sensitive canonical assessment content",
+      "descriptors": [
+        "complete.unknown.json",
+        "complete.compact.unknown.json"
+      ],
+      "id": "P05"
+    }
+  ],
+  "execution": "synthetic",
+  "module_evidence": "fictional-byte-declarations-not-executed-build-capture",
+  "original_recordings": [
+    "fixtures/librenms/complete",
+    "fixtures/librenms/history",
+    "fixtures/librenms/attempts"
+  ],
+  "provenance": {
+    "contains_real_data": false,
+    "declaration": "entirely_synthetic",
+    "fixture_author": "sentinel-development"
+  },
+  "schema": "sentinel.execution-provenance.fixture-cases",
+  "schema_version": 1,
+  "scope": "P01-P03-and-P05-positive-fixtures"
+}
